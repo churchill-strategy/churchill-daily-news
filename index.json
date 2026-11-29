@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24T07:55:41Z",
+ "updated": "2026-11-29T10:22:38Z",
  "base": "https://raw.githubusercontent.com/churchill-strategy/churchill-daily-news/main/",
  "latest": {
   "AB": {
@@ -397,46 +397,46 @@
   "SK": {
    "code": "SK",
    "name": "Saskatchewan",
-   "date": "2026-11-23",
+   "date": "2026-11-29",
    "region": "saskatchewan",
-   "intro": "Saskatchewan, November 23: your 5:00 a.m. government briefing.",
+   "intro": "Saskatchewan, November 29: your 5:00 a.m. government briefing.",
    "slides": [
-    "daily/2026-11-23/saskatchewan/SK/01.jpg",
-    "daily/2026-11-23/saskatchewan/SK/02.jpg",
-    "daily/2026-11-23/saskatchewan/SK/03.jpg",
-    "daily/2026-11-23/saskatchewan/SK/04.jpg",
-    "daily/2026-11-23/saskatchewan/SK/05.jpg",
-    "daily/2026-11-23/saskatchewan/SK/06.jpg"
+    "daily/2026-11-29/saskatchewan/SK/01.jpg",
+    "daily/2026-11-29/saskatchewan/SK/02.jpg",
+    "daily/2026-11-29/saskatchewan/SK/03.jpg",
+    "daily/2026-11-29/saskatchewan/SK/04.jpg",
+    "daily/2026-11-29/saskatchewan/SK/05.jpg",
+    "daily/2026-11-29/saskatchewan/SK/06.jpg"
    ],
-   "pdf": "daily/2026-11-23/saskatchewan/SK-Saskatchewan.pdf",
+   "pdf": "daily/2026-11-29/saskatchewan/SK-Saskatchewan.pdf",
    "items": [
     {
-     "breaking": true,
-     "headline": "Regina shuts regular bus service in transit lockout",
-     "level": "Municipal",
-     "source": "980 CJME",
-     "url": "https://www.cjme.com/2026/11/22/regina-transit-workers-to-report-for-work-monday-despite-lockout/"
-    },
-    {
-     "breaking": true,
-     "headline": "Regina councillor says she learned of bus shutdown afterward",
-     "level": "Municipal",
-     "source": "980 CJME",
-     "url": "https://www.cjme.com/2026/11/22/a-total-shock-regina-councillor-blindsided-by-bus-shutdown/"
-    },
-    {
      "breaking": false,
-     "headline": "Saskatoon council starts 2027 budget talks Tuesday",
-     "level": "Municipal",
+     "headline": "Province offers binding arbitration to teachers as talks stall",
+     "level": "Provincial",
      "source": "650 CKOM",
-     "url": "https://www.ckom.com/2026/11/19/saskatoon-administration-proposes-5-45-property-tax-hike-in-2027/"
+     "url": "https://www.ckom.com/2026/11/28/video-sask-teachers-shocked-by-binding-arbitration-proposal/"
     },
     {
      "breaking": false,
-     "headline": "Former Regina mayor and federal minister Larry Schneider dies",
+     "headline": "SGEU health providers sign six-year deal with SAHO",
+     "level": "Provincial",
+     "source": "Government of Saskatchewan",
+     "url": "https://www.saskatchewan.ca/government/news-and-media/2026/november/27/saskatchewan-association-of-health-organizations-inc-and-the-saskatchewan-government-employees-healt"
+    },
+    {
+     "breaking": false,
+     "headline": "Province commits $8.1M for 55 Saskatoon police positions",
      "level": "Municipal",
-     "source": "CJME News",
-     "url": "https://www.ckom.com/2026/11/22/regina-flags-fly-at-half-mast-for-former-mayor-mp-larry-schneider/"
+     "source": "Government of Saskatchewan",
+     "url": "https://www.saskatchewan.ca/government/news-and-media/2026/november/27/81-million-to-support-55-specialized-police-positions-in-saskatoon"
+    },
+    {
+     "breaking": false,
+     "headline": "Discharge offices open at three provincial correctional centres",
+     "level": "Provincial",
+     "source": "Government of Saskatchewan",
+     "url": "https://www.saskatchewan.ca/government/news-and-media/2026/november/27/saskatchewan-opens-community-discharge-offices-to-support-safer-communities"
     }
    ]
   },
@@ -523,6 +523,7 @@
    "2026-10-29"
   ],
   "SK": [
+   "2026-11-29",
    "2026-11-23",
    "2026-11-16",
    "2026-11-12"
