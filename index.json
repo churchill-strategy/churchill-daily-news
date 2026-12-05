@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:22:53Z",
+ "updated": "2026-12-05T08:25:34Z",
  "base": "https://raw.githubusercontent.com/churchill-strategy/churchill-daily-news/main/",
  "latest": {
   "AB": {
@@ -151,54 +151,54 @@
   "NB": {
    "code": "NB",
    "name": "New Brunswick",
-   "date": "2026-10-29",
+   "date": "2026-12-05",
    "region": "atlantic",
-   "intro": "New Brunswick, October 29: your 5:00 a.m. government briefing.",
+   "intro": "New Brunswick, December 5: your 5:00 a.m. government briefing.",
    "slides": [
-    "daily/2026-10-29/atlantic/NB/01.jpg",
-    "daily/2026-10-29/atlantic/NB/02.jpg",
-    "daily/2026-10-29/atlantic/NB/03.jpg",
-    "daily/2026-10-29/atlantic/NB/04.jpg",
-    "daily/2026-10-29/atlantic/NB/05.jpg",
-    "daily/2026-10-29/atlantic/NB/06.jpg",
-    "daily/2026-10-29/atlantic/NB/07.jpg"
+    "daily/2026-12-05/atlantic/NB/01.jpg",
+    "daily/2026-12-05/atlantic/NB/02.jpg",
+    "daily/2026-12-05/atlantic/NB/03.jpg",
+    "daily/2026-12-05/atlantic/NB/04.jpg",
+    "daily/2026-12-05/atlantic/NB/05.jpg",
+    "daily/2026-12-05/atlantic/NB/06.jpg",
+    "daily/2026-12-05/atlantic/NB/07.jpg"
    ],
-   "pdf": "daily/2026-10-29/atlantic/NB-New-Brunswick.pdf",
+   "pdf": "daily/2026-12-05/atlantic/NB-New-Brunswick.pdf",
    "items": [
     {
      "breaking": true,
-     "headline": "N.B. bids on Nackawic timberland as mill heads for shutdown",
+     "headline": "Talks on restarting idled Nackawic pulp mill going well, minister says",
      "level": "Provincial",
-     "source": "CBC News",
-     "url": "https://ca.news.yahoo.com/av-group-selling-timberland-attached-213442400.html"
+     "source": "The Canadian Press",
+     "url": "https://globalnews.ca/news/12179244/nackawic-mill-reopen-talks-progress/"
     },
     {
      "breaking": true,
-     "headline": "Bill would write French immersion entry points into law",
+     "headline": "Judge dismisses challenge to Spruce Lake industrial park expansion",
+     "level": "Municipal",
+     "source": "CTV News Atlantic",
+     "url": "https://www.ctvnews.ca/atlantic/new-brunswick/article/judge-dismisses-legal-fight-against-saint-john-industrial-parks-expansion/"
+    },
+    {
+     "breaking": true,
+     "headline": "CBSA adds patrol boat in Saint John Harbour",
+     "level": "Federal",
+     "source": "CTV News Atlantic",
+     "url": "https://www.ctvnews.ca/atlantic/new-brunswick/article/illegal-cannabis-exported-from-saint-john-port-canada-border-services-agency/"
+    },
+    {
+     "breaking": true,
+     "headline": "Coroner's inquest set into death of Atlantic Institution inmate",
      "level": "Provincial",
      "source": "Government of New Brunswick",
-     "url": "https://www.gnb.ca/en/news/n-b.2026.10.proposed-amendments-legislate-french-immersion-pathway.html"
-    },
-    {
-     "breaking": true,
-     "headline": "Critics call province's fracking survey biased",
-     "level": "Provincial",
-     "source": "CBC News",
-     "url": "https://ca.news.yahoo.com/n-b-governments-public-opinion-090000775.html"
+     "url": "https://www.gnb.ca/en/news/n-b.2026.12.coroners-inquest-scheduled-0643.html"
     },
     {
      "breaking": false,
-     "headline": "Province moves to curb copper wire theft",
+     "headline": "Education minister won't weigh in on planned Dieppe English school",
      "level": "Provincial",
-     "source": "CTV Atlantic",
-     "url": "https://www.ctvnews.ca/atlantic/new-brunswick/article/new-brunswick-government-aims-to-curb-copper-wire-theft-with-legislation-amendments/"
-    },
-    {
-     "breaking": false,
-     "headline": "Legislature sits Thursday afternoon and Friday morning",
-     "level": "Provincial",
-     "source": "Legislative Assembly of New Brunswick",
-     "url": "https://www.legnb.ca/en/calendar"
+     "source": "CTV News Atlantic",
+     "url": "https://www.ctvnews.ca/atlantic/new-brunswick/article/new-brunswick-education-minister-tight-lipped-future-of-dieppe-school/"
     }
    ]
   },
@@ -251,54 +251,54 @@
   "NS": {
    "code": "NS",
    "name": "Nova Scotia",
-   "date": "2026-10-29",
+   "date": "2026-12-05",
    "region": "atlantic",
-   "intro": "Nova Scotia, October 29: your 5:00 a.m. government briefing.",
+   "intro": "Nova Scotia, December 5: your 5:00 a.m. government briefing.",
    "slides": [
-    "daily/2026-10-29/atlantic/NS/01.jpg",
-    "daily/2026-10-29/atlantic/NS/02.jpg",
-    "daily/2026-10-29/atlantic/NS/03.jpg",
-    "daily/2026-10-29/atlantic/NS/04.jpg",
-    "daily/2026-10-29/atlantic/NS/05.jpg",
-    "daily/2026-10-29/atlantic/NS/06.jpg",
-    "daily/2026-10-29/atlantic/NS/07.jpg"
+    "daily/2026-12-05/atlantic/NS/01.jpg",
+    "daily/2026-12-05/atlantic/NS/02.jpg",
+    "daily/2026-12-05/atlantic/NS/03.jpg",
+    "daily/2026-12-05/atlantic/NS/04.jpg",
+    "daily/2026-12-05/atlantic/NS/05.jpg",
+    "daily/2026-12-05/atlantic/NS/06.jpg",
+    "daily/2026-12-05/atlantic/NS/07.jpg"
    ],
-   "pdf": "daily/2026-10-29/atlantic/NS-Nova-Scotia.pdf",
+   "pdf": "daily/2026-12-05/atlantic/NS-Nova-Scotia.pdf",
    "items": [
     {
      "breaking": true,
-     "headline": "School support workers could strike Monday without a deal",
+     "headline": "Energy board approves Nova Scotia Power coal plant refinancing plan",
      "level": "Provincial",
-     "source": "Global News",
-     "url": "https://globalnews.ca/news/12124484/nova-scotia-school-support-workers-possible-strike/"
+     "source": "The Canadian Press",
+     "url": "https://ca.finance.yahoo.com/news/regulator-clears-path-nova-scotia-235238901.html"
     },
     {
      "breaking": true,
-     "headline": "Province orders Halifax to loosen planning rules for housing",
-     "level": "Provincial",
-     "source": "Government of Nova Scotia",
-     "url": "https://news.novascotia.ca/en/2026/10/28/province-strengthens-planning-rules-support-housing-community-growth-hrm"
-    },
-    {
-     "breaking": true,
-     "headline": "Premier's office complains to professor over data centre comments",
-     "level": "Provincial",
-     "source": "The Canadian Press",
-     "url": "https://www.cp24.com/local/toronto/2026/10/28/ns-premiers-office-scolds-professor-over-comments-on-ai-data-centre/"
-    },
-    {
-     "breaking": false,
-     "headline": "MLAs question EverWind on $10-billion Cape Breton data centre",
-     "level": "Provincial",
-     "source": "The Canadian Press",
-     "url": "https://www.cp24.com/news/canada/2026/10/27/nova-scotia-committee-to-discuss-10-billion-ai-data-centre-planned-for-cape-breton/"
-    },
-    {
-     "breaking": false,
-     "headline": "Halifax council delays decision on bike network alternatives",
+     "headline": "Atlantic premiers back Halifax bid for defence bank headquarters",
      "level": "Municipal",
      "source": "Global News",
-     "url": "https://globalnews.ca/news/12123202/halifax-cyclinc-aaa-bike-lane-deferred/"
+     "url": "https://globalnews.ca/news/12179065/halifax-bid-headquarters-dsrb/"
+    },
+    {
+     "breaking": true,
+     "headline": "Province releases budget consultation report ahead of 2027-28 budget",
+     "level": "Provincial",
+     "source": "Government of Nova Scotia",
+     "url": "https://news.novascotia.ca/en/2026/12/04/building-our-budget-together-report-released"
+    },
+    {
+     "breaking": true,
+     "headline": "Free counselling group cuts services amid provincial funding uncertainty",
+     "level": "Provincial",
+     "source": "The Canadian Press",
+     "url": "https://globalnews.ca/news/12179810/nova-scotia-group-cutting-some-free-mental-health-services/"
+    },
+    {
+     "breaking": true,
+     "headline": "Veterans affairs minister reverses health travel program changes",
+     "level": "Federal",
+     "source": "CTV News Atlantic",
+     "url": "https://www.ctvnews.ca/atlantic/nova-scotia/article/unacceptable-veterans-affairs-minister-reverses-health-travel-program-changes/"
     }
    ]
   },
@@ -351,46 +351,22 @@
   "PE": {
    "code": "PE",
    "name": "Prince Edward Island",
-   "date": "2026-10-29",
+   "date": "2026-12-05",
    "region": "atlantic",
-   "intro": "Prince Edward Island, October 29: your 5:00 a.m. government briefing.",
+   "intro": "Prince Edward Island, December 5: your 5:00 a.m. government briefing.",
    "slides": [
-    "daily/2026-10-29/atlantic/PE/01.jpg",
-    "daily/2026-10-29/atlantic/PE/02.jpg",
-    "daily/2026-10-29/atlantic/PE/03.jpg",
-    "daily/2026-10-29/atlantic/PE/04.jpg",
-    "daily/2026-10-29/atlantic/PE/05.jpg",
-    "daily/2026-10-29/atlantic/PE/06.jpg"
+    "daily/2026-12-05/atlantic/PE/01.jpg",
+    "daily/2026-12-05/atlantic/PE/02.jpg",
+    "daily/2026-12-05/atlantic/PE/03.jpg"
    ],
-   "pdf": "daily/2026-10-29/atlantic/PE-Prince-Edward-Island.pdf",
+   "pdf": "daily/2026-12-05/atlantic/PE-Prince-Edward-Island.pdf",
    "items": [
     {
-     "breaking": false,
-     "headline": "Final advance poll Friday ahead of Nov. 2 municipal elections",
-     "level": "Municipal",
-     "source": "CBC News",
-     "url": "https://ca.news.yahoo.com/p-e-municipal-elections-nov-150000145.html"
-    },
-    {
-     "breaking": false,
-     "headline": "Mobile mental health service extended to March 2028",
+     "breaking": true,
+     "headline": "Fall sitting ends as IRAC reforms receive royal assent",
      "level": "Provincial",
-     "source": "CBC News",
-     "url": "https://ca.news.yahoo.com/p-e-mobile-mental-health-210051098.html"
-    },
-    {
-     "breaking": false,
-     "headline": "Province seeks feedback on Lands Protection Act amendments",
-     "level": "Provincial",
-     "source": "Government of P.E.I.",
-     "url": "https://lite.princeedwardisland.ca/feedback-wanted-proposed-changes-prince-edward-island-lands-protection-act"
-    },
-    {
-     "breaking": false,
-     "headline": "Applications open for 2027 correctional officer training program",
-     "level": "Provincial",
-     "source": "Government of P.E.I.",
-     "url": "https://lite.princeedwardisland.ca/applications-open-2027-correctional-officer-training-program"
+     "source": "SaltWire",
+     "url": "https://www.beloud.com/news/150864597"
     }
    ]
   },
@@ -478,6 +454,7 @@
    "2026-11-17"
   ],
   "NB": [
+   "2026-12-05",
    "2026-10-29"
   ],
   "NL": [
@@ -487,6 +464,7 @@
    "2026-10-28"
   ],
   "NS": [
+   "2026-12-05",
    "2026-10-29"
   ],
   "NT": [
@@ -496,6 +474,7 @@
    "2026-11-07"
   ],
   "PE": [
+   "2026-12-05",
    "2026-10-29"
   ],
   "SK": [
