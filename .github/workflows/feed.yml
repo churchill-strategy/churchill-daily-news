@@ -1,0 +1,32 @@
+name: Build news feed
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/build_feed.py', '.github/workflows/feed.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_feed.py
+      - name: Commit feed/news.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/news.json
+          if git diff --cached --quiet -- feed/news.json; then echo "No change"; exit 0; fi
+          git commit -m "Update news feed"
+          git pull --rebase origin main
+          git push

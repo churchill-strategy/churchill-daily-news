@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Build feed/news.json: latest government releases and news coverage for every
+jurisdiction churchillstrategy.ca tracks. Stdlib only. Headlines and links are copied
+as published; nothing is rewritten. Run by .github/workflows/feed.yml every 10 minutes."""
+import concurrent.futures as cf, datetime as dt, email.utils, html, json, os, re, sys, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "feed", "news.json")
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
+      "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5"}
+KEEP = 12
+CBC = "https://www.cbc.ca/webfeed/rss/rss-canada-%s"
+GLB = "https://globalnews.ca/%s/feed/"
+GOV = r"premier|legislat|minister|\bML[AC]s?\b|\bMPPs?\b|\bMNAs?\b|\bMHAs?\b|cabinet|government|\bbill\b|budget|election|\bNDP\b|conservative|liberal|\bparty\b|caucus|throne speech|referendum|by-?election"
+CITY = r"council|mayor|city hall|bylaw|municipal|\bcity of\b|city budget|property tax|transit"
+
+def both(*names):  # every regex must match
+    return lambda s: all(re.search(n, s, re.I) for n in names)
+
+# code: (name, level, official sources, coverage sources [(outlet, url, filter)])
+J = {
+ "ca": ("Canada", "federal", [("rss", "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=30&format=atom&atomtitle=National%20News")],
+        [("CBC News", "https://www.cbc.ca/webfeed/rss/rss-politics", None), ("Global News", GLB % "politics", None)]),
+ "ab": ("Alberta", "provincial", [("rss", "https://www.alberta.ca/NewsRoom/newsroom.cfm?format=rss")],
+        [("CBC News", CBC % "edmonton", both(GOV)), ("CBC News", CBC % "calgary", both(GOV)), ("Global News", GLB % "edmonton", both(GOV)), ("Global News", GLB % "calgary", both(GOV))]),
+ "bc": ("British Columbia", "provincial", [("rss", "https://news.gov.bc.ca/feed")],
+        [("CBC News", CBC % "britishcolumbia", both(GOV)), ("Global News", GLB % "bc", both(GOV))]),
+ "sk": ("Saskatchewan", "provincial", [("rss", "https://www.saskatchewan.ca/Feeds/NewsFeed.ashx")],
+        [("CBC News", CBC % "saskatchewan", both(GOV)), ("CBC News", CBC % "saskatoon", both(GOV)), ("Global News", GLB % "regina", both(GOV)), ("Global News", GLB % "saskatoon", both(GOV))]),
+ "mb": ("Manitoba", "provincial", [("rss", "https://news.gov.mb.ca/news/index.rss")],
+        [("CBC News", CBC % "manitoba", both(GOV)), ("Global News", GLB % "winnipeg", both(GOV))]),
+ "on": ("Ontario", "provincial", [("rss", "https://news.ontario.ca/newsroom/en/rss/allnews.rss")],
+        [("CBC News", CBC % "toronto", both(GOV + r"|queen's park", r"ontario|ford|queen's park|provinc")), ("Global News", GLB % "toronto", both(GOV, r"ontario|ford|queen's park|provinc"))]),
+ "qc": ("Quebec", "provincial", [("rss", "https://www.quebec.ca/fil-de-presse.rss")],
+        [("CBC News", CBC % "montreal", both(GOV + r"|national assembly|\bPQ\b|\bCAQ\b")), ("Global News", GLB % "montreal", both(GOV + r"|national assembly|\bPQ\b|\bCAQ\b"))]),
+ "nb": ("New Brunswick", "provincial", [], [("CBC News", CBC % "newbrunswick", both(GOV)), ("Global News", GLB % "new-brunswick", both(GOV))]),
+ "ns": ("Nova Scotia", "provincial", [("html", "https://news.novascotia.ca/", r"^/en/20\d\d/\d\d/\d\d/[^/]+$")],
+        [("CBC News", CBC % "novascotia", both(GOV)), ("Global News", GLB % "halifax", both(GOV))]),
+ "pe": ("Prince Edward Island", "provincial", [], [("CBC News", CBC % "pei", both(GOV))]),
+ "nl": ("Newfoundland and Labrador", "provincial", [("rss", "https://www.gov.nl.ca/releases/feed/")], [("CBC News", CBC % "newfoundland", both(GOV))]),
+ "yt": ("Yukon", "territorial", [], [("CBC News", CBC % "north", both(GOV, r"yukon|whitehorse"))]),
+ "nt": ("Northwest Territories", "territorial", [], [("CBC News", CBC % "north", both(GOV, r"n\.w\.t|northwest territories|yellowknife"))]),
+ "nu": ("Nunavut", "territorial", [], [("CBC News", CBC % "north", both(GOV, r"nunavut|iqaluit"))]),
+ "toronto": ("Toronto", "municipal", [("rss", "https://www.toronto.ca/news/feed/")],
+        [("CBC News", CBC % "toronto", both(CITY, r"toronto|chow|ttc")), ("Global News", GLB % "toronto", both(CITY, r"toronto|chow|ttc"))]),
+ "ottawa": ("Ottawa", "municipal", [], [("CBC News", CBC % "ottawa", both(CITY, r"ottawa")), ("Global News", GLB % "ottawa", both(CITY, r"ottawa"))]),
+ "mississauga": ("Mississauga", "municipal", [("rss", "https://www.mississauga.ca/?feed=rss2&post_type=news")],
+        [("CBC News", CBC % "toronto", both(r"mississauga")), ("Global News", GLB % "toronto", both(r"mississauga"))]),
+ "brampton": ("Brampton", "municipal", [], [("CBC News", CBC % "toronto", both(r"brampton")), ("Global News", GLB % "toronto", both(r"brampton"))]),
+ "hamilton": ("Hamilton", "municipal", [("rss", "https://www.hamilton.ca/city-council/news-notices/news-releases/rss.xml")],
+        [("CBC News", CBC % "hamiltonnews", both(CITY, r"hamilton")), ("Global News", GLB % "hamilton", both(CITY, r"hamilton"))]),
+ "winnipeg": ("Winnipeg", "municipal", [("rss", "https://www.winnipeg.ca/rss/en/media-releases.xml")],
+        [("CBC News", CBC % "manitoba", both(CITY, r"winnipeg")), ("Global News", GLB % "winnipeg", both(CITY, r"winnipeg"))]),
+ "vancouver": ("Vancouver", "municipal", [], [("CBC News", CBC % "britishcolumbia", both(CITY, r"vancouver")), ("Global News", GLB % "bc", both(CITY, r"vancouver"))]),
+ "surrey": ("Surrey", "municipal", [("html", "https://www.surrey.ca/news-events/news", r"^/news-events/news/[a-z0-9-]{12,}$")],
+        [("CBC News", CBC % "britishcolumbia", both(r"surrey")), ("Global News", GLB % "bc", both(r"surrey"))]),
+}
+
+def clean(s):
+    s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", s or "", flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", s)))).strip()
+
+def when(s):
+    s = (s or "").strip()
+    if not s: return ""
+    try: d = email.utils.parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try: d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError: return ""
+    if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+def local(tag): return tag.rsplit("}", 1)[-1].lower()
+
+def parse_feed(text):
+    """RSS 2.0 or Atom -> [{t, u, d, x}] (x = text used only for filtering)."""
+    root = ET.fromstring(text.encode("utf-8"))
+    out = []
+    for el in root.iter():
+        if local(el.tag) not in ("item", "entry"): continue
+        f = {"title": "", "link": "", "date": "", "desc": ""}
+        for c in el:
+            n = local(c.tag)
+            if n == "title": f["title"] = clean(c.text)
+            elif n == "link" and not f["link"]: f["link"] = (c.get("href") or c.text or "").strip()
+            elif n in ("pubdate", "published", "updated", "date") and not f["date"]: f["date"] = when(c.text)
+            elif n in ("description", "summary") and not f["desc"]: f["desc"] = clean(c.text)[:400]
+        if f["title"] and f["link"].startswith("http"):
+            out.append({"t": f["title"][:220], "u": f["link"], "d": f["date"], "x": f["title"] + " " + f["desc"]})
+    return out
+
+def parse_html(text, base, pattern):
+    out, seen = [], set()
+    for href, inner in re.findall(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', text, re.S):
+        path = href.split("?")[0].split("#")[0]
+        title = clean(inner)
+        if re.search(pattern, path) and len(title) > 20 and path not in seen:
+            seen.add(path)
+            out.append({"t": title[:220], "u": urllib.parse.urljoin(base, path), "d": "", "x": title})
+    return out
+
+def fetch(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            return r.read(3_000_000).decode("utf-8", "replace")
+    except Exception as e:  # one dead source must not stop the build
+        print("FAIL", url, str(e)[:80], file=sys.stderr)
+        return None
+
+def build(pages, old, now):
+    """pages: url -> text|None. old: previous news.json. Returns (news, failures)."""
+    first_seen = {i["u"]: i["d"] for j in old.get("j", {}).values() for k in ("official", "coverage") for i in j.get(k, [])}
+    news, fails = {}, []
+    for code, (name, level, official, coverage) in J.items():
+        prev = old.get("j", {}).get(code, {})
+        row = {"name": name, "level": level}
+        for kind, sources in (("official", official), ("coverage", coverage)):
+            items, ok = [], False
+            for src in sources:
+                if kind == "official": mode, url, pat, label, flt = src[0], src[1], (src[2] if len(src) > 2 else None), "Government of " + name if level != "municipal" else "City of " + name, None
+                else: mode, label, url, flt, pat = "rss", src[0], src[1], src[2], None
+                text = pages.get(url)
+                if text is None: fails.append(url); continue
+                try: got = parse_html(text, url, pat) if mode == "html" else parse_feed(text)
+                except ET.ParseError: fails.append(url); continue
+                ok = True
+                for i in got:
+                    if flt and not flt(i["x"]): continue
+                    items.append({"t": i["t"], "u": i["u"], "d": i["d"] or first_seen.get(i["u"]) or now, "s": label})
+            if sources and not ok: row[kind] = prev.get(kind, [])  # every source down: keep the last good list
+            else:
+                seen, uniq = set(), []
+                for i in sorted(items, key=lambda i: i["d"], reverse=True):
+                    key = i["t"].lower()
+                    if key not in seen: seen.add(key); uniq.append(i)
+                row[kind] = uniq[:KEEP]
+        row["has_official"] = bool(official)
+        news[code] = row
+    return news, sorted(set(fails))
+
+def demo():
+    rss = '<rss><channel><item><title><![CDATA[Premier &amp; cabinet meet]]></title><link>https://x.ca/a</link><pubDate>Mon, 07 Dec 2026 10:00:00 -0700</pubDate><description>x</description></item><item><title>Storm closes highway</title><link>https://x.ca/b</link><pubDate>Mon, 07 Dec 2026 09:00:00 -0700</pubDate></item></channel></rss>'
+    got = parse_feed(rss)
+    assert [g["t"] for g in got] == ["Premier & cabinet meet", "Storm closes highway"] and got[0]["d"] == "2026-12-07T17:00:00Z"
+    assert both(GOV)(got[0]["x"]) and not both(GOV)(got[1]["x"])
+    atom = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Statement</title><link href="https://c.ca/s"/><updated>2026-12-07T12:00:00Z</updated></entry></feed>'
+    assert parse_feed(atom)[0] == {"t": "Statement", "u": "https://c.ca/s", "d": "2026-12-07T12:00:00Z", "x": "Statement "}
+    h = '<a href="/en/2026/12/04/budget-report-released">Budget report released by the province</a><a href="/search/x">Search results for something long</a>'
+    assert [i["u"] for i in parse_html(h, "https://news.novascotia.ca/", J["ns"][2][0][2])] == ["https://news.novascotia.ca/en/2026/12/04/budget-report-released"]
+
+if __name__ == "__main__":
+    demo()
+    urls = sorted({s[1] for v in J.values() for s in v[2]} | {s[1] for v in J.values() for s in v[3]})
+    with cf.ThreadPoolExecutor(12) as ex: pages = dict(zip(urls, ex.map(fetch, urls)))
+    try: old = json.load(open(OUT, encoding="utf-8"))
+    except (OSError, ValueError): old = {}
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    news, fails = build(pages, old, now)
+    if json.dumps(news, sort_keys=True) == json.dumps(old.get("j"), sort_keys=True):
+        print("No change; %d sources failed" % len(fails)); sys.exit(0)
+    json.dump({"updated": now, "j": news}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("Wrote", OUT, "| failed sources:", fails or "none")
