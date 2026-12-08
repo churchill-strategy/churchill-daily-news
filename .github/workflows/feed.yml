@@ -33,7 +33,8 @@ jobs:
             git add feed/news.json archive
             if ! git diff --cached --quiet -- feed/news.json archive; then
               git commit -m "Update news feed"
-              git pull --rebase origin main
+              # Another run may have pushed a feed meanwhile; this build is newer, so keep ours on a conflict
+              git pull --rebase -X theirs origin main
               git push
             fi
             if [ "$i" -lt "$n" ]; then sleep 540; git pull --rebase origin main; fi
