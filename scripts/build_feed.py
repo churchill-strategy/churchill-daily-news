@@ -56,18 +56,23 @@ J = {
         [("CBC News", CBC % "britishcolumbia", both(r"surrey")), ("Global News", GLB % "bc", both(r"surrey"))]),
 }
 
-# Hansard (debate transcripts): code -> [(chamber, index page, link regex)]. The regex's named group d is the sitting
-# date (YYYYMMDD or YYYY-MM-DD); n, if present, is a sitting number. Without d, the date is taken from the first
-# YYYY-MM-DD within 400 characters after the link (Manitoba), else the date the link was first seen.
-# Not yet covered: BC (Hansard page moved), SK (daily list one page deeper), NS (times out), NL (no current list),
-# ON, YT, NT and PE (their sites refuse GitHub's servers).
+# Hansard (debate transcripts): code -> [(chamber, index page, link regex[, prefix])]. Named groups: d = sitting date
+# (YYYYMMDD or YYYY-MM-DD), dmy = date as 23mar26 (Nova Scotia), n = sitting number. With a prefix, the regex is run
+# over the raw page (a JSON feed) and the link is prefix + match; otherwise over the page's links. Without a date in
+# the link: the House of Commons page title's date for its own sitting, else the first YYYY-MM-DD within 400
+# characters after the link (Manitoba), else the date the link was first seen.
+# Not covered: ON, YT, NT, PE and NL (their sites refuse GitHub's servers or list no current session).
 HANSARD = {
  "ca": [("House of Commons", "https://www.ourcommons.ca/documentviewer/en/house/latest/hansard", r"/documentviewer/en/\d+-\d+/house/sitting-(?P<n>\d+)/hansard$"),
         ("Senate", "https://sencanada.ca/en/in-the-chamber/debates/", r"/en/content/sen/chamber/\d+/debates/(?P<n>\d+)db_(?P<d>\d{4}-\d\d-\d\d)-e$")],
  "ab": [("Legislative Assembly of Alberta", "https://www.assembly.ab.ca/assembly-business/transcripts/transcripts-by-type", r"/hansards/han/legislature_\d+/session_\d+/(?P<d>\d{8})_\d{4}_\d+_han\.pdf$")],
+ "bc": [("Legislative Assembly of British Columbia", "https://api.lims.leg.bc.ca/hdms/debates/43rd3rd", r"Debates/43rd\w+/(?P<d>\d{8})(?:am|pm)?-Hansard-n(?P<n>\d+)\.html", "https://www.leg.bc.ca/hansard-content/"),
+        ("Legislative Assembly of British Columbia", "https://api.lims.leg.bc.ca/hdms/debates/43rd2nd", r"Debates/43rd\w+/(?P<d>\d{8})(?:am|pm)?-Hansard-n(?P<n>\d+)\.html", "https://www.leg.bc.ca/hansard-content/")],
+ "sk": [("Legislative Assembly of Saskatchewan", "https://www.legassembly.sk.ca/api/documents?start=2024-11-01&end=2029-12-31&committee=&type=Debates&sort=committee", r"https://docs\.legassembly\.sk\.ca/legdocs/Assembly/Debates/\w+/(?P<d>\d{8})Debates(?:-AM|-PM)?\.pdf", "")],
  "mb": [("Legislative Assembly of Manitoba", "https://www.gov.mb.ca/legislature/hansard/hansard.html", r"/legislature/hansard/\w+/hansardpdf/(?P<n>\w+)\.pdf$")],
  "qc": [("Assemblée nationale du Québec", "https://www.assnat.qc.ca/en/travaux-parlementaires/journaux-debats.html", r"/assemblee-nationale/\d+-\d+/journal-debats/(?P<d>\d{8})/\d+\.html$")],
  "nb": [("Legislative Assembly of New Brunswick", "https://www.legnb.ca/en/house-business/hansard", r"/hansard/(?P<n>\d+) (?P<d>\d{4}-\d\d-\d\d)\w*\.pdf$")],
+ "ns": [("Nova Scotia House of Assembly", "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1", r"/proceedings/hansard/\d+-\d+/h(?P<dmy>\d\d[a-z]{3}\d\d)\w*\.pdf$")],
  "nu": [("Legislative Assembly of Nunavut", "https://www.assembly.nu.ca/hansard", r"/sites/default/files/\d{4}-\d\d/(?P<d>\d{8})_[^/]*English[^/]*\.pdf$")],
 }
 
@@ -75,19 +80,26 @@ def ymd(s):
     s = s.replace("-", "")
     return "%s-%s-%sT00:00:00Z" % (s[:4], s[4:6], s[6:8]) if len(s) == 8 else ""
 
-def parse_hansard(text, base, chamber, pattern):
-    """Index page -> [{t, u, d}], one per sitting transcript, newest first as the page lists them."""
+def parse_hansard(text, base, chamber, pattern, prefix=None):
+    """Index page or JSON feed -> [{t, u, d}], one per sitting transcript."""
+    if prefix is None: found = [(m.end(), m.group(1)) for m in re.finditer(r'<a\b[^>]*\bhref="([^"#]+)"', text)]
+    else: found = [(m.end(), prefix + m.group(0)) for m in re.finditer(pattern, text)]
+    title = re.search(r"<title>[^<]*No\. (\d+) - (\w+ \d+, \d{4})", text)
     out, seen = [], set()
-    for m in re.finditer(r'<a\b[^>]*\bhref="([^"#]+)"', text):
-        u = urllib.parse.urljoin(base, m.group(1).replace("\\", "/")).replace(" ", "%20")
+    for end, href in found:
+        u = urllib.parse.urljoin(base, href.replace("\\", "/")).replace(" ", "%20").split("?")[0] if prefix is None else href
         g = re.search(pattern, urllib.parse.unquote(u))
         if not g or u in seen: continue
         seen.add(u)
-        d = ymd(g.groupdict().get("d") or "")
-        if not d:
-            near = re.search(r"\d{4}-\d\d-\d\d", text[m.end():m.end() + 400])
+        gd, n = g.groupdict(), g.groupdict().get("n")
+        d = ymd(gd.get("d") or "")
+        if not d and gd.get("dmy"):
+            d = dt.datetime.strptime(gd["dmy"], "%d%b%y").strftime("%Y-%m-%dT00:00:00Z")
+        if not d and title and n == title.group(1):
+            d = dt.datetime.strptime(title.group(2), "%B %d, %Y").strftime("%Y-%m-%dT00:00:00Z")
+        if not d and prefix is None:
+            near = re.search(r"\d{4}-\d\d-\d\d", text[end:end + 400])
             d = ymd(near.group(0)) if near else ""
-        n = g.groupdict().get("n")
         when_ = dt.date.fromisoformat(d[:10]).strftime("%B %-d, %Y") if d else ""
         t = chamber + " Hansard" + (", " + when_ if when_ else "") + (" (sitting " + n + ")" if n and n.isdigit() else "")
         out.append({"t": t, "u": u, "d": d})
@@ -173,11 +185,11 @@ def build(pages, old, now):
                 row[kind] = uniq[:KEEP]
         if code in HANSARD:
             items, ok = [], False
-            for chamber, url, pat in HANSARD[code]:
+            for chamber, url, pat, *pre in HANSARD[code]:
                 text = pages.get(url)
                 if text is None: fails.append(url); continue
                 ok = True
-                items += [{"t": i["t"], "u": i["u"], "d": i["d"] or first_seen.get(i["u"]) or now, "s": chamber} for i in parse_hansard(text, url, chamber, pat)]
+                items += [{"t": i["t"], "u": i["u"], "d": i["d"] or first_seen.get(i["u"]) or now, "s": chamber} for i in parse_hansard(text, url, chamber, pat, *pre)]
             row["hansard"] = sorted(items, key=lambda i: i["d"], reverse=True)[:KEEP] if ok else prev.get("hansard", [])
         row["has_official"] = bool(official)
         news[code] = row
@@ -221,6 +233,14 @@ def demo():
     assert parse_hansard(mb, "https://www.gov.mb.ca/", "MB", HANSARD["mb"][0][2])[0]["d"] == "2026-11-30T00:00:00Z"
     nb = '<a href="https://www.legnb.ca/content/house_business\\61\\3\\hansard\\08 2026-10-30bil.pdf">x</a>'
     assert parse_hansard(nb, "https://www.legnb.ca/", "NB", HANSARD["nb"][0][2])[0]["t"] == "NB Hansard, October 30, 2026 (sitting 08)"
+    bc = '{"redirectLink":"Debates/43rd2nd/20260528pm-Hansard-n188.html"}'
+    assert parse_hansard(bc, "", "BC", *HANSARD["bc"][0][2:])[0]["u"] == "https://www.leg.bc.ca/hansard-content/Debates/43rd2nd/20260528pm-Hansard-n188.html"
+    ns = '<a href="https://nslegislature.ca/sites/default/files/pdfs/proceedings/hansard/65-1/h23mar26.pdf?3532">PDF</a>'
+    assert parse_hansard(ns, "https://nslegislature.ca/", "NS", HANSARD["ns"][0][2])[0]["d"] == "2026-03-23T00:00:00Z"
+    hoc = '<title>Debates (Hansard) No. 179 - December 5, 2026 (45-1)</title><a href="/documentviewer/en/45-1/house/sitting-179/hansard">x</a>'
+    assert parse_hansard(hoc, "https://www.ourcommons.ca/", "HoC", HANSARD["ca"][0][2])[0]["d"] == "2026-12-05T00:00:00Z"
+    sk = '"mainUrl":"https://docs.legassembly.sk.ca/legdocs/Assembly/Debates/30L1S/20251022Debates-AM.pdf"'
+    assert parse_hansard(sk, "", "SK", *HANSARD["sk"][0][2:])[0]["d"] == "2025-10-22T00:00:00Z"
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         n = {"ab": {"name": "Alberta", "level": "provincial", "official": [{"t": "A", "u": "https://a", "d": "2026-12-07T00:00:00Z", "s": "Government of Alberta"}],
