@@ -157,6 +157,8 @@ def archive(news, root=ARCHIVE):
                 with open(path, "a", encoding="utf-8") as f:
                     f.write(json.dumps({"d": i["d"], "j": code, "name": row["name"], "level": row["level"], "kind": kind,
                                         "s": i["s"], "t": i["t"], "u": i["u"]}, ensure_ascii=False) + "\n")
+    months = sorted((f[:-6] for f in os.listdir(root) if f.endswith(".jsonl")), reverse=True)
+    json.dump(months, open(os.path.join(root, "index.json"), "w"))  # the archive page reads this to find the files
     return added
 
 def demo():
@@ -172,7 +174,7 @@ def demo():
     with tempfile.TemporaryDirectory() as tmp:
         n = {"ab": {"name": "Alberta", "level": "provincial", "official": [{"t": "A", "u": "https://a", "d": "2026-12-07T00:00:00Z", "s": "Government of Alberta"}],
                     "coverage": [{"t": "B", "u": "https://b", "d": "2026-11-30T00:00:00Z", "s": "CBC News"}]}}
-        assert archive(n, tmp) == 2 and archive(n, tmp) == 0 and sorted(os.listdir(tmp)) == ["2026-11.jsonl", "2026-12.jsonl"]
+        assert archive(n, tmp) == 2 and archive(n, tmp) == 0 and sorted(os.listdir(tmp)) == ["2026-11.jsonl", "2026-12.jsonl", "index.json"] and json.load(open(os.path.join(tmp, "index.json"))) == ["2026-12", "2026-11"]
 
 if __name__ == "__main__":
     demo()
