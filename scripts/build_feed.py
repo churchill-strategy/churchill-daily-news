@@ -215,6 +215,8 @@ def archive(news, root=ARCHIVE):
                 with open(path, "a", encoding="utf-8") as f:
                     f.write(json.dumps({"d": i["d"], "j": code, "name": row["name"], "level": row["level"], "kind": kind,
                                         "s": i["s"], "t": i["t"], "u": i["u"]}, ensure_ascii=False) + "\n")
+    for f in os.listdir(root):  # a month emptied by a correction is dropped from the list
+        if f.endswith(".jsonl") and os.path.getsize(os.path.join(root, f)) == 0: os.remove(os.path.join(root, f))
     months = sorted((f[:-6] for f in os.listdir(root) if f.endswith(".jsonl")), reverse=True)
     json.dump(months, open(os.path.join(root, "index.json"), "w"))  # the archive page reads this to find the files
     return added
