@@ -6,13 +6,16 @@
 #cs-news .csn-chip{font:600 14px/1 "Archivo","Helvetica Neue",Arial,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #D9D5CB;background:#fff;color:#15171C;cursor:pointer}
 #cs-news .csn-chip[aria-pressed="true"]{background:#15171C;border-color:#15171C;color:#fff}
 #cs-news .csn-chip:focus-visible,#cs-news a:focus-visible{outline:2px solid #3D2A4E;outline-offset:2px}
+#cs-news .csn-pick{display:grid;gap:6px;max-width:420px;font:600 13px/1.3 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5E594F}
+#cs-news .csn-pick select{font:500 17px/1.3 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;min-height:48px;width:100%;padding:12px 14px;border:1px solid #15171C;border-radius:10px;background:#fff;color:#15171C}
+#cs-news .csn-pick select:focus-visible{outline:2px solid #3D2A4E;outline-offset:2px}
 #cs-news .csn-grp{font:600 12px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5E594F;align-self:center;margin-right:2px}
 #cs-news .csn-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;align-items:start}
 #cs-news h3{display:flex;align-items:center;gap:8px;font:600 19px/1.25 "Fraunces",Georgia,serif;color:#15171C;margin:0 0 4px}
 #cs-news h3 svg{flex:none;width:24px;height:24px;fill:#B08D57}
 #cs-news ol{list-style:none;margin:0;padding:0;border-top:2px solid #15171C}
 #cs-news li{padding:14px 0;border-bottom:1px solid #E6E6E6;display:grid;gap:4px}
-#cs-news li a{font:500 16px/1.4 "Archivo","Helvetica Neue",Arial,sans-serif;color:#15171C;text-decoration:underline;text-decoration-color:#B08D57;text-underline-offset:3px}
+#cs-news li a{display:block;padding:3px 0;font:500 16px/1.4 "Archivo","Helvetica Neue",Arial,sans-serif;color:#15171C;text-decoration:underline;text-decoration-color:#B08D57;text-underline-offset:3px}
 #cs-news li a:hover{text-decoration-color:#15171C}
 #cs-news .csn-meta{font:400 13px/1.3 "JetBrains Mono",ui-monospace,monospace;color:#5E594F}
 #cs-news .csn-empty,#cs-news .csn-foot{font:400 14px/1.5 "Archivo","Helvetica Neue",Arial,sans-serif;color:#5E594F;margin:0}
@@ -43,7 +46,9 @@
   function draw(){
     if(!box||!data) return; var j=data.j[cur]; if(!j) return;
     var chips="";
-    if(codes.length>1){ var last=""; chips='<div class="csn-chips" role="group" aria-label="Choose a government">'+codes.map(function(c){ var x=data.j[c]; if(!x) return ""; var g="";
+    if(page){ var by={}; codes.forEach(function(c){ var x=data.j[c]; if(x) (by[x.level]=by[x.level]||[]).push('<option value="'+c+'"'+(c==cur?' selected':'')+'>'+esc(x.name)+'</option>'); });
+      chips='<label class="csn-pick">Choose a government<select>'+["federal","provincial","territorial","municipal"].map(function(l){ return by[l]?'<optgroup label="'+LV[l]+'">'+by[l].join("")+'</optgroup>':""; }).join("")+'</select></label>'; }
+    else if(codes.length>1){ var last=""; chips='<div class="csn-chips" role="group" aria-label="Choose a government">'+codes.map(function(c){ var x=data.j[c]; if(!x) return ""; var g="";
         if(page&&x.level!=last){ last=x.level; g='<span class="csn-grp">'+LV[x.level]+'</span>'; }
         return g+'<button type="button" class="csn-chip" data-c="'+c+'" aria-pressed="'+(c==cur)+'">'+esc(x.name)+'</button>'; }).join("")+'</div>'; }
     box.querySelector(".csn-body").innerHTML=chips+'<div class="csn-cols"><div><h3>'+IC.official+'Government releases</h3>'+list(j.official,"official",j)+'</div><div><h3>'+IC.coverage+'News coverage</h3>'+list(j.coverage,"coverage",j)+'</div></div>'+
@@ -54,10 +59,12 @@
     if(document.getElementById("cs-news")) return true;
     var head='<p class="'+(page?"csn-eye":"eyebrow")+'">Live news</p><h2 id="cs-news-h">'+(page?"Government news, as it is published":path=="/big-cities"?"Latest from city hall":"Latest from the government")+'</h2><p>Official releases and news coverage'+(page?" for the federal government, every province and territory, and eight big cities":"")+', side by side.</p>';
     var el=document.createElement("section"); el.id="cs-news"; el.setAttribute("aria-labelledby","cs-news-h");
-    if(page){ var main=document.querySelector("main")||document.body; el.className="csn-page"; el.innerHTML=head+'<div class="csn-body"></div>'; main.insertBefore(el,main.firstChild); }
+    if(page){ var main=document.querySelector("main")||document.body; el.className="csn-page"; el.innerHTML=head+'<div class="csn-body"></div>'; main.insertBefore(el,main.firstChild);
+      var hd=document.querySelector("header"); if(hd&&/fixed|absolute|sticky/.test(getComputedStyle(hd).position)){ var need=hd.getBoundingClientRect().bottom+window.scrollY+32-(el.getBoundingClientRect().top+window.scrollY); if(need>56) el.style.paddingTop=Math.round(need)+"px"; } }
     else { var root=document.getElementById("etk"); if(!root) return false; el.className="sec"; el.innerHTML='<div class="sec-head">'+head+'</div><div class="csn-body"></div>';
       var before=document.getElementById("etk-sec-leg")||document.getElementById("etk-sec-blog"); if(before&&before.parentNode) before.parentNode.insertBefore(el,before); else root.appendChild(el); }
     box=el; el.addEventListener("click",function(e){ var b=e.target.closest(".csn-chip"); if(b){ cur=b.getAttribute("data-c"); draw(); } });
+    el.addEventListener("change",function(e){ if(e.target.tagName=="SELECT"){ cur=e.target.value; draw(); var s=el.querySelector("select"); if(s) s.focus(); } });
     load(); setInterval(load,300000); return true;
   }
   var tries=0; (function go(){ if(!mount()&&tries++<40) setTimeout(go,250); })();
