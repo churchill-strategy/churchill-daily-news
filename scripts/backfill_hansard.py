@@ -43,6 +43,15 @@ def house():
         out.append({"t": "House of Commons Hansard, %s (sitting %d)" % (d.strftime("%B %-d, %Y"), n), "u": u, "d": d.strftime("%Y-%m-%dT00:00:00Z")})
     return out
 
+def apply(path):
+    items = json.load(open(path))
+    # Drop the Hansard lines archived so far, so each sitting is stored once, with its real date
+    for f in glob.glob(os.path.join(ARCHIVE, "*.jsonl")):
+        keep = [l for l in open(f, encoding="utf-8") if l.strip() and json.loads(l).get("kind") != "hansard"]
+        open(f, "w", encoding="utf-8").writelines(keep)
+    news = {c: {"name": J[c][0], "level": J[c][1], "hansard": v} for c, v in items.items()}
+    print("Archived", archive(news), "Hansard transcripts")
+
 if __name__ == "__main__" and sys.argv[2:] == ["apply"]:
     apply(sys.argv[1])
 elif __name__ == "__main__":
@@ -62,12 +71,3 @@ elif __name__ == "__main__":
     got = house(); print("ca house", len(got))
     items["ca"] += [dict(i, s="House of Commons") for i in got]
     json.dump(items, open(sys.argv[1], "w"))  # written to the archive by apply(), on the newest main
-
-def apply(path):
-    items = json.load(open(path))
-    # Drop the Hansard lines archived so far, so each sitting is stored once, with its real date
-    for f in glob.glob(os.path.join(ARCHIVE, "*.jsonl")):
-        keep = [l for l in open(f, encoding="utf-8") if l.strip() and json.loads(l).get("kind") != "hansard"]
-        open(f, "w", encoding="utf-8").writelines(keep)
-    news = {c: {"name": J[c][0], "level": J[c][1], "hansard": v} for c, v in items.items()}
-    print("Archived", archive(news), "Hansard transcripts")
