@@ -62,7 +62,7 @@
     if(page){ var main=document.querySelector("main")||document.body; el.className="csn-page"; el.innerHTML=head+'<div class="csn-body"></div>'; main.insertBefore(el,main.firstChild);
       var hd=document.querySelector("header"); if(hd&&/fixed|absolute|sticky/.test(getComputedStyle(hd).position)){ var need=hd.getBoundingClientRect().bottom+window.scrollY+32-(el.getBoundingClientRect().top+window.scrollY); if(need>56) el.style.paddingTop=Math.round(need)+"px"; } }
     else { var root=document.getElementById("etk"); if(!root) return false; el.className="sec"; el.innerHTML='<div class="sec-head">'+head+'</div><div class="csn-body"></div>';
-      var before=document.getElementById("etk-sec-leg")||document.getElementById("etk-sec-blog"); if(before&&before.parentNode) before.parentNode.insertBefore(el,before); else root.appendChild(el); }
+      var before=document.getElementById("etk-sec-leg")||document.getElementById("etk-sec-blog"); var pv=before&&before.previousElementSibling; if(pv&&/(^| )cs-chap( |$)/.test(pv.className)) before=pv; if(before&&before.parentNode) before.parentNode.insertBefore(el,before); else root.appendChild(el); }
     box=el; el.addEventListener("click",function(e){ var b=e.target.closest(".csn-chip"); if(b){ cur=b.getAttribute("data-c"); draw(); } });
     el.addEventListener("change",function(e){ if(e.target.tagName=="SELECT"){ cur=e.target.value; draw(); var s=el.querySelector("select"); if(s) s.focus(); } });
     load(); setInterval(load,300000); return true;
