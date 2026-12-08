@@ -94,7 +94,8 @@ def parse_hansard(text, base, chamber, pattern, prefix=None):
         gd, n = g.groupdict(), g.groupdict().get("n")
         d = ymd(gd.get("d") or "")
         if not d and gd.get("dmy"):
-            d = dt.datetime.strptime(gd["dmy"], "%d%b%y").strftime("%Y-%m-%dT00:00:00Z")
+            try: d = dt.datetime.strptime(gd["dmy"], "%d%b%y").strftime("%Y-%m-%dT00:00:00Z")
+            except ValueError: pass  # a file name that is not a date (seen: h67sep18)
         if not d and title and n == title.group(1):
             d = dt.datetime.strptime(title.group(2), "%B %d, %Y").strftime("%Y-%m-%dT00:00:00Z")
         if not d and prefix is None:
@@ -237,6 +238,7 @@ def demo():
     assert parse_hansard(bc, "", "BC", *HANSARD["bc"][0][2:])[0]["u"] == "https://www.leg.bc.ca/hansard-content/Debates/43rd2nd/20260528pm-Hansard-n188.html"
     ns = '<a href="https://nslegislature.ca/sites/default/files/pdfs/proceedings/hansard/65-1/h23mar26.pdf?3532">PDF</a>'
     assert parse_hansard(ns, "https://nslegislature.ca/", "NS", HANSARD["ns"][0][2])[0]["d"] == "2026-03-23T00:00:00Z"
+    assert parse_hansard(ns.replace("h23mar26", "h67sep18"), "https://nslegislature.ca/", "NS", HANSARD["ns"][0][2])[0]["d"] == ""
     hoc = '<title>Debates (Hansard) No. 179 - December 5, 2026 (45-1)</title><a href="/documentviewer/en/45-1/house/sitting-179/hansard">x</a>'
     assert parse_hansard(hoc, "https://www.ourcommons.ca/", "HoC", HANSARD["ca"][0][2])[0]["d"] == "2026-12-05T00:00:00Z"
     sk = '"mainUrl":"https://docs.legassembly.sk.ca/legdocs/Assembly/Debates/30L1S/20251022Debates-AM.pdf"'
