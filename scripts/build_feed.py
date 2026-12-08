@@ -138,6 +138,27 @@ def build(pages, old, now):
         news[code] = row
     return news, sorted(set(fails))
 
+ARCHIVE = os.path.join(os.path.dirname(OUT), "..", "archive")
+
+def archive(news, root=ARCHIVE):
+    """Append every item not yet archived to archive/YYYY-MM.jsonl (month of its date). Returns count added.
+    The feed keeps only the latest KEEP per list; this keeps everything it ever showed."""
+    os.makedirs(root, exist_ok=True)
+    seen, added = {}, 0
+    for code, row in news.items():
+        for kind in ("official", "coverage"):
+            for i in row.get(kind, []):
+                path = os.path.join(root, i["d"][:7] + ".jsonl")
+                if path not in seen:
+                    try: seen[path] = {json.loads(l)["u"] for l in open(path, encoding="utf-8") if l.strip()}
+                    except OSError: seen[path] = set()
+                if i["u"] in seen[path]: continue
+                seen[path].add(i["u"]); added += 1
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"d": i["d"], "j": code, "name": row["name"], "level": row["level"], "kind": kind,
+                                        "s": i["s"], "t": i["t"], "u": i["u"]}, ensure_ascii=False) + "\n")
+    return added
+
 def demo():
     rss = '<rss><channel><item><title><![CDATA[Premier &amp; cabinet meet]]></title><link>https://x.ca/a</link><pubDate>Mon, 07 Dec 2026 10:00:00 -0700</pubDate><description>x</description></item><item><title>Storm closes highway</title><link>https://x.ca/b</link><pubDate>Mon, 07 Dec 2026 09:00:00 -0700</pubDate></item></channel></rss>'
     got = parse_feed(rss)
@@ -147,6 +168,11 @@ def demo():
     assert parse_feed(atom)[0] == {"t": "Statement", "u": "https://c.ca/s", "d": "2026-12-07T12:00:00Z", "x": "Statement "}
     h = '<a href="/en/2026/12/04/budget-report-released">Budget report released by the province</a><a href="/search/x">Search results for something long</a>'
     assert [i["u"] for i in parse_html(h, "https://news.novascotia.ca/", J["ns"][2][0][2])] == ["https://news.novascotia.ca/en/2026/12/04/budget-report-released"]
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        n = {"ab": {"name": "Alberta", "level": "provincial", "official": [{"t": "A", "u": "https://a", "d": "2026-12-07T00:00:00Z", "s": "Government of Alberta"}],
+                    "coverage": [{"t": "B", "u": "https://b", "d": "2026-11-30T00:00:00Z", "s": "CBC News"}]}}
+        assert archive(n, tmp) == 2 and archive(n, tmp) == 0 and sorted(os.listdir(tmp)) == ["2026-11.jsonl", "2026-12.jsonl"]
 
 if __name__ == "__main__":
     demo()
@@ -156,6 +182,7 @@ if __name__ == "__main__":
     except (OSError, ValueError): old = {}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     news, fails = build(pages, old, now)
+    print("Archived", archive(news), "new items")
     if json.dumps(news, sort_keys=True) == json.dumps(old.get("j"), sort_keys=True):
         print("No change; %d sources failed" % len(fails)); sys.exit(0)
     json.dump({"updated": now, "j": news}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
