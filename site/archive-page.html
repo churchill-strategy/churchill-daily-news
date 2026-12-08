@@ -30,17 +30,17 @@ section:has(#csa) .section-background{background:#FFFFFF!important}
 <div id="csa">
   <p class="eye">Government news archive</p>
   <h1>Every release and story, kept.</h1>
-  <p class="lede">Government news releases and media coverage from Ottawa, every province and territory, and Canada's biggest cities, since our live feed began on December 7, 2026. Search by word, place, source or month.</p>
+  <p class="lede">Government news releases, Hansard debate transcripts and media coverage from Ottawa, every province and territory, and Canada's biggest cities, since our live feed began on December 7, 2026. Search by word, place, source or month.</p>
   <form role="search" onsubmit="return false">
     <label>Search<input type="search" id="csa-q" placeholder="Budget, transit, premier…" autocomplete="off"></label>
     <label>Where<select id="csa-j"><option value="">Everywhere</option></select></label>
-    <label>Type<select id="csa-k"><option value="">Both</option><option value="official">Government releases</option><option value="coverage">Media stories</option></select></label>
+    <label>Type<select id="csa-k"><option value="">Both</option><option value="official">Government releases</option><option value="coverage">Media stories</option><option value="hansard">Hansard</option></select></label>
     <label>Month<select id="csa-m"><option value="">All months</option></select></label>
   </form>
   <p class="count" id="csa-n" role="status" aria-live="polite">Loading the archive…</p>
   <ol id="csa-list"></ol>
   <button type="button" class="more" id="csa-more" hidden>Show more</button>
-  <p class="fine">Headlines are shown as each source published them, with a link to the original. Media stories are filtered to government and politics. See today's news on <a href="/government-news">Government News</a>.</p>
+  <p class="fine">Headlines are shown as each source published them, with a link to the original. Media stories are filtered to government and politics. Hansard links go to each legislature's official transcript. See today's news on <a href="/government-news">Government News</a>.</p>
 </div>
 <script>
 (function(){
@@ -59,7 +59,7 @@ section:has(#csa) .section-background{background:#FFFFFF!important}
     $("csa-n").textContent=hits.length.toLocaleString("en-CA")+(hits.length===1?" item":" items");
     $("csa-list").innerHTML=hits.slice(0,shown).map(function(i){
       return '<li><time datetime="'+esc(i.d)+'">'+esc(fmt.format(new Date(i.d)))+'</time><div><a href="'+esc(i.u)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a>'+
-        '<span class="meta"><span class="tag'+(i.kind==="official"?" off":"")+'">'+(i.kind==="official"?"Release":"Story")+'</span>'+esc(i.s)+' · '+esc(i.name)+'</span></div></li>';
+        '<span class="meta"><span class="tag'+(i.kind==="coverage"?"":" off")+'">'+({official:"Release",coverage:"Story",hansard:"Hansard"}[i.kind]||"Story")+'</span>'+esc(i.s)+' · '+esc(i.name)+'</span></div></li>';
     }).join("");
     $("csa-more").hidden=hits.length<=shown;
   }

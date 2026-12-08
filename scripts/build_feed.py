@@ -56,6 +56,43 @@ J = {
         [("CBC News", CBC % "britishcolumbia", both(r"surrey")), ("Global News", GLB % "bc", both(r"surrey"))]),
 }
 
+# Hansard (debate transcripts): code -> [(chamber, index page, link regex)]. The regex's named group d is the sitting
+# date (YYYYMMDD or YYYY-MM-DD); n, if present, is a sitting number. Without d, the date is taken from the first
+# YYYY-MM-DD within 400 characters after the link (Manitoba), else the date the link was first seen.
+# Not yet covered: BC (Hansard page moved), SK (daily list one page deeper), NS (times out), NL (no current list),
+# ON, YT, NT and PE (their sites refuse GitHub's servers).
+HANSARD = {
+ "ca": [("House of Commons", "https://www.ourcommons.ca/documentviewer/en/house/latest/hansard", r"/documentviewer/en/\d+-\d+/house/sitting-(?P<n>\d+)/hansard$"),
+        ("Senate", "https://sencanada.ca/en/in-the-chamber/debates/", r"/en/content/sen/chamber/\d+/debates/(?P<n>\d+)db_(?P<d>\d{4}-\d\d-\d\d)-e$")],
+ "ab": [("Legislative Assembly of Alberta", "https://www.assembly.ab.ca/assembly-business/transcripts/transcripts-by-type", r"/hansards/han/legislature_\d+/session_\d+/(?P<d>\d{8})_\d{4}_\d+_han\.pdf$")],
+ "mb": [("Legislative Assembly of Manitoba", "https://www.gov.mb.ca/legislature/hansard/hansard.html", r"/legislature/hansard/\w+/hansardpdf/(?P<n>\w+)\.pdf$")],
+ "qc": [("Assemblée nationale du Québec", "https://www.assnat.qc.ca/en/travaux-parlementaires/journaux-debats.html", r"/assemblee-nationale/\d+-\d+/journal-debats/(?P<d>\d{8})/\d+\.html$")],
+ "nb": [("Legislative Assembly of New Brunswick", "https://www.legnb.ca/en/house-business/hansard", r"/hansard/(?P<n>\d+) (?P<d>\d{4}-\d\d-\d\d)\w*\.pdf$")],
+ "nu": [("Legislative Assembly of Nunavut", "https://www.assembly.nu.ca/hansard", r"/sites/default/files/\d{4}-\d\d/(?P<d>\d{8})_[^/]*English[^/]*\.pdf$")],
+}
+
+def ymd(s):
+    s = s.replace("-", "")
+    return "%s-%s-%sT00:00:00Z" % (s[:4], s[4:6], s[6:8]) if len(s) == 8 else ""
+
+def parse_hansard(text, base, chamber, pattern):
+    """Index page -> [{t, u, d}], one per sitting transcript, newest first as the page lists them."""
+    out, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*\bhref="([^"#]+)"', text):
+        u = urllib.parse.urljoin(base, m.group(1).replace("\\", "/")).replace(" ", "%20")
+        g = re.search(pattern, urllib.parse.unquote(u))
+        if not g or u in seen: continue
+        seen.add(u)
+        d = ymd(g.groupdict().get("d") or "")
+        if not d:
+            near = re.search(r"\d{4}-\d\d-\d\d", text[m.end():m.end() + 400])
+            d = ymd(near.group(0)) if near else ""
+        n = g.groupdict().get("n")
+        when_ = dt.date.fromisoformat(d[:10]).strftime("%B %-d, %Y") if d else ""
+        t = chamber + " Hansard" + (", " + when_ if when_ else "") + (" (sitting " + n + ")" if n and n.isdigit() else "")
+        out.append({"t": t, "u": u, "d": d})
+    return out
+
 def clean(s):
     s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", s or "", flags=re.S)
     return re.sub(r"\s+", " ", html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", s)))).strip()
@@ -109,7 +146,7 @@ def fetch(url):
 
 def build(pages, old, now):
     """pages: url -> text|None. old: previous news.json. Returns (news, failures)."""
-    first_seen = {i["u"]: i["d"] for j in old.get("j", {}).values() for k in ("official", "coverage") for i in j.get(k, [])}
+    first_seen = {i["u"]: i["d"] for j in old.get("j", {}).values() for k in ("official", "coverage", "hansard") for i in j.get(k, [])}
     news, fails = {}, []
     for code, (name, level, official, coverage) in J.items():
         prev = old.get("j", {}).get(code, {})
@@ -134,6 +171,14 @@ def build(pages, old, now):
                     key = i["t"].lower()
                     if key not in seen: seen.add(key); uniq.append(i)
                 row[kind] = uniq[:KEEP]
+        if code in HANSARD:
+            items, ok = [], False
+            for chamber, url, pat in HANSARD[code]:
+                text = pages.get(url)
+                if text is None: fails.append(url); continue
+                ok = True
+                items += [{"t": i["t"], "u": i["u"], "d": i["d"] or first_seen.get(i["u"]) or now, "s": chamber} for i in parse_hansard(text, url, chamber, pat)]
+            row["hansard"] = sorted(items, key=lambda i: i["d"], reverse=True)[:KEEP] if ok else prev.get("hansard", [])
         row["has_official"] = bool(official)
         news[code] = row
     return news, sorted(set(fails))
@@ -146,7 +191,7 @@ def archive(news, root=ARCHIVE):
     os.makedirs(root, exist_ok=True)
     seen, added = {}, 0
     for code, row in news.items():
-        for kind in ("official", "coverage"):
+        for kind in ("official", "coverage", "hansard"):
             for i in row.get(kind, []):
                 path = os.path.join(root, i["d"][:7] + ".jsonl")
                 if path not in seen:
@@ -170,6 +215,12 @@ def demo():
     assert parse_feed(atom)[0] == {"t": "Statement", "u": "https://c.ca/s", "d": "2026-12-07T12:00:00Z", "x": "Statement "}
     h = '<a href="/en/2026/12/04/budget-report-released">Budget report released by the province</a><a href="/search/x">Search results for something long</a>'
     assert [i["u"] for i in parse_html(h, "https://news.novascotia.ca/", J["ns"][2][0][2])] == ["https://news.novascotia.ca/en/2026/12/04/budget-report-released"]
+    ab = '<a href="https://docs.assembly.ab.ca/LADDAR_files\\docs\\hansards\\han\\legislature_31\\session_2\\20261202_1330_01_han.pdf">PDF</a>'
+    assert parse_hansard(ab, "https://www.assembly.ab.ca/", "Legislative Assembly of Alberta", HANSARD["ab"][0][2]) == [{"t": "Legislative Assembly of Alberta Hansard, December 2, 2026", "u": "https://docs.assembly.ab.ca/LADDAR_files/docs/hansards/han/legislature_31/session_2/20261202_1330_01_han.pdf", "d": "2026-12-02T00:00:00Z"}]
+    mb = '<a href="/legislature/hansard/43rd_4th/hansardpdf/9.pdf">pdf</a></td><td><a href="x/2026-11-30-chambers.mp4">video</a>'
+    assert parse_hansard(mb, "https://www.gov.mb.ca/", "MB", HANSARD["mb"][0][2])[0]["d"] == "2026-11-30T00:00:00Z"
+    nb = '<a href="https://www.legnb.ca/content/house_business\\61\\3\\hansard\\08 2026-10-30bil.pdf">x</a>'
+    assert parse_hansard(nb, "https://www.legnb.ca/", "NB", HANSARD["nb"][0][2])[0]["t"] == "NB Hansard, October 30, 2026 (sitting 08)"
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         n = {"ab": {"name": "Alberta", "level": "provincial", "official": [{"t": "A", "u": "https://a", "d": "2026-12-07T00:00:00Z", "s": "Government of Alberta"}],
@@ -178,7 +229,7 @@ def demo():
 
 if __name__ == "__main__":
     demo()
-    urls = sorted({s[1] for v in J.values() for s in v[2]} | {s[1] for v in J.values() for s in v[3]})
+    urls = sorted({s[1] for v in J.values() for s in v[2]} | {s[1] for v in J.values() for s in v[3]} | {h[1] for v in HANSARD.values() for h in v})
     with cf.ThreadPoolExecutor(12) as ex: pages = dict(zip(urls, ex.map(fetch, urls)))
     try: old = json.load(open(OUT, encoding="utf-8"))
     except (OSError, ValueError): old = {}
