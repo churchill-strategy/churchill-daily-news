@@ -29,13 +29,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           n=1; if [ "${{ github.event_name }}" != "schedule" ]; then n=6; fi
           for i in $(seq 1 $n); do
-            python scripts/build_feed.py
-            git add feed/news.json archive
-            if ! git diff --cached --quiet -- feed/news.json archive; then
-              git commit -m "Update news feed"
-              # Another run may have pushed a feed meanwhile; this build is newer, so keep ours on a conflict
-              git pull --rebase -X theirs origin main
-              git push
-            fi
-            if [ "$i" -lt "$n" ]; then sleep 540; git pull --rebase origin main; fi
+            # Build on the newest main and push straight away; if another push got in first, rebuild once on top of it.
+            # (A rebase could drop archive lines written by another run.)
+            for try in 1 2; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python scripts/build_feed.py
+              git add feed/news.json archive
+              git diff --cached --quiet -- feed/news.json archive && break
+              git commit -q -m "Update news feed"
+              git push -q && break
+            done
+            if [ "$i" -lt "$n" ]; then sleep 540; fi
           done
