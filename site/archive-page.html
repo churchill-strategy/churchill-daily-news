@@ -1,6 +1,10 @@
 <!-- /news-archive page code block. Source of truth: churchill-daily-news/site/archive-page.html.
      Reads archive/index.json and archive/YYYY-MM.jsonl, written by scripts/build_feed.py. -->
 <style>
+/* Fluid Engine: let this block span the full grid, on a white section, whatever size it was drawn */
+.fe-block:has(#csa){grid-area:auto/1/auto/-1!important;height:auto!important}
+.fluid-engine:has(#csa){grid-template-rows:auto!important}
+section:has(#csa) .section-background{background:#FFFFFF!important}
 #csa{--ink:#15171C;--bone:#F3EFE7;--paper:#FBF9F4;--brass:#B08D57;--bdeep:#7A5F35;--mute:#5E594F;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;color:var(--ink);max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(16px,4vw,48px)}
 #csa *{box-sizing:border-box}
 #csa .eye{margin:0;font:500 13px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bdeep)}
