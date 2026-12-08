@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build feed/news.json: latest government releases and news coverage for every
 jurisdiction churchillstrategy.ca tracks. Stdlib only. Headlines and links are copied
-as published; nothing is rewritten. Run by .github/workflows/feed.yml every 10 minutes."""
+as published; nothing is rewritten. Run by .github/workflows/feed.yml every 10 minutes, and on every push to this file."""
 import concurrent.futures as cf, datetime as dt, email.utils, html, json, os, re, sys, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
