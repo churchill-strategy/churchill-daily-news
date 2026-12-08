@@ -57,7 +57,7 @@ J = {
 }
 
 # Hansard (debate transcripts): code -> [(chamber, index page, link regex[, prefix])]. Named groups: d = sitting date
-# (YYYYMMDD or YYYY-MM-DD), dmy = date as 23mar26 (Nova Scotia), n = sitting number. With a prefix, the regex is run
+# (YYYYMMDD or YYYY-MM-DD), ybd = date as 26sep18 (Nova Scotia), n = sitting number. With a prefix, the regex is run
 # over the raw page (a JSON feed) and the link is prefix + match; otherwise over the page's links. Without a date in
 # the link: the House of Commons page title's date for its own sitting, else the first YYYY-MM-DD within 400
 # characters after the link (Manitoba), else the date the link was first seen.
@@ -72,7 +72,7 @@ HANSARD = {
  "mb": [("Legislative Assembly of Manitoba", "https://www.gov.mb.ca/legislature/hansard/hansard.html", r"/legislature/hansard/\w+/hansardpdf/(?P<n>\w+)\.pdf$")],
  "qc": [("Assemblée nationale du Québec", "https://www.assnat.qc.ca/en/travaux-parlementaires/journaux-debats.html", r"/assemblee-nationale/\d+-\d+/journal-debats/(?P<d>\d{8})/\d+\.html$")],
  "nb": [("Legislative Assembly of New Brunswick", "https://www.legnb.ca/en/house-business/hansard", r"/hansard/(?P<n>\d+) (?P<d>\d{4}-\d\d-\d\d)\w*\.pdf$")],
- "ns": [("Nova Scotia House of Assembly", "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1", r"/proceedings/hansard/\d+-\d+/h(?P<dmy>\d\d[a-z]{3}\d\d)\w*\.pdf$")],
+ "ns": [("Nova Scotia House of Assembly", "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1", r"/hansard-debates/assembly-\d+-session-\d+/house_(?P<ybd>\d\d[a-z]{3}\d\d)$")],
  "nu": [("Legislative Assembly of Nunavut", "https://www.assembly.nu.ca/hansard", r"/sites/default/files/\d{4}-\d\d/(?P<d>\d{8})_[^/]*English[^/]*\.pdf$")],
 }
 
@@ -93,9 +93,9 @@ def parse_hansard(text, base, chamber, pattern, prefix=None):
         seen.add(u)
         gd, n = g.groupdict(), g.groupdict().get("n")
         d = ymd(gd.get("d") or "")
-        if not d and gd.get("dmy"):
-            try: d = dt.datetime.strptime(gd["dmy"], "%d%b%y").strftime("%Y-%m-%dT00:00:00Z")
-            except ValueError: pass  # a file name that is not a date (seen: h67sep18)
+        if not d and gd.get("ybd"):
+            try: d = dt.datetime.strptime(gd["ybd"], "%y%b%d").strftime("%Y-%m-%dT00:00:00Z")
+            except ValueError: pass
         if not d and title and n == title.group(1):
             d = dt.datetime.strptime(title.group(2), "%B %d, %Y").strftime("%Y-%m-%dT00:00:00Z")
         if not d and prefix is None:
@@ -236,9 +236,8 @@ def demo():
     assert parse_hansard(nb, "https://www.legnb.ca/", "NB", HANSARD["nb"][0][2])[0]["t"] == "NB Hansard, October 30, 2026 (sitting 08)"
     bc = '{"redirectLink":"Debates/43rd2nd/20260528pm-Hansard-n188.html"}'
     assert parse_hansard(bc, "", "BC", *HANSARD["bc"][0][2:])[0]["u"] == "https://www.leg.bc.ca/hansard-content/Debates/43rd2nd/20260528pm-Hansard-n188.html"
-    ns = '<a href="https://nslegislature.ca/sites/default/files/pdfs/proceedings/hansard/65-1/h23mar26.pdf?3532">PDF</a>'
-    assert parse_hansard(ns, "https://nslegislature.ca/", "NS", HANSARD["ns"][0][2])[0]["d"] == "2026-03-23T00:00:00Z"
-    assert parse_hansard(ns.replace("h23mar26", "h67sep18"), "https://nslegislature.ca/", "NS", HANSARD["ns"][0][2])[0]["d"] == ""
+    ns = '<a href="/legislative-business/hansard-debates/assembly-65-session-1/house_26sep18">2026-Sep-18</a>'
+    assert parse_hansard(ns, "https://nslegislature.ca/x", "NS", HANSARD["ns"][0][2]) == [{"t": "NS Hansard, September 18, 2026", "u": "https://nslegislature.ca/legislative-business/hansard-debates/assembly-65-session-1/house_26sep18", "d": "2026-09-18T00:00:00Z"}]
     hoc = '<title>Debates (Hansard) No. 179 - December 5, 2026 (45-1)</title><a href="/documentviewer/en/45-1/house/sitting-179/hansard">x</a>'
     assert parse_hansard(hoc, "https://www.ourcommons.ca/", "HoC", HANSARD["ca"][0][2])[0]["d"] == "2026-12-05T00:00:00Z"
     sk = '"mainUrl":"https://docs.legassembly.sk.ca/legdocs/Assembly/Debates/30L1S/20251022Debates-AM.pdf"'
