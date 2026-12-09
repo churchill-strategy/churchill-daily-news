@@ -32,7 +32,7 @@
     var debtSub = f.debt != null && f.debt_pct_gdp != null ? f.debt_pct_gdp + '% of GDP' : (f.debt == null ? 'share of GDP' : '');
     var s = document.createElement('section'); s.className = 'csf'; s.id = 'finances'; s.setAttribute('aria-labelledby', 'csf-h');
     s.innerHTML = '<p class="cue">Public finances \u00b7 ' + esc(f.year) + '</p><h2 id="csf-h">' + esc(f.name) + ': the books.</h2>' +
-      '<div class="row"><div class="stat"><b>' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
+      '<div class="row"><div class="stat"><b>' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + ', ' + esc(f.year) + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
       '<div class="stat"><b>' + esc(debt) + '</b><span>' + esc(f.debt_label) + (debtSub ? ' \u00b7 ' + esc(debtSub) : '') + '</span></div></div>' +
       '<p class="src">Source: <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.update) + ', ' + day(f.date) + '</a>. Figures are the government\'s own forecasts and change with each update.</p>';
     return s;
