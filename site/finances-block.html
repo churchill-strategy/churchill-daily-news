@@ -6,7 +6,7 @@
 .csfin h2{color:var(--ink)!important;margin:0 0 24px!important;font:800 clamp(28px,3vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}
 .csfin .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .csfin .stat{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
-.csfin .stat b{display:block;font:800 clamp(30px,3.4vw,44px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.csfin .stat b{display:block;font-variant-numeric:tabular-nums;font:800 clamp(30px,3.4vw,44px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
 .csfin .stat span{display:block;margin-top:10px;font:500 13px/1.35 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .csfin .stat small{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
 .csfin .src{margin:20px 0 0!important;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -26,14 +26,40 @@
   function day(d) { var p = d.split('-'); return MONTHS[+p[1] - 1] + (p[2] ? ' ' + (+p[2]) + ',' : '') + ' ' + p[0]; }
   // millions -> "$8.5 billion" / "$784 million"
   function money(m) { m = Math.abs(m); return m >= 1000 ? '$' + (Math.round(m / 100) / 10).toLocaleString('en-CA') + ' billion' : '$' + (Math.round(m * 10) / 10).toLocaleString('en-CA') + ' million'; }
+  // ticker: roll each number from 0 to its value; unit and decimals come from the final value so the text never changes shape
+  function fmt(kind, v, final) {
+    if (kind === 'pct') return v.toFixed(1) + '%';
+    var a = Math.abs(final);
+    if (a >= 1000) return '$' + (v / 1000).toLocaleString('en-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' billion';
+    var dec = a % 1 ? 1 : 0;
+    return '$' + v.toLocaleString('en-CA', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + ' million';
+  }
+  function tick(root) {
+    var els = root.querySelectorAll('b[data-to]');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function run() {
+      var t0 = null, D = 1800;
+      function frame(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4);
+        els.forEach(function (b) { var to = +b.dataset.to; b.textContent = fmt(b.dataset.kind, k < 1 ? Math.abs(to) * e : Math.abs(to), to); });
+        if (k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    if (still || !('IntersectionObserver' in window)) return;
+    els.forEach(function (b) { b.textContent = fmt(b.dataset.kind, 0, +b.dataset.to); });
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); run(); } }, { threshold: 0.4 });
+    io.observe(root);
+  }
   function card(f) {
     var surplus = f.balance >= 0;
     var debt = f.debt != null ? money(f.debt) : f.debt_pct_gdp + '%';
     var debtSub = f.debt != null && f.debt_pct_gdp != null ? f.debt_pct_gdp + '% of GDP' : (f.debt == null ? 'share of GDP' : '');
     var s = document.createElement('section'); s.className = 'csfin'; s.id = 'finances'; s.setAttribute('aria-labelledby', 'csfin-h');
     s.innerHTML = '<p class="cue">Public finances \u00b7 ' + esc(f.year) + '</p><h2 id="csfin-h">' + esc(f.name) + ': the books.</h2>' +
-      '<div class="row"><div class="stat"><b>' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + ', ' + esc(f.year) + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
-      '<div class="stat"><b>' + esc(debt) + '</b><span>' + esc(f.debt_label) + (debtSub ? ' \u00b7 ' + esc(debtSub) : '') + '</span></div></div>' +
+      '<div class="row"><div class="stat"><b data-kind="money" data-to="' + Math.abs(f.balance) + '">' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + ', ' + esc(f.year) + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
+      '<div class="stat"><b data-kind="' + (f.debt != null ? 'money' : 'pct') + '" data-to="' + (f.debt != null ? f.debt : f.debt_pct_gdp) + '">' + esc(debt) + '</b><span>' + esc(f.debt_label) + (debtSub ? ' \u00b7 ' + esc(debtSub) : '') + '</span></div></div>' +
       '<p class="src">Figures are the government\'s own forecasts and change with each update. Source: <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.update) + ', ' + day(f.date) + '</a></p>';
     return s;
   }
@@ -44,7 +70,7 @@
     var first = r.firstElementChild;
     if (first && first.nextSibling) r.insertBefore(el, first.nextSibling); else r.appendChild(el);
   }
-  function go(f) { if (document.getElementById('finances')) return; var el = card(f); place(el); if (!el.parentNode) setTimeout(function () { place(el); }, 1500); }
+  function go(f) { if (document.getElementById('finances')) return; var el = card(f); place(el); tick(el); if (!el.parentNode) setTimeout(function () { place(el); }, 1500); }
   fetch(DATA + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { var f = d && d.items && d.items[code]; if (f) setTimeout(function () { go(f); }, 600); }).catch(function () {});
 })();
