@@ -1,17 +1,17 @@
 <!-- Dec 9, 2026: public finances card (surplus or deficit, debt) on each tracker page. Data: site/finances.json in churchill-strategy/churchill-daily-news. Shows nothing if the file can't be read. -->
 <style id="cs-fin-css">
-.csf{--ink:#15171C;--bone:#F3EFE7;--deep:#7A5F35;--muted:#5E594F;--rule:rgba(21,23,28,.14);margin:56px 0;padding:40px;border-radius:24px;background:var(--bone);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
-.csf *{box-sizing:border-box}
-.csf .cue{margin:0 0 14px;font:500 13px/1.3 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
-.csf h2{color:var(--ink)!important;margin:0 0 24px;font:800 clamp(28px,3vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}
-.csf .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.csf .stat{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
-.csf .stat b{display:block;font:800 clamp(30px,3.4vw,44px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
-.csf .stat span{display:block;margin-top:10px;font:500 13px/1.35 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.csf .stat small{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
-.csf .src{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
-.csf .src a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}
-@media (max-width:640px){.csf{padding:26px 20px;margin:36px 0}.csf .row{grid-template-columns:minmax(0,1fr)}}
+.csfin{--ink:#15171C;--bone:#F3EFE7;--deep:#7A5F35;--muted:#5E594F;--rule:rgba(21,23,28,.14);margin:56px 0;padding:40px;border-radius:24px;background:var(--bone);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.csfin *{box-sizing:border-box}
+.csfin .cue{margin:0 0 14px;font:500 13px/1.3 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.csfin h2{color:var(--ink)!important;margin:0 0 24px!important;font:800 clamp(28px,3vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.csfin .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.csfin .stat{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
+.csfin .stat b{display:block;font:800 clamp(30px,3.4vw,44px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.csfin .stat span{display:block;margin-top:10px;font:500 13px/1.35 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csfin .stat small{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.csfin .src{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.csfin .src a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}
+@media (max-width:640px){.csfin{padding:26px 20px;margin:36px 0}.csfin .row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script id="cs-fin-js">
 (function () {
@@ -30,11 +30,11 @@
     var surplus = f.balance >= 0;
     var debt = f.debt != null ? money(f.debt) : f.debt_pct_gdp + '%';
     var debtSub = f.debt != null && f.debt_pct_gdp != null ? f.debt_pct_gdp + '% of GDP' : (f.debt == null ? 'share of GDP' : '');
-    var s = document.createElement('section'); s.className = 'csf'; s.id = 'finances'; s.setAttribute('aria-labelledby', 'csf-h');
-    s.innerHTML = '<p class="cue">Public finances \u00b7 ' + esc(f.year) + '</p><h2 id="csf-h">' + esc(f.name) + ': the books.</h2>' +
+    var s = document.createElement('section'); s.className = 'csfin'; s.id = 'finances'; s.setAttribute('aria-labelledby', 'csfin-h');
+    s.innerHTML = '<p class="cue">Public finances \u00b7 ' + esc(f.year) + '</p><h2 id="csfin-h">' + esc(f.name) + ': the books.</h2>' +
       '<div class="row"><div class="stat"><b>' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + ', ' + esc(f.year) + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
       '<div class="stat"><b>' + esc(debt) + '</b><span>' + esc(f.debt_label) + (debtSub ? ' \u00b7 ' + esc(debtSub) : '') + '</span></div></div>' +
-      '<p class="src">Source: <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.update) + ', ' + day(f.date) + '</a>. Figures are the government\'s own forecasts and change with each update.</p>';
+      '<p class="src">Figures are the government\'s own forecasts and change with each update. Source: <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.update) + ', ' + day(f.date) + '</a></p>';
     return s;
   }
   function place(el) {
