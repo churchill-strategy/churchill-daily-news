@@ -1,0 +1,51 @@
+<!-- Dec 9, 2026: public finances card (surplus or deficit, debt) on each tracker page. Data: site/finances.json in churchill-strategy/churchill-daily-news. Shows nothing if the file can't be read. -->
+<style id="cs-fin-css">
+.csf{--ink:#15171C;--bone:#F3EFE7;--deep:#7A5F35;--muted:#5E594F;--rule:rgba(21,23,28,.14);margin:56px 0;padding:40px;border-radius:24px;background:var(--bone);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.csf *{box-sizing:border-box}
+.csf .cue{margin:0 0 14px;font:500 13px/1.3 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.csf h2{color:var(--ink)!important;margin:0 0 24px;font:800 clamp(28px,3vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.csf .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.csf .stat{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
+.csf .stat b{display:block;font:800 clamp(30px,3.4vw,44px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.csf .stat span{display:block;margin-top:10px;font:500 13px/1.35 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csf .stat small{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.csf .src{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.csf .src a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}
+@media (max-width:640px){.csf{padding:26px 20px;margin:36px 0}.csf .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="cs-fin-js">
+(function () {
+  if (window.__csFin) return; window.__csFin = 1;
+  var DATA = 'https://raw.githubusercontent.com/churchill-strategy/churchill-daily-news/main/site/finances.json';
+  var PAGES = { '/canada-federal': 'CA', '/british-columbia-2026': 'BC', '/alberta-2027': 'AB', '/saskatchewan-2028': 'SK', '/manitoba-2027': 'MB', '/ontario-2030': 'ON', '/quebec-2030': 'QC',
+    '/new-brunswick-2028': 'NB', '/nova-scotia-2029': 'NS', '/pei-2027': 'PE', '/newfoundland-labrador-2029': 'NL', '/yukon-2029': 'YT', '/nwt-2027': 'NT', '/nunavut-2029': 'NU' };
+  var code = PAGES[location.pathname.replace(/\/+$/, '')];
+  if (!code) return;
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function day(d) { var p = d.split('-'); return MONTHS[+p[1] - 1] + (p[2] ? ' ' + (+p[2]) + ',' : '') + ' ' + p[0]; }
+  // millions -> "$8.5 billion" / "$784 million"
+  function money(m) { m = Math.abs(m); return m >= 1000 ? '$' + (Math.round(m / 100) / 10).toLocaleString('en-CA') + ' billion' : '$' + (Math.round(m * 10) / 10).toLocaleString('en-CA') + ' million'; }
+  function card(f) {
+    var surplus = f.balance >= 0;
+    var debt = f.debt != null ? money(f.debt) : f.debt_pct_gdp + '%';
+    var debtSub = f.debt != null && f.debt_pct_gdp != null ? f.debt_pct_gdp + '% of GDP' : (f.debt == null ? 'share of GDP' : '');
+    var s = document.createElement('section'); s.className = 'csf'; s.id = 'finances'; s.setAttribute('aria-labelledby', 'csf-h');
+    s.innerHTML = '<p class="cue">Public finances \u00b7 ' + esc(f.year) + '</p><h2 id="csf-h">' + esc(f.name) + ': the books.</h2>' +
+      '<div class="row"><div class="stat"><b>' + money(f.balance) + '</b><span>Projected ' + (surplus ? 'surplus' : 'deficit') + '</span>' + (f.balance_note ? '<small>' + esc(f.balance_note) + '</small>' : '') + '</div>' +
+      '<div class="stat"><b>' + esc(debt) + '</b><span>' + esc(f.debt_label) + (debtSub ? ' \u00b7 ' + esc(debtSub) : '') + '</span></div></div>' +
+      '<p class="src">Source: <a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.update) + ', ' + day(f.date) + '</a>. Figures are the government\'s own forecasts and change with each update.</p>';
+    return s;
+  }
+  function place(el) {
+    var b = document.getElementById('briefing');
+    if (b) { b.parentNode.insertBefore(el, b.nextSibling); return; }
+    var r = document.querySelector('#etk .wrap, #etk'); if (!r) return;
+    var first = r.firstElementChild;
+    if (first && first.nextSibling) r.insertBefore(el, first.nextSibling); else r.appendChild(el);
+  }
+  function go(f) { if (document.getElementById('finances')) return; var el = card(f); place(el); if (!el.parentNode) setTimeout(function () { place(el); }, 1500); }
+  fetch(DATA + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { var f = d && d.items && d.items[code]; if (f) setTimeout(function () { go(f); }, 600); }).catch(function () {});
+})();
+</script>
