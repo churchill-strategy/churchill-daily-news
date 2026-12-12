@@ -43,17 +43,24 @@ J = {
  "nu": ("Nunavut", "territorial", [], [("CBC News", CBC % "north", both(GOV, r"nunavut|iqaluit"))]),
  "toronto": ("Toronto", "municipal", [("rss", "https://www.toronto.ca/news/feed/")],
         [("CBC News", CBC % "toronto", both(CITY, r"toronto|chow|ttc")), ("Global News", GLB % "toronto", both(CITY, r"toronto|chow|ttc"))]),
+ "montreal": ("Montreal", "municipal", [], [("CBC News", CBC % "montreal", both(CITY, r"montr[eé]al")), ("Global News", GLB % "montreal", both(CITY, r"montr[eé]al"))]),
+ "calgary": ("Calgary", "municipal", [], [("CBC News", CBC % "calgary", both(CITY, r"calgary")), ("Global News", GLB % "calgary", both(CITY, r"calgary"))]),
  "ottawa": ("Ottawa", "municipal", [], [("CBC News", CBC % "ottawa", both(CITY, r"ottawa")), ("Global News", GLB % "ottawa", both(CITY, r"ottawa"))]),
+ "edmonton": ("Edmonton", "municipal", [], [("CBC News", CBC % "edmonton", both(CITY, r"edmonton")), ("Global News", GLB % "edmonton", both(CITY, r"edmonton"))]),
+ "winnipeg": ("Winnipeg", "municipal", [("rss", "https://www.winnipeg.ca/rss/en/media-releases.xml")],
+        [("CBC News", CBC % "manitoba", both(CITY, r"winnipeg")), ("Global News", GLB % "winnipeg", both(CITY, r"winnipeg"))]),
  "mississauga": ("Mississauga", "municipal", [("rss", "https://www.mississauga.ca/?feed=rss2&post_type=news")],
         [("CBC News", CBC % "toronto", both(r"mississauga")), ("Global News", GLB % "toronto", both(r"mississauga"))]),
+ "vancouver": ("Vancouver", "municipal", [], [("CBC News", CBC % "britishcolumbia", both(CITY, r"vancouver")), ("Global News", GLB % "bc", both(CITY, r"vancouver"))]),
  "brampton": ("Brampton", "municipal", [], [("CBC News", CBC % "toronto", both(r"brampton")), ("Global News", GLB % "toronto", both(r"brampton"))]),
  "hamilton": ("Hamilton", "municipal", [("rss", "https://www.hamilton.ca/city-council/news-notices/news-releases/rss.xml")],
         [("CBC News", CBC % "hamiltonnews", both(CITY, r"hamilton")), ("Global News", GLB % "hamilton", both(CITY, r"hamilton"))]),
- "winnipeg": ("Winnipeg", "municipal", [("rss", "https://www.winnipeg.ca/rss/en/media-releases.xml")],
-        [("CBC News", CBC % "manitoba", both(CITY, r"winnipeg")), ("Global News", GLB % "winnipeg", both(CITY, r"winnipeg"))]),
- "vancouver": ("Vancouver", "municipal", [], [("CBC News", CBC % "britishcolumbia", both(CITY, r"vancouver")), ("Global News", GLB % "bc", both(CITY, r"vancouver"))]),
+ "quebeccity": ("Quebec City", "municipal", [], [("CBC News", CBC % "montreal", both(CITY, r"quebec city|ville de qu[eé]bec")), ("Global News", GLB % "montreal", both(CITY, r"quebec city|ville de qu[eé]bec"))]),
  "surrey": ("Surrey", "municipal", [("html", "https://www.surrey.ca/news-events/news", r"^/news-events/news/[a-z0-9-]{12,}$")],
         [("CBC News", CBC % "britishcolumbia", both(r"surrey")), ("Global News", GLB % "bc", both(r"surrey"))]),
+ "halifax": ("Halifax", "municipal", [], [("CBC News", CBC % "novascotia", both(CITY, r"halifax|\bHRM\b")), ("Global News", GLB % "halifax", both(CITY, r"halifax|\bHRM\b"))]),
+ "saskatoon": ("Saskatoon", "municipal", [], [("CBC News", CBC % "saskatoon", both(CITY, r"saskatoon")), ("Global News", GLB % "saskatoon", both(CITY, r"saskatoon"))]),
+ "regina": ("Regina", "municipal", [], [("CBC News", CBC % "saskatchewan", both(CITY, r"regina")), ("Global News", GLB % "regina", both(CITY, r"regina"))]),
 }
 
 # Hansard (debate transcripts): code -> [(chamber, index page, link regex[, prefix])]. Named groups: d = sitting date
@@ -222,6 +229,7 @@ def archive(news, root=ARCHIVE):
     return added
 
 def demo():
+    assert [c for c, v in J.items() if v[1] == "municipal"] == "toronto montreal calgary ottawa edmonton winnipeg mississauga vancouver brampton hamilton quebeccity surrey halifax saskatoon regina".split()  # the Big Cities tracker, in its order
     rss = '<rss><channel><item><title><![CDATA[Premier &amp; cabinet meet]]></title><link>https://x.ca/a</link><pubDate>Mon, 07 Dec 2026 10:00:00 -0700</pubDate><description>x</description></item><item><title>Storm closes highway</title><link>https://x.ca/b</link><pubDate>Mon, 07 Dec 2026 09:00:00 -0700</pubDate></item></channel></rss>'
     got = parse_feed(rss)
     assert [g["t"] for g in got] == ["Premier & cabinet meet", "Storm closes highway"] and got[0]["d"] == "2026-12-07T17:00:00Z"

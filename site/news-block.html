@@ -1,4 +1,4 @@
-<!-- Churchill Strategy · live news (government releases + coverage), Dec 7 2026. Data: churchill-daily-news/feed/news.json, rebuilt every 10 minutes. -->
+<!-- Churchill Strategy · live news (government releases + coverage), Dec 7 2026; cities from the feed Dec 12 2026. Data: churchill-daily-news/feed/news.json, rebuilt every 10 minutes. -->
 <style id="cs-news-css">
 #cs-news{display:grid;gap:20px}
 #cs-news .csn-body{display:grid;gap:24px}
@@ -28,10 +28,10 @@
 (function(){
   var SRC="https://raw.githubusercontent.com/churchill-strategy/churchill-daily-news/main/feed/news.json";
   var P={"/canada-federal":["ca"],"/alberta-2027":["ab"],"/british-columbia-2026":["bc"],"/saskatchewan-2028":["sk"],"/manitoba-2027":["mb"],"/ontario-2030":["on"],"/quebec-2030":["qc"],"/new-brunswick-2028":["nb"],"/nova-scotia-2029":["ns"],"/pei-2027":["pe"],"/newfoundland-labrador-2029":["nl"],"/yukon-2029":["yt"],"/nwt-2027":["nt"],"/nunavut-2029":["nu"],
-    "/big-cities":["toronto","ottawa","mississauga","brampton","hamilton","winnipeg","vancouver","surrey"]};
-  var ALL=["ca","ab","bc","sk","mb","on","qc","nb","ns","pe","nl","yt","nt","nu","toronto","ottawa","mississauga","brampton","hamilton","winnipeg","vancouver","surrey"];
-  var path=location.pathname.replace(/\/+$/,"")||"/", page=path=="/government-news", codes=page?ALL:P[path];
-  if(!codes) return;
+    "/big-cities":"municipal"};
+  var path=location.pathname.replace(/\/+$/,"")||"/", page=path=="/government-news", want=page?"*":P[path];
+  if(!want) return;
+  var codes=typeof want=="string"?[]:want;  // "*" or a level: filled from the feed, so new governments need no site edit
   var IC={official:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10h-2v7h2v-7zm6 0h-2v7h2v-7zm8.5 9H2v2h19v-2zm-2.5-9h-2v7h2v-7zm-7-6.74L16.71 6H6.29l5.21-2.74m0-2.26L2 6v2h19V6l-9.5-5z"/></svg>',
           coverage:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'};
   var LV={federal:"Federal",provincial:"Provinces",territorial:"Territories",municipal:"Cities"};
@@ -54,10 +54,10 @@
     box.querySelector(".csn-body").innerHTML=chips+'<div class="csn-cols"><div><h3>'+IC.official+'Government releases</h3>'+list(j.official,"official",j)+'</div><div><h3>'+IC.coverage+'News coverage</h3>'+list(j.coverage,"coverage",j)+'</div></div>'+
       '<p class="csn-foot">Checked every 10 minutes. Headlines and links are shown exactly as each government and newsroom published them. Feed last changed '+esc(ago(data.updated))+'.</p>';
   }
-  function load(){ fetch(SRC,{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ data=d; draw(); }).catch(function(){}); }
+  function load(){ fetch(SRC,{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ data=d; if(typeof want=="string"){ codes=Object.keys(d.j).filter(function(c){ return want=="*"||d.j[c].level==want; }); if(codes.indexOf(cur)<0) cur=codes[0]; } draw(); }).catch(function(){}); }
   function mount(){
     if(document.getElementById("cs-news")) return true;
-    var head='<p class="'+(page?"csn-eye":"eyebrow")+'">Live news</p><h2 id="cs-news-h">'+(page?"Government news, as it is published":path=="/big-cities"?"Latest from city hall":"Latest from the government")+'</h2><p>Official releases and news coverage'+(page?" for the federal government, every province and territory, and eight big cities":"")+', side by side.</p>';
+    var head='<p class="'+(page?"csn-eye":"eyebrow")+'">Live news</p><h2 id="cs-news-h">'+(page?"Government news, as it is published":path=="/big-cities"?"Latest from city hall":"Latest from the government")+'</h2><p>Official releases and news coverage'+(page?" for the federal government, every province and territory, and Canada's biggest cities":"")+', side by side.</p>';
     var el=document.createElement("section"); el.id="cs-news"; el.setAttribute("aria-labelledby","cs-news-h");
     if(page){ var main=document.querySelector("main")||document.body; el.className="csn-page"; el.innerHTML=head+'<div class="csn-body"></div>'; main.insertBefore(el,main.firstChild);
       var hd=document.querySelector("header"); if(hd&&/fixed|absolute|sticky/.test(getComputedStyle(hd).position)){ var need=hd.getBoundingClientRect().bottom+window.scrollY+32-(el.getBoundingClientRect().top+window.scrollY); if(need>56) el.style.paddingTop=Math.round(need)+"px"; } }
