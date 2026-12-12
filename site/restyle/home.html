@@ -14,13 +14,13 @@
 .cst h2{font-size:clamp(32px,3.8vw,54px)!important;max-width:20ch}
 .cst h3{font-size:clamp(19px,1.5vw,23px)!important;line-height:1.25!important;letter-spacing:-.005em!important}
 .cst h1 em,.cst h2 em{font-style:normal;color:var(--gold)}
-.cst .ey{--cs-done:1;font:500 12px/1.3 var(--M)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.cst.cst .ey{--cs-done:1;font:500 12px/1.3 var(--M)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:24px}
 .cst .ey::before{content:"";width:36px;height:1.5px;background:var(--gold);flex:none}
 .cst .lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;max-width:46ch}
 .cst .stmt{font-size:clamp(22px,2.2vw,32px);line-height:1.3;letter-spacing:-.01em;max-width:30ch}
 .cst .mut{color:var(--muted)} .cst .dk .mut,.cst .pl .mut{color:#a8a49c}
 .cst .sm{font-size:14px;line-height:1.45}
-.cst .mono{--cs-done:1;font:400 11px/1.4 var(--M)!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--muted)} .cst .dk .mono{color:#8b867c}
+.cst.cst .mono{--cs-done:1;font:400 11px/1.4 var(--M)!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--muted)} .cst .dk .mono{color:#8b867c}
 .cst a{color:inherit}
 .cst .btn{--cs-done:1;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--ink);color:var(--cream)!important;font:600 16px/1 var(--D);text-decoration:none;transition:background .2s}
 .cst .btn:hover{background:var(--plum)} .cst .dk .btn,.cst .pl .btn{background:var(--cream);color:var(--ink)!important} .cst .dk .btn:hover,.cst .pl .btn:hover{background:var(--gold)}
@@ -60,7 +60,7 @@
 .cst table{width:100%;border-collapse:collapse;margin-top:32px}
 .cst th{--cs-done:1;font:400 11px/1.4 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
 .cst td{vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4}
-.cst td:first-child{--cs-done:1;font-family:var(--D)!important;font-weight:600}
+.cst.cst td:first-child{--cs-done:1;font-family:var(--D)!important;font-weight:600}
 .cst td.r,.cst th.r{text-align:right;padding-right:0;white-space:nowrap}
 .cst .card{border:1px solid var(--gold);padding:32px;background:var(--paper)}
 .cst .price{--cs-done:1;font:600 clamp(56px,6vw,84px)/1 var(--D);letter-spacing:-.03em;margin:16px 0 8px}
@@ -80,8 +80,8 @@
 /* quotes */
 .cst .q{display:grid;grid-template-columns:44px 1fr}
 .cst .q .m{font:900 64px/.9 var(--B);color:var(--gold)}
-.cst .q p{font-style:italic!important;font-size:clamp(20px,1.8vw,26px);line-height:1.4;max-width:34ch}
-.cst .q .by{font-style:normal!important;font-size:14px;color:var(--muted);margin-top:12px}
+.cst.cst .q p{font-style:italic!important;font-size:clamp(20px,1.8vw,26px);line-height:1.4;max-width:34ch}
+.cst.cst .q .by{font-style:normal!important;font-size:14px;color:var(--muted);margin-top:12px}
 /* FAQ */
 .cst details{border-top:1px solid var(--rule);padding:20px 0}
 .cst details:last-of-type{border-bottom:1px solid var(--rule)}
