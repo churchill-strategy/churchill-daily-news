@@ -1,0 +1,310 @@
+<!-- Churchill Strategy: Home page code block, template restyle (Dec 2026).
+     Paste into ONE Code block (Display Source off) on the Home page, replacing the old home code block.
+     Needs site-theme.css in Custom CSS. Photos: International Chinatown Conference 2026, Larry Wong Photography. -->
+<style>
+.cst{--ink:#15171c;--paper:#f7f7f5;--cream:#f3efe7;--sand:#eadfc9;--plum:#3d2a4e;--gold:#b08d57;--muted:#6f6d6f;--rule:#d7d7d6;--rd:#4a4d55;
+  --D:"T Display","Archivo",system-ui,sans-serif;--B:"T Body","Fraunces",Georgia,serif;--M:"T Mono","JetBrains Mono",ui-monospace,monospace;
+  --cs-done:1;font-family:var(--B);color:var(--ink);font-size:18px;line-height:1.5;margin:0 calc(50% - 50vw);width:100vw}
+.cst *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+.cst section{padding:clamp(64px,9vw,128px) clamp(20px,6vw,96px)}
+.cst .w{max-width:1240px;margin:0 auto}
+.cst .dk{background:var(--ink);color:var(--cream)} .cst .pl{background:var(--plum);color:var(--cream)} .cst .sd{background:var(--sand)} .cst .pp{background:var(--paper)}
+.cst h1,.cst h2,.cst h3{--cs-done:1;font-family:var(--D)!important;font-weight:600!important;letter-spacing:-.02em!important;line-height:1.06!important;text-transform:none!important;color:inherit}
+.cst h1{font-size:clamp(42px,6vw,84px)!important;max-width:16ch}
+.cst h2{font-size:clamp(32px,3.8vw,54px)!important;max-width:20ch}
+.cst h3{font-size:clamp(19px,1.5vw,23px)!important;line-height:1.25!important;letter-spacing:-.005em!important}
+.cst h1 em,.cst h2 em{font-style:normal;color:var(--gold)}
+.cst .ey{--cs-done:1;font:500 12px/1.3 var(--M);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.cst .ey::before{content:"";width:36px;height:1.5px;background:var(--gold);flex:none}
+.cst .lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;max-width:46ch}
+.cst .stmt{font-size:clamp(22px,2.2vw,32px);line-height:1.3;letter-spacing:-.01em;max-width:30ch}
+.cst .mut{color:var(--muted)} .cst .dk .mut,.cst .pl .mut{color:#a8a49c}
+.cst .sm{font-size:14px;line-height:1.45}
+.cst .mono{--cs-done:1;font:400 11px/1.4 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)} .cst .dk .mono{color:#8b867c}
+.cst a{color:inherit}
+.cst .btn{--cs-done:1;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--ink);color:var(--cream)!important;font:600 16px/1 var(--D);text-decoration:none;transition:background .2s}
+.cst .btn:hover{background:var(--plum)} .cst .dk .btn,.cst .pl .btn{background:var(--cream);color:var(--ink)!important} .cst .dk .btn:hover,.cst .pl .btn:hover{background:var(--gold)}
+.cst .btn svg{width:18px;height:18px}
+.cst .lk{font-size:16px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em}
+.cst .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:32px}
+.cst .g2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:start}
+.cst .hr{border:0;border-top:1px solid var(--ink);margin:0} .cst .dk .hr{border-color:var(--rd)}
+/* hero: photo cover like the deck's first slide */
+.cst .hero{position:relative;overflow:hidden;padding-top:clamp(150px,15vw,210px)}
+.cst .hero .bg{position:absolute;inset:0;background:url("https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/fc4bdc90-814e-44b8-b9b7-d2ff732c461b/Chinatown+conference-3.jpg?format=2500w") center 30%/cover}
+.cst .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,23,28,.94) 0,rgba(21,23,28,.82) 48%,rgba(21,23,28,.55) 100%)}
+.cst .hero .w{position:relative}
+.cst .hero .cap{position:relative;margin-top:56px}
+/* countdown sheet: template table */
+.cst .sheet{border:1px solid var(--gold);padding:24px;background:rgba(21,23,28,.72)}
+.cst .sheet label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cst .sheet input{font:500 14px var(--M);background:transparent;color:var(--cream);border:0;border-bottom:1px solid var(--gold);padding:6px 0;color-scheme:dark}
+.cst .wk{display:flex;align-items:baseline;gap:12px;margin:20px 0 8px} .cst .wk b{--cs-done:1;font:600 64px/1 var(--D);letter-spacing:-.03em}
+.cst .sheet ol{list-style:none;margin-top:16px;border-top:1px solid var(--cream)}
+.cst .sheet li{display:grid;grid-template-columns:56px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--rd);font-size:15px}
+.cst .sheet li span{--cs-done:1;font:400 11px/1.9 var(--M);letter-spacing:.1em;color:#8b867c}
+.cst .sheet li.past{opacity:.4} .cst .sheet li.now{color:var(--gold)} .cst .sheet li.now span{color:var(--gold)}
+/* stats */
+.cst .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--rd);padding-top:32px;margin-top:72px}
+.cst .stat .n{--cs-done:1;font:600 clamp(40px,4.4vw,64px)/1.05 var(--D);letter-spacing:-.02em}
+.cst .stat .c{font-size:15px;line-height:1.4;margin-top:8px;color:#cfc9bd;max-width:24ch}
+.cst .stat .mono{margin-top:8px;display:block}
+/* photo */
+.cst figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.cst figcaption{margin-top:10px}
+/* steps 01 / 02 / 03 */
+.cst .step{display:grid;grid-template-columns:96px 1fr 1.4fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.cst .step:first-of-type{border-top:1px solid var(--ink)}
+.cst .step .no{--cs-done:1;font:600 44px/1 var(--D);letter-spacing:-.02em}
+/* rate table */
+.cst table{width:100%;border-collapse:collapse;margin-top:32px}
+.cst th{--cs-done:1;font:400 11px/1.4 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+.cst td{vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4}
+.cst td:first-child{--cs-done:1;font-family:var(--D);font-weight:600}
+.cst td.r,.cst th.r{text-align:right;padding-right:0;white-space:nowrap}
+.cst .card{border:1px solid var(--gold);padding:32px;background:var(--paper)}
+.cst .price{--cs-done:1;font:600 clamp(56px,6vw,84px)/1 var(--D);letter-spacing:-.03em;margin:16px 0 8px}
+.cst ul.ck{list-style:none;margin:24px 0;border-top:1px solid var(--rule);padding-top:20px}
+.cst ul.ck li{position:relative;padding-left:24px;margin-bottom:10px;font-size:16px;line-height:1.4}
+.cst ul.ck li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-family:var(--D);font-weight:700}
+.cst .band{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px 28px;margin-top:40px}
+.cst .band .n{--cs-done:1;font:600 32px/1 var(--D);letter-spacing:-.02em;white-space:nowrap}
+/* compare */
+.cst .cmp td:nth-child(3){font-weight:600}
+/* work tiles */
+.cst .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;margin-top:48px}
+.cst .tile{border-top:1px solid var(--ink);padding-top:16px}
+.cst .tile .n{--cs-done:1;font:600 clamp(40px,4vw,56px)/1.05 var(--D);letter-spacing:-.02em;margin:12px 0 8px}
+.cst .tile p{font-size:15px;line-height:1.45}
+.cst .tile.ph{border:0;padding:0} .cst .tile.ph img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+/* quotes */
+.cst .q{display:grid;grid-template-columns:44px 1fr}
+.cst .q .m{font:900 64px/.9 var(--B);color:var(--gold)}
+.cst .q p{font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.4;max-width:34ch}
+.cst .q .by{font-style:normal;font-size:14px;color:var(--muted);margin-top:12px}
+/* FAQ */
+.cst details{border-top:1px solid var(--rule);padding:20px 0}
+.cst details:last-of-type{border-bottom:1px solid var(--rule)}
+.cst summary{--cs-done:1;font:600 20px/1.3 var(--D);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
+.cst summary::after{content:"+";color:var(--gold)} .cst details[open] summary::after{content:"–"}
+.cst details p{margin-top:12px;max-width:64ch;font-size:17px}
+/* close */
+.cst .tl{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--cream);margin-top:56px}
+.cst .tl>div{position:relative;padding:16px 24px 0 0;font-size:16px;line-height:1.4}
+.cst .tl>div::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:var(--cream)}
+.cst .tl>div:last-child::before{background:var(--gold)}
+.cst .tl .mono{display:block;margin-bottom:6px;color:var(--gold)}
+@media (max-width:900px){
+  .cst .g2,.cst .step{grid-template-columns:1fr}
+  .cst .stats,.cst .tiles{grid-template-columns:1fr 1fr}
+  .cst .tl{grid-template-columns:1fr;gap:24px}
+  .cst .cmp th:nth-child(2),.cst .cmp td:nth-child(2){display:none}
+}
+@media (max-width:900px){.cst .hero{padding-top:200px}}
+@media (max-width:560px){.cst .sheet li{grid-template-columns:48px 1fr}.cst .sheet li span:last-child{grid-column:2}.cst .stats,.cst .tiles{grid-template-columns:1fr}.cst .band{grid-template-columns:1fr}}
+</style>
+
+<div class="cst">
+
+<!-- 1. Cover -->
+<section class="dk hero" aria-labelledby="cst-h1">
+  <div class="bg" role="img" aria-label="A five-person panel speaks to a full room at the 2026 International Chinatown Conference in Edmonton"></div>
+  <div class="w g2">
+    <div>
+      <p class="ey">Edmonton event planning and production · Booking spring 2027</p>
+      <h1 id="cst-h1">Your event is won <em>before the doors open.</em></h1>
+      <p class="lead" style="margin-top:28px">We plan and run conferences, AGMs and galas for Alberta associations and nonprofits. Put in your date and see every deadline between now and event day.</p>
+      <div class="row">
+        <a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=home&amp;utm_content=hero">Plan your event in 20 minutes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="lk" href="/countdown">Not ready? Get the free countdown</a>
+      </div>
+      <p class="sm mut" style="margin-top:28px;max-width:52ch"><b style="color:var(--cream)">From $6,000 a month, plus a one-time $9,900 set-up.</b> Full run of show and vendor plan in 30 days, or the next monthly fee is waived. Book by December 18 to hold a January start.</p>
+    </div>
+    <aside class="sheet" aria-label="Conference countdown">
+      <label><span class="mono" style="color:var(--gold)">Your conference date</span><input type="date" id="cst-date" value="2027-05-13"></label>
+      <div class="wk"><b id="cst-wk">22</b><span>weeks until doors open</span></div>
+      <p class="sm" id="cst-next" style="color:var(--gold)"></p>
+      <ol id="cst-steps"></ol>
+      <p class="sm mut" style="margin-top:14px">Example: a May 13, 2027 conference. Change the date to see yours.</p>
+    </aside>
+  </div>
+  <div class="w">
+    <div class="stats">
+      <div class="stat"><div class="n">350+</div><p class="c">attendees, International Chinatown Conference 2026</p><span class="mono">Chinatown Transformation Collaborative Society of Edmonton recap</span></div>
+      <div class="stat"><div class="n">8,500+</div><p class="c">visitors over three days, Edmonton Dragon Festival 2026</p><span class="mono">By our count</span></div>
+      <div class="stat"><div class="n">30 days</div><p class="c">to your run of show and vendor plan, or the next monthly fee is waived</p><span class="mono">The 2027 Conference Desk</span></div>
+      <div class="stat"><div class="n">5.0</div><p class="c">on Clutch</p><span class="mono">From 2 verified reviews</span></div>
+    </div>
+    <p class="mono cap">Cover: 2026 International Chinatown Conference, Edmonton. Photo: Larry Wong Photography</p>
+  </div>
+</section>
+
+<!-- 2. How we work -->
+<section class="pp" aria-labelledby="cst-h-how">
+  <div class="w g2" style="align-items:center">
+    <div>
+      <p class="ey">01 · How we work</p>
+      <h2 id="cst-h-how">One day to get it right.</h2>
+      <p class="stmt" style="margin-top:32px">Venues go about 26 weeks out and sponsor asks about 18. Miss them and the last month goes to catching up. Every conference has its election day.</p>
+      <p style="margin-top:24px;max-width:52ch">We plan it backward from the doors, with <b>one producer</b>, <b>one decision-maker</b> and a war room on the day. Nothing passes between agencies.</p>
+    </div>
+    <figure>
+      <img src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/ac5cc8c3-ee35-4842-81c0-7f4852fd150b/Chinatown2026Conference-49.JPG?format=1500w" alt="A speaker presents on Chinatowns as cultural reservoirs at the 2026 International Chinatown Conference" loading="lazy">
+      <figcaption class="mono">International Chinatown Conference 2026 · Photo: Larry Wong Photography</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. The 2027 Conference Desk -->
+<section class="pp" style="padding-top:0" aria-labelledby="cst-h-desk">
+  <div class="w"><hr class="hr" style="margin-bottom:clamp(64px,9vw,128px)"></div>
+  <div class="w g2">
+    <div>
+      <p class="ey">02 · The 2027 Conference Desk</p>
+      <h2 id="cst-h-desk">Three spring conferences a season.</h2>
+      <p class="lead" style="margin-top:24px">Your spring conference, run from venue hold to the report your board reads, with one producer you can call. Book by December 18 to hold a January start.</p>
+      <table>
+        <thead><tr><th>Package</th><th>What it is</th><th class="r">CAD</th></tr></thead>
+        <tbody>
+          <tr><td>Spring 2027 Conference Countdown</td><td>Work back from event day, dated for your conference.</td><td class="r">Free</td></tr>
+          <tr><td>The 2027 Conference Plan</td><td>Two weeks. Credited in full if you sign the Desk by December 18, 2026.</td><td class="r">$1,700</td></tr>
+          <tr><td>Event Day Support</td><td>First day, then $1,000 a day. A producer on site for up to 10 hours.</td><td class="r">$1,900</td></tr>
+          <tr><td>Town Hall Production</td><td>From, per meeting. Room, AV, sign-in and a moderator run of show.</td><td class="r">$2,700</td></tr>
+          <tr><td>AGM Production</td><td>From, per AGM. Your run of show 14 days out, or $500 off.</td><td class="r">$3,700</td></tr>
+          <tr><td>Event Partner Retainer</td><td>From, 12-month term, plus $4,800 set-up. Your conference and AGM on one calendar.</td><td class="r">$4,000/mo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <p class="mono" style="color:var(--gold)">Season 2027 · The Desk</p>
+      <div class="price">$6,000</div>
+      <p class="sm mut">/month, from · 6-month term, plus $9,900 one-time set-up</p>
+      <ul class="ck">
+        <li>Event management and communications, one producer</li>
+        <li>Sponsor deck and tier sheet in the first 30 days</li>
+        <li>AGM run of show and floor plan</li>
+        <li>Board-ready wrap-up report and a 2028 date-hold plan, so next year starts from this one</li>
+      </ul>
+      <a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=home&amp;utm_content=desk">Plan your event in 20 minutes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="w">
+    <div class="band pl">
+      <div class="n">30 days</div>
+      <p class="sm"><b>Plan guarantee.</b> Your full run of show and vendor plan within 30 days of the start date (14 if your event is under 60 days away), or your next monthly fee is waived. You sign and pay venue, catering and AV directly. <a href="/terms#guarantees" style="text-decoration-color:var(--gold)">Full terms</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The difference -->
+<section class="sd" aria-labelledby="cst-h-diff">
+  <div class="w">
+    <p class="ey">03 · The difference</p>
+    <h2 id="cst-h-diff">Three vendors, or one producer.</h2>
+    <p class="lead" style="margin-top:20px">Event budgets often leak in the handoffs between a planner, a designer and an agency. Here is what changes when one producer holds all of it.</p>
+    <table class="cmp">
+      <thead><tr><th>What you need</th><th>A planner, a designer and an agency</th><th>One producer at Churchill Strategy</th></tr></thead>
+      <tbody>
+        <tr><td>Someone who holds the plan</td><td>Split across three contracts</td><td>One producer, from the venue hold to the board report</td></tr>
+        <tr><td>A price before you call</td><td>Three quotes to collect</td><td>Published starting prices in CAD</td></tr>
+        <tr><td>Clear vendor bills</td><td>Varies by vendor</td><td>You sign and pay the venue, catering and AV directly</td></tr>
+        <tr><td>A plan on a deadline</td><td>Varies by vendor</td><td>Your full plan in 30 days on the Conference Desk, or next month's fee is waived</td></tr>
+        <tr><td>Something for the board</td><td>Yours to assemble</td><td>A wrap-up report your board can use</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. Selected work -->
+<section class="pp" aria-labelledby="cst-h-work">
+  <div class="w">
+    <p class="ey">04 · Selected work</p>
+    <h2 id="cst-h-work">Rooms we filled. Races we won.</h2>
+    <div class="tiles">
+      <div class="tile"><span class="mono">2026</span><div class="n">350+</div><h3>International Chinatown Conference</h3><p class="mut" style="margin-top:6px">Attendees over five days, two venues (the Chinatown Transformation Collaborative Society of Edmonton's recap)</p></div>
+      <div class="tile"><span class="mono">2026</span><div class="n">8,500+</div><h3>Edmonton Dragon Festival</h3><p class="mut" style="margin-top:6px">Visitors over three days (by our count)</p></div>
+      <div class="tile ph"><img src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/849fb1d2-9869-4cbe-b2be-3503763fe6c4/Chinatown2026Conference-41.JPG?format=1000w" alt="Delegates walk together outside during the 2026 International Chinatown Conference" loading="lazy"></div>
+      <div class="tile"><span class="mono">2025</span><div class="n">45.5%</div><h3>Flipping Edmonton Griesbach</h3><p class="mut" style="margin-top:6px">22,256 votes, a 5,539-vote margin</p></div>
+      <div class="tile"><span class="mono">2024</span><div class="n">34 of 61</div><h3>Every announcement, Saskatchewan</h3><p class="mut" style="margin-top:6px">Seats won by the party; we ran digital for every announcement</p></div>
+      <div class="tile"><span class="mono">2023</span><div class="n">2,500+</div><h3>CPC National Policy Convention</h3><p class="mut" style="margin-top:6px">Delegates; media team, as a contractor</p></div>
+    </div>
+    <p class="mono" style="margin-top:16px">Photo: International Chinatown Conference 2026 · Larry Wong Photography</p>
+    <div class="row"><a class="lk" href="/work">All case studies</a></div>
+  </div>
+</section>
+
+<!-- 6. In their words -->
+<section class="pp" style="padding-top:0" aria-labelledby="cst-h-words">
+  <div class="w"><hr class="hr" style="margin-bottom:clamp(64px,9vw,128px)"></div>
+  <div class="w">
+    <p class="ey">05 · What clients say · 5.0 on Clutch</p>
+    <h2 id="cst-h-words">In their words.</h2>
+    <div class="g2" style="margin-top:48px;grid-template-columns:1fr 1fr">
+      <div class="q"><span class="m">“</span><div><p>I was impressed with their promptness and creativity in handling our needs.</p><p class="by"><b>Joanna Wong</b>, Director, Chinatown Transformation Collaborative Society of Edmonton · Website, social and event planning, 2024</p></div></div>
+      <div class="q"><span class="m">“</span><div><p>Churchill Strategy is committed to delivering high-quality work in a short amount of time.</p><p class="by"><b>Jennifer De Paz</b>, Director of Digital Strategy &amp; Creative</p></div></div>
+    </div>
+    <div class="row"><a class="lk" href="https://clutch.co/profile/churchill-strategy">Read the reviews on Clutch</a></div>
+  </div>
+</section>
+
+<!-- 7. Questions -->
+<section class="pp" style="padding-top:0" aria-labelledby="cst-h-faq">
+  <div class="w"><hr class="hr" style="margin-bottom:clamp(64px,9vw,128px)"></div>
+  <div class="w g2">
+    <div><p class="ey">Before the call</p><h2 id="cst-h-faq">Questions boards ask first.</h2></div>
+    <div>
+      <details><summary>What does it cost?</summary><p>Starting prices are published: $1,700 for a Conference Plan, from $2,700 for a town hall, from $3,700 for an AGM and from $6,000 a month plus a one-time $9,900 set-up for the Conference Desk. Nothing is billed by the hour. <a href="/services">See every package.</a></p></details>
+      <details><summary>Who pays the venue and vendors?</summary><p>You do. You sign and pay venue, catering and AV directly.</p></details>
+      <details><summary>How fast can we start?</summary><p>A 20-minute call, then a written proposal within 2 business days. Book by December 18 to hold a January start.</p></details>
+      <details><summary>Do you guarantee attendance?</summary><p>No. We guarantee our delivery: your plan on a deadline, or money off. We never guarantee attendance, votes or sponsorship totals. <a href="/terms#guarantees">Full terms.</a></p></details>
+      <details><summary>Do you run the vote at our AGM?</summary><p>No. You run the vote and the governance. We run the room, the timing and the sign-in.</p></details>
+      <details><summary>Do you work outside Edmonton?</summary><p>Yes, across Alberta. Travel is extra outside Edmonton.</p></details>
+      <details><summary>What happens after the event?</summary><p>On the Conference Desk, you get a report written for your board: what happened, what it cost and what to do next year.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Close -->
+<section class="dk" aria-labelledby="cst-h-close">
+  <div class="w">
+    <p class="ey">06 · Doors open</p>
+    <h2 id="cst-h-close">Tell us your date. <em>We'll show you the plan.</em></h2>
+    <div class="row">
+      <a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=home&amp;utm_content=close">Plan your event in 20 minutes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="lk" href="/countdown">Or get the free countdown first</a>
+    </div>
+    <div class="tl">
+      <div><span class="mono">01 · 20 minutes</span>Your date, your goal and your budget range. No prep needed.</div>
+      <div><span class="mono">02 · 2 business days</span>A proposal with a package, a published starting price and a start date.</div>
+      <div><span class="mono">03 · 30 days</span>On the Desk, your full run of show and vendor plan, or next month's fee is waived.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  /* countdown: the same eight steps as the printable, counted back from the date */
+  var S=[[26,"Hold the venue"],[22,"Finish the sponsor package"],[18,"Send the sponsor asks"],[14,"Open the call for speakers"],[10,"Open registration"],[6,"Lock the program"],[2,"Final numbers"],[0,"Event day"]];
+  var inp=document.getElementById("cst-date"),ol=document.getElementById("cst-steps"),wk=document.getElementById("cst-wk"),nx=document.getElementById("cst-next");
+  if(!inp) return;
+  function fmt(d){return d.toLocaleDateString("en-CA",{month:"long",day:"numeric",year:"numeric"});}
+  function draw(){
+    var v=inp.value.split("-"); if(v.length<3) return;
+    var ev=new Date(+v[0],+v[1]-1,+v[2]); if(isNaN(ev)) return;
+    var now=new Date(); now.setHours(0,0,0,0);
+    wk.textContent=Math.max(0,Math.round((ev-now)/6048e5));
+    var html="",next=null;
+    S.forEach(function(s){
+      var d=new Date(ev); d.setDate(d.getDate()-s[0]*7);
+      var past=d<now, cls=past?"past":(!next?"now":"");
+      if(!past&&!next) next={t:s[1],d:d};
+      html+='<li class="'+cls+'"><span>'+(s[0]?s[0]+" wk":"Day")+'</span>'+s[1]+'<span>'+fmt(d)+'</span></li>';
+    });
+    ol.innerHTML=html;
+    nx.textContent=next?("Next: "+next.t.toLowerCase()+" by "+fmt(next.d)+"."):"Event day has passed. Pick your next date.";
+  }
+  inp.addEventListener("input",draw); draw();
+})();
+</script>

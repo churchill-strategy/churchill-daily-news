@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Churchill Strategy website: template restyle, Dec 2026
+   Source: churchill-templates/shared/brand.css (proposal CS-P-2026-002)
+   Paste at the VERY END of Design > Custom CSS so it wins over older layers.
+   Display: Archivo 600, sentence case. Body: Fraunces. Labels: JetBrains Mono.
+   Square corners, hairline rules, gold eyebrows with a rule, ink and plum bars.
+   The site's older font-swap script (cs-look-js) rewrites any rule or variable
+   that starts with Archivo or Fraunces. The "T Display" / "T Body" lead names
+   and --cs-done keep it away from these rules. Removing that script is step 1.
+   ========================================================================== */
+
+:root {
+  --t-ink: #15171c;  --t-paper: #f7f7f5; --t-cream: #f3efe7; --t-sand: #eadfc9;
+  --t-plum: #3d2a4e; --t-gold: #b08d57;  --t-muted: #6f6d6f; --t-rule: #d7d7d6;
+  --t-display: "T Display", "Archivo", system-ui, sans-serif;
+  --t-body: "T Body", "Fraunces", Georgia, serif;
+  --t-mono: "T Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- page ground ---------- */
+html body, html body #siteWrapper, html body .page-section:not([class*="dark"]):not([data-section-theme*="dark"]):not([data-section-theme="black"]) .section-background {
+  background-color: var(--t-paper);
+}
+html body { --cs-done: 1; font-family: var(--t-body) !important; color: var(--t-ink); font-optical-sizing: auto; }
+::selection { background: var(--t-sand); color: var(--t-ink); }
+
+/* ---------- type: display ---------- */
+html body :is(h1, h2, h3, h4, .h2, span.big, [class*="__h"], [class*="-title"]):not(.cs-keep),
+html body :is(h1, h2, h3) :is(span, em, b, strong):not(.kicker) {
+  --cs-done: 1; font-family: var(--t-display) !important;
+  font-weight: 600 !important;
+  font-stretch: 100% !important;
+  font-variation-settings: normal !important;
+  text-transform: none !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.08 !important;
+}
+html body :is(h1, h2, h3) em { font-style: normal !important; font-weight: 600 !important; color: var(--t-gold) !important; }
+html body .sqs-block-code h1, html body .page-section h1 { font-size: clamp(40px, 5.6vw, 80px) !important; max-width: 20ch; line-height: 1.04 !important; }
+html body .sqs-block-code :is(h2, .h2), html body .page-section h2 { font-size: clamp(30px, 3.6vw, 52px) !important; max-width: 24ch; }
+html body .sqs-block-code h3, html body .page-section h3 { font-size: clamp(19px, 1.6vw, 24px) !important; letter-spacing: -.005em !important; line-height: 1.25 !important; }
+html body .sqs-block-code h4 { font-size: 17px !important; letter-spacing: 0 !important; }
+
+/* big numbers (stats, prices, step numbers): Archivo 600 like .stat .n */
+html body .sqs-block-code :is(.num, .n, .stat b, .price b, .big, [class*="stat"] strong) {
+  --cs-done: 1; font-family: var(--t-display) !important; font-weight: 600 !important; font-stretch: 100% !important;
+  letter-spacing: -.02em !important; text-transform: none !important;
+}
+
+/* ---------- type: body ---------- */
+html body .sqs-block-code :is(p, li, td, dd, blockquote, figcaption, summary, small, .lede, .fine, .sub),
+html body .sqs-html-content :is(p, li) {
+  --cs-done: 1; font-family: var(--t-body) !important;
+  text-transform: none;
+}
+html body .sqs-block-code :is(p.lede, .lede, .lead) { font-size: clamp(19px, 1.5vw, 23px) !important; line-height: 1.45 !important; max-width: 46ch; }
+html body .sqs-block-code blockquote p { font-style: italic !important; font-weight: 400 !important; }
+/* statement paragraphs (like .slide .statement): Fraunces 400, never bold sans */
+html body .sqs-block-code :is(.big-quote, p.big, .statement, .thesis p:not(.cue):not(.kicker)) {
+  --cs-done: 1; font-family: var(--t-body) !important; font-weight: 400 !important; font-stretch: 100% !important;
+  font-size: clamp(22px, 2vw, 30px) !important; line-height: 1.3 !important; letter-spacing: -.01em !important; text-transform: none !important;
+}
+html body .sqs-block-code :is(.big-quote, p.big, .statement) :is(b, strong) { font-family: inherit !important; font-weight: 700 !important; }
+
+/* ---------- eyebrows: mono, gold, with a 36px gold rule ---------- */
+html body :is(.cue, .kicker, .eyebrow, [class*="eyebrow"], [class*="__eye"], [class*="-cue"]):not(.cs-keep) {
+  --cs-done: 1; font-family: var(--t-mono) !important; font-weight: 500 !important; font-size: 12px !important;
+  letter-spacing: .16em !important; text-transform: uppercase !important; color: var(--t-gold) !important;
+}
+html body :is(.cue, .kicker, .eyebrow):not(.cs-keep)::before {
+  content: ""; display: inline-block; flex: none; width: 36px; height: 1.5px; background: var(--t-gold);
+  vertical-align: middle; margin-right: 10px;
+}
+html body :is(.cue, .kicker) :is(b, i) { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html body :is(.cue, .kicker) > i { display: none !important; }
+html body .cl-cue-rule { display: none !important; }
+
+/* small labels and sources: mono caps, muted */
+html body .sqs-block-code :is(.src, .yr, .k, th, [class*="label"]:not(label)) {
+  --cs-done: 1; font-family: var(--t-mono) !important; font-weight: 400 !important; font-size: 11px !important;
+  letter-spacing: .14em !important; text-transform: uppercase !important;
+}
+
+/* ---------- square corners everywhere, circles kept ---------- */
+:root, html body #page, html body .csx { --cs-r-l: 0px !important; --cs-r-m: 0px !important; --cs-r-s: 0px !important; --form-block-border-radius: 0px !important; }
+html body :is(#page, #siteWrapper) :is(.card, .ticket, .sheet, .panel, .tix, .rate, .cal, .clock, .history, .pass, .way, .before, .guar, .peek, .rec, .poll, a.go, a.pc, .rtile, .formnote, .calendly-inline-widget, .csb-tile, .btn, .cs-btn, details, figure, img, input, select, textarea, button) { border-radius: 0 !important; }
+html body :is(.sqs-block-code, .sqs-block-form, .sqs-block-button, .header, .footer-sections) :is(a, button, input, select, textarea, article, aside, section, div, figure, img, details, table, dialog, .card, .ticket, .sheet),
+html body :is(.sqs-block-button-element, .sqs-button-element--primary, .sqs-button-element--secondary, .header-actions-action .btn, .sqs-block-form .sqs-block-content, .form-button-wrapper button) {
+  border-radius: 0 !important;
+}
+html body :is(.faces img, .dial, .ring, svg circle, [class*="seal"], [class*="avatar"], [class*="dot"], .stars) { border-radius: 50% !important; }
+
+/* ---------- buttons: square ink bar, Archivo 600, sentence case ---------- */
+html body :is(.sqs-block-code .btn, .sqs-block-code .cs-btn, .sqs-block-code a[class*="btn"], .sqs-block-button-element, .sqs-button-element--primary, .header-actions-action--cta a, .form-button-wrapper button, .sqs-block-form button[type="submit"]):not(.link) {
+  border-radius: 0 !important;
+  --cs-done: 1; font-family: var(--t-display) !important; font-weight: 600 !important; font-stretch: 100% !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important;
+  min-height: 52px; padding: 0 24px !important;
+  box-shadow: none !important;
+}
+html body :is(.sqs-block-button-element--medium, .sqs-button-element--primary, .header-actions-action--cta a, .form-button-wrapper button) {
+  background: var(--t-ink) !important; color: var(--t-cream) !important; border: 0 !important;
+}
+html body :is(.sqs-block-button-element, .sqs-button-element--primary, .header-actions-action--cta a, .form-button-wrapper button):hover { background: var(--t-plum) !important; }
+html body .sqs-block-code .btn::before { background: var(--t-plum) !important; }
+html body .sqs-block-code :is(.btn.light, .btn-white) { background: var(--t-cream) !important; color: var(--t-ink) !important; }
+html body .sqs-block-code :is(.btn.line, .btn.ghost, .btn-out, .cs-btn--secondary) { background: transparent !important; box-shadow: inset 0 0 0 1px currentColor !important; }
+
+/* text links: hairline underline, gold on hover */
+html body .sqs-block-code :is(p, li, small) a:not([class]), html body .sqs-block-code a.link {
+  text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: .22em !important;
+  text-decoration-color: var(--t-gold) !important; font-family: inherit; text-transform: none !important; letter-spacing: 0 !important;
+}
+
+/* ---------- panels: hairline or gold border, no shadows ---------- */
+html body .sqs-block-code :is(.card, .ticket, .sheet, .panel, article, aside) { box-shadow: none !important; }
+html body .sqs-block-code .ticket { border: 1px solid var(--t-gold) !important; }
+html body .sqs-block-code .ticket::before, html body .sqs-block-code .ticket::after { display: none !important; }
+html body .sqs-block-code .ticket ul { border-top: 1px solid var(--t-rule) !important; }
+
+/* gold-square bullets, like ul.sq */
+html body .sqs-block-code ul:not([class]) { list-style: none; padding-left: 0; }
+html body .sqs-block-code ul:not([class]) > li { position: relative; padding-left: 18px; }
+html body .sqs-block-code ul:not([class]) > li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--t-gold); }
+
+/* tables: mono header over an ink rule, hairline rows */
+html body .sqs-block-code table { border-collapse: collapse !important; }
+html body .sqs-block-code th { color: var(--t-muted); border-bottom: 1px solid currentColor !important; text-align: left; padding-bottom: 8px; }
+html body .sqs-block-code td { border-bottom: 1px solid var(--t-rule) !important; }
+
+/* FAQ: hairline rows, Archivo questions */
+html body .sqs-block-code details { border: 0 !important; border-top: 1px solid var(--t-rule) !important; background: none !important; }
+html body .sqs-block-code details summary { --cs-done: 1; font-family: var(--t-display) !important; font-weight: 600 !important; font-size: 19px !important; }
+
+/* ---------- header ---------- */
+html body .header { background: var(--t-ink) !important; }
+html body .header :is(.header-nav-item a, .header-nav-folder-title, .header-menu-nav-item a) {
+  --cs-done: 1; font-family: var(--t-display) !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html body .header-nav-folder-content { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--t-rule) !important; }
+html body .header-announcement-bar-wrapper { --cs-done: 1; font-family: var(--t-mono) !important; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+
+/* ---------- footer ---------- */
+html body footer.sections, html body #footer-sections { --cs-done: 1; font-family: var(--t-body) !important; }
+html body #footer-sections :is(h2, h3, h4) { --cs-done: 1; font-family: var(--t-display) !important; text-transform: none !important; }
+
+/* ---------- forms ---------- */
+html body .sqs-block-form .sqs-block-content { background: var(--t-cream) !important; }
+html body .sqs-block-form :is(input[type=text], input[type=email], input[type=tel], select, textarea),
+html body .sqs-block-code form :is(input, select, textarea) {
+  border-radius: 0 !important; border: 0 !important; border-bottom: 1px solid var(--t-ink) !important;
+  background: transparent !important; --cs-done: 1; font-family: var(--t-body) !important; padding-left: 0 !important;
+}
+html body .sqs-block-form :is(label, .title, legend) {
+  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 11px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
+}
+
+/* ---------- photos: square, no reveal clipping ---------- */
+html body .sqs-block-code figure img, html body .sqs-block-image img { border-radius: 0 !important; }
+html body .sqs-block-code figcaption {
+  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 11px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
+}
