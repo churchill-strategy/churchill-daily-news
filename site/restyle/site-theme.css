@@ -160,3 +160,9 @@ html body .sqs-block-code figure img, html body .sqs-block-image img { border-ra
 html body .sqs-block-code figcaption {
   --cs-done: 1; font-family: var(--t-mono) !important; font-size: 11px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
 }
+
+/* ---------- square everything else in code blocks (Dec 12 audit: 48 pages had rounded cards, chips, tags) ----------
+   Kept round: <i> dots (tracker keys, seats, status dots), the .stamp seal, play icons, photo dots, video player. */
+html body #page :is(.sqs-block-code, .sqs-block-website-component) *:not(i):not(svg *):not(.stamp, .pc-play, .ph, .vid-ico, .faces img, .dial, .ring, .plyr *, [class*="dot"], [class*="seal"], [class*="avatar"]) {
+  border-radius: 0 !important;
+}
