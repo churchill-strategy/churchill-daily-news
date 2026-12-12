@@ -193,3 +193,8 @@ html body .blog-item-title .entry-title { color: var(--t-ink) !important; }
 /* 24 px tap height for small links and buttons the audit found under it (desktop menu folders, blog author, category and tag links, cookie button, jump link) */
 html body :is(.header-nav-folder-title, .manage-bar-action) { min-height: 24px; }
 html body :is(.blog-author-name, .blog-categories, .blog-item-tag, .tm-jump, a.small) { display: inline-block; padding-block: 4px; }
+/* desktop header from 768 to 1199 px: the 292 px "Plan your event in 20 minutes" button pushed past the right edge
+   (every page scrolled sideways at 1024). It wraps to two lines there instead. */
+@media (max-width: 1199px) {
+  html body .header-display-desktop .header-actions-action--cta a { white-space: normal !important; max-width: 150px; text-align: center; line-height: 1.15 !important; padding: 6px 16px !important; min-height: 48px; }
+}
