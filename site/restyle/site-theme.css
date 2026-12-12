@@ -186,3 +186,7 @@ html body :is(.src, .src *), html body #page form label :is(span, a) { font-size
 html body .blog-item-category { display: inline-block; padding: 3px 0; }
 /* the Sections / Top button */
 html body .cs-top { border-radius: 0 !important; }
+/* blog posts: date and author wrap as whole units (on phones "Sep 2" and its dash split, and the author broke across lines); titles in ink */
+html body .blog-item-author-date-wrapper { flex-wrap: wrap !important; column-gap: .6em; row-gap: 4px; }
+html body .blog-item-author-date-wrapper > * { white-space: nowrap; }
+html body .blog-item-title .entry-title { color: var(--t-ink) !important; }
