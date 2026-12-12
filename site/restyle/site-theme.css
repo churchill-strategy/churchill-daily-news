@@ -77,7 +77,7 @@ html body .cl-cue-rule { display: none !important; }
 
 /* small labels and sources: mono caps, muted */
 html body .sqs-block-code :is(.src, .yr, .k, th, [class*="label"]:not(label)) {
-  --cs-done: 1; font-family: var(--t-mono) !important; font-weight: 400 !important; font-size: 11px !important;
+  --cs-done: 1; font-family: var(--t-mono) !important; font-weight: 400 !important; font-size: 12px !important;
   letter-spacing: .14em !important; text-transform: uppercase !important;
 }
 
@@ -152,13 +152,13 @@ html body .sqs-block-code form :is(input, select, textarea) {
   background: transparent !important; --cs-done: 1; font-family: var(--t-body) !important; padding-left: 0 !important;
 }
 html body .sqs-block-form :is(label, .title, legend) {
-  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 11px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
+  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 12px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
 }
 
 /* ---------- photos: square, no reveal clipping ---------- */
 html body .sqs-block-code figure img, html body .sqs-block-image img { border-radius: 0 !important; }
 html body .sqs-block-code figcaption {
-  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 11px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
+  --cs-done: 1; font-family: var(--t-mono) !important; font-size: 12px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--t-muted) !important;
 }
 
 /* ---------- square everything else in code blocks (Dec 12 audit: 48 pages had rounded cards, chips, tags) ----------
@@ -168,3 +168,21 @@ html body aside.cs-ad, html body :is(#page, aside.cs-ad) *:not(i):not(svg *):not
   border-radius: 0 !important;
 }
 html body #page :is(.cal, .bar, .bars) i { border-radius: 0 !important; }
+
+/* ---------- spacing and small screens (Dec 12 audit at 320, 375, 414, 768, 1024, 1440 px) ---------- */
+/* Pages built only from code blocks: grid rows follow the content, so a block whose code got
+   shorter than its Fluid Engine slot leaves no empty band (Home desktop had 1,471 px, /countdown 406,
+   /political-campaigns 179, /event-planning 146 on phones). Add a page here only if it has no image or text blocks. */
+html body:is(#collection-69e91084966d0e661579d02a, #collection-6ac52ceb86f6c40760bcac79, #collection-6ae0d2ac401f2676624f5048, #collection-6ae282f3d724ae74fed97b20) .fluid-engine {
+  grid-template-rows: none !important; grid-auto-rows: auto !important; row-gap: 0 !important;
+}
+/* small phones: logo + cart + menu button were 27 px wider than the header's inner box */
+@media (max-width: 360px) {
+  html body .header-display-mobile .header-title { flex: 1 1 auto; min-width: 0; }
+  html body .header-display-mobile .header-title-logo img { max-width: 132px !important; height: auto !important; }
+}
+/* 12 px floor for source lines and form opt-in labels; 24 px tap height for blog category links */
+html body :is(.src, .src *), html body #page form label :is(span, a) { font-size: max(12px, 1em) !important; }
+html body .blog-item-category { display: inline-block; padding: 3px 0; }
+/* the Sections / Top button */
+html body .cs-top { border-radius: 0 !important; }
