@@ -182,7 +182,7 @@ html body:is(#collection-69e91084966d0e661579d02a, #collection-6ac52ceb86f6c4076
   html body .header-display-mobile .header-mobile-logo img { max-height: 72px !important; width: auto !important; }
 }
 /* 12 px floor for source lines and form opt-in labels; 24 px tap height for blog category links */
-html body :is(.src, .src *), html body #page form label :is(span, a) { font-size: max(12px, 1em) !important; }
+html body :is(.src, .src *, .pc-top span), html body #page form label :is(span, a) { font-size: max(12px, 1em) !important; }
 html body .blog-item-category { display: inline-block; padding: 3px 0; }
 /* the Sections / Top button */
 html body .cs-top { border-radius: 0 !important; }
