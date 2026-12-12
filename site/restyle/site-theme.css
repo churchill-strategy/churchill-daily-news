@@ -203,3 +203,4 @@ html body :is(.blog-author-name, .blog-categories, .blog-item-tag, .tm-jump, a.s
   html body .blog-masonry-wrapper { grid-template-columns: minmax(0, 1fr) !important; }
   html body .blog-masonry-wrapper > article { width: auto !important; max-width: 100%; }
 }
+html body #siteWrapper .pc-top.pc-top span { font-size: max(12px, 1em) !important; }
