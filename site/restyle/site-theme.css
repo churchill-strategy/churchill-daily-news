@@ -162,9 +162,9 @@ html body .sqs-block-code figcaption {
 }
 
 /* ---------- square everything else in code blocks (Dec 12 audit: 48 pages had rounded cards, chips, tags) ----------
-   Whole page body, not only code blocks (/press and /join-the-bench keep code outside them).
+   Whole site wrapper (header, page, the .csf and .mib bands, footer), not only code blocks (/press and /join-the-bench keep code outside them).
    Kept round: <i> dots (tracker keys, seats, status dots), the .stamp seal, play icons, photo dots, video player. */
-html body aside.cs-ad, html body :is(#page, aside.cs-ad) *:not(i):not(svg *):not(.stamp, .pc-play, .ph, .vid-ico, .faces img, .dial, .ring, .plyr *, [class*="dot"], [class*="seal"], [class*="avatar"]) {
+html body aside.cs-ad, html body :is(#siteWrapper, aside.cs-ad) *:not(i):not(svg *):not(.stamp, .pc-play, .ph, .vid-ico, .faces img, .dial, .ring, .plyr *, [class*="dot"], [class*="seal"], [class*="avatar"]) {
   border-radius: 0 !important;
 }
 html body #page :is(.cal, .bar, .bars) i { border-radius: 0 !important; }
