@@ -190,3 +190,6 @@ html body .cs-top { border-radius: 0 !important; }
 html body .blog-item-author-date-wrapper { flex-wrap: wrap !important; column-gap: .6em; row-gap: 4px; }
 html body .blog-item-author-date-wrapper > * { white-space: nowrap; }
 html body .blog-item-title .entry-title { color: var(--t-ink) !important; }
+/* 24 px tap height for small links and buttons the audit found under it (desktop menu folders, blog author, category and tag links, cookie button, jump link) */
+html body :is(.header-nav-folder-title, .manage-bar-action) { min-height: 24px; }
+html body :is(.blog-author-name, .blog-categories, .blog-item-tag, .tm-jump, a.small) { display: inline-block; padding-block: 4px; }
