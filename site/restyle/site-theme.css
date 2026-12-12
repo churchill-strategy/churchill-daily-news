@@ -179,7 +179,7 @@ html body:is(#collection-69e91084966d0e661579d02a, #collection-6ac52ceb86f6c4076
 /* small phones: logo + cart + menu button were 27 px wider than the header's inner box */
 @media (max-width: 360px) {
   html body .header-display-mobile .header-title { flex: 1 1 auto; min-width: 0; }
-  html body .header-display-mobile .header-title-logo img { max-width: 132px !important; height: auto !important; }
+  html body .header-display-mobile .header-mobile-logo img { max-height: 72px !important; width: auto !important; }
 }
 /* 12 px floor for source lines and form opt-in labels; 24 px tap height for blog category links */
 html body :is(.src, .src *), html body #page form label :is(span, a) { font-size: max(12px, 1em) !important; }
