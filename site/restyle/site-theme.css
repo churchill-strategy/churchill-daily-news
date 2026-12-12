@@ -198,3 +198,8 @@ html body :is(.blog-author-name, .blog-categories, .blog-item-tag, .tm-jump, a.s
 @media (max-width: 1199px) {
   html body .header-display-desktop .header-actions-action--cta a { white-space: normal !important; max-width: 150px; text-align: center; line-height: 1.15 !important; padding: 6px 16px !important; min-height: 48px; }
 }
+/* blog lists on small phones: the masonry grid's fixed 300 px column was wider than its 281 px box at 320 */
+@media (max-width: 400px) {
+  html body .blog-masonry-wrapper { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .blog-masonry-wrapper > article { width: auto !important; max-width: 100%; }
+}
