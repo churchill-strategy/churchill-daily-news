@@ -107,7 +107,7 @@ def section(sec, n, slug, i):
         inner = f'<div class="w">{top}<div class="tiles">{tiles}</div>{cap}{row(sec, slug, where)}</div>'
     elif kind == "band":  # plum guarantee band
         inner = f'<div class="w"><div class="band pl"><div class="n">{t(sec["n"])}</div><p class="sm">{t(sec["text"])}</p></div></div>'
-        return f'<section class="pp" style="padding-top:0">{inner}</section>'
+        return f'<section class="pp band-wrap" style="padding-top:0;padding-bottom:0">{inner}</section>'
     elif kind == "faq":
         qa = "".join(f"<details><summary>{t(q['q'])}</summary><p>{t(q['a'])}</p></details>" for q in sec["items"])
         inner = f'<div class="w g2"><div>{top}</div><div>{qa}</div></div>'

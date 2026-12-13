@@ -1,24 +1,175 @@
 {
-  "proof": {"type": "tiles", "bg": "sd", "eyebrow": "Recent work, by the numbers", "h2": "Rooms we filled. *Races we won.*",
-    "items": [
-      {"k": "2026", "n": "350+", "h": "International Chinatown Conference", "p": "Attendees over five days, two venues (the Chinatown Transformation Collaborative's recap)"},
-      {"k": "2026", "n": "54", "h": "Hosts, funders, sponsors and partners", "p": "For the same conference (the Chinatown Transformation Collaborative's recap)"},
-      {"k": "2026", "n": "8,500+", "h": "Edmonton Dragon Festival", "p": "Visitors over three days (by our count)"},
-      {"k": "2025", "n": "45.5%", "h": "Flipping Edmonton Griesbach", "p": "22,256 votes, a 5,539-vote margin"},
-      {"k": "2023", "n": "2,500+", "h": "CPC National Policy Convention", "p": "Delegates; media team, as a contractor"},
-      {"k": "Clutch", "n": "5.0", "h": "Client rating", "p": "From 2 verified reviews"}
-    ],
-    "link": {"label": "All case studies", "href": "/work"}},
-  "tools": {"type": "cards", "eyebrow": "Free tools", "h2": "Not ready to talk? *Start here.*",
-    "items": [
-      {"k": "Spring 2027 conferences", "h": "Conference Countdown", "p": "Venue, sponsor asks, registration and program, dated for your conference.", "href": "/countdown", "more": "Get the countdown"},
-      {"k": "Announcements and rallies", "h": "Run-of-show template", "p": "Seven days out to the clips after, with a timed day-of table.", "href": "/announcement-template", "more": "Get the template"},
-      {"k": "Alberta campaigns", "h": "2027 Readiness Checklist", "p": "Check your campaign before the writ drops.", "href": "/readiness", "more": "Get the checklist"}
-    ],
-    "link": {"label": "Every election tracker, free", "href": "/elections?utm_source=churchillstrategy.ca&utm_medium=free-tools&utm_content={slug}"}},
-  "credit": {"type": "cards", "cols": 2, "bg": "sd", "eyebrow": "Planning a conference too", "h2": "Sign the Desk by December 18. *Your fee is credited.*",
-    "items": [
-      {"k": "Three conferences a season", "h": "The 2027 Conference Desk", "p": "From $6,000/month on a 6-month term.", "href": "/conference-desk", "more": "See the Desk"},
-      {"k": "Every year", "h": "Event Partner Retainer", "p": "From $4,000/month on a 12-month term.", "href": "/services#event-partner-retainer", "more": "See the retainer"}
-    ]}
+ "proof": {
+  "type": "tiles",
+  "bg": "sd",
+  "eyebrow": "Recent work, by the numbers",
+  "h2": "Rooms we filled. *Races we won.*",
+  "items": [
+   {
+    "k": "2026",
+    "n": "350+",
+    "h": "International Chinatown Conference",
+    "p": "Attendees over five days, two venues (the Chinatown Transformation Collaborative's recap)"
+   },
+   {
+    "k": "2026",
+    "n": "54",
+    "h": "Hosts, funders, sponsors and partners",
+    "p": "For the same conference (the Chinatown Transformation Collaborative's recap)"
+   },
+   {
+    "k": "2026",
+    "n": "8,500+",
+    "h": "Edmonton Dragon Festival",
+    "p": "Visitors over three days (by our count)"
+   },
+   {
+    "k": "2025",
+    "n": "45.5%",
+    "h": "Flipping Edmonton Griesbach",
+    "p": "22,256 votes, a 5,539-vote margin"
+   },
+   {
+    "k": "2023",
+    "n": "2,500+",
+    "h": "CPC National Policy Convention",
+    "p": "Delegates; media team, as a contractor"
+   },
+   {
+    "k": "Clutch",
+    "n": "5.0",
+    "h": "Client rating",
+    "p": "From 2 verified reviews"
+   }
+  ],
+  "link": {
+   "label": "All case studies",
+   "href": "/work"
+  }
+ },
+ "tools": {
+  "type": "cards",
+  "eyebrow": "Free tools",
+  "h2": "Not ready to talk? *Start here.*",
+  "items": [
+   {
+    "k": "Spring 2027 conferences",
+    "h": "Conference Countdown",
+    "p": "Venue, sponsor asks, registration and program, dated for your conference.",
+    "href": "/countdown",
+    "more": "Get the countdown"
+   },
+   {
+    "k": "Announcements and rallies",
+    "h": "Run-of-show template",
+    "p": "Seven days out to the clips after, with a timed day-of table.",
+    "href": "/announcement-template",
+    "more": "Get the template"
+   },
+   {
+    "k": "Alberta campaigns",
+    "h": "2027 Readiness Checklist",
+    "p": "Check your campaign before the writ drops.",
+    "href": "/readiness",
+    "more": "Get the checklist"
+   }
+  ],
+  "link": {
+   "label": "Every election tracker, free",
+   "href": "/elections?utm_source=churchillstrategy.ca&utm_medium=free-tools&utm_content={slug}"
+  }
+ },
+ "credit": {
+  "type": "cards",
+  "cols": 2,
+  "bg": "sd",
+  "eyebrow": "Planning a conference too",
+  "h2": "Sign the Desk by December 18. *Your fee is credited.*",
+  "items": [
+   {
+    "k": "Three conferences a season",
+    "h": "The 2027 Conference Desk",
+    "p": "From $6,000/month on a 6-month term.",
+    "href": "/conference-desk",
+    "more": "See the Desk"
+   },
+   {
+    "k": "Every year",
+    "h": "Event Partner Retainer",
+    "p": "From $4,000/month on a 12-month term.",
+    "href": "/services#event-partner-retainer",
+    "more": "See the retainer"
+   }
+  ]
+ },
+ "producer": {
+  "type": "split",
+  "bg": "sd",
+  "eyebrow": "Meet your producer",
+  "h2": "The producer *behind the plan.*",
+  "align": "center",
+  "photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1670626860264-5BN1GEDL2NGDZMJJEFLJ/zC3Phon__400x400.jpeg",
+  "alt": "Winston Pon, principal of Churchill Strategy",
+  "credit": "Winston Pon, Principal",
+  "statement": "A campaign gets one day to get it right. Winston plans conferences and AGMs the same way: a clear goal, and a plan built backward from event day.",
+  "body": [
+   "Winston Pon founded Churchill Strategy in Edmonton in November 2022. He leads every engagement himself and brings in contract designers, technicians, writers and field organizers as each job needs them. One team owns the logistics, design, media and sponsors, so nothing falls between agencies."
+  ]
+ },
+ "icc": {
+  "type": "tiles",
+  "bg": "dk",
+  "eyebrow": "Proof",
+  "h2": "The 2026 International *Chinatown Conference.*",
+  "lead": "Produced by Churchill Strategy in Edmonton, September 26 to 30: five days, two venues. Hosted by the Chinatown Transformation Collaborative and the University of Alberta.",
+  "items": [
+   {
+    "k": "Attendees",
+    "n": "350+",
+    "h": "In the room",
+    "p": ""
+   },
+   {
+    "k": "Speakers",
+    "n": "70+",
+    "h": "On the program",
+    "p": ""
+   },
+   {
+    "k": "Universities",
+    "n": "18",
+    "h": "From nine countries",
+    "p": ""
+   },
+   {
+    "k": "Partners",
+    "n": "54",
+    "h": "Hosts, funders, sponsors and partners",
+    "p": ""
+   }
+  ],
+  "credit": "Source: the Chinatown Transformation Collaborative's conference recap."
+ },
+ "voices": {
+  "type": "quotes",
+  "eyebrow": "What clients say \u00b7 5.0 on Clutch",
+  "number": false,
+  "h2": "In their words.",
+  "items": [
+   {
+    "q": "I was impressed with their promptness and creativity in handling our needs.",
+    "by": "Joanna Wong",
+    "role": "Director, Chinatown Transformation Collaborative Society of Edmonton"
+   },
+   {
+    "q": "Churchill Strategy is committed to delivering high-quality work in a short amount of time.",
+    "by": "Jennifer De Paz",
+    "role": "Director of Digital Strategy & Creative"
+   }
+  ],
+  "link": {
+   "label": "Read the reviews on Clutch",
+   "href": "https://clutch.co/profile/churchill-strategy"
+  }
+ }
 }
