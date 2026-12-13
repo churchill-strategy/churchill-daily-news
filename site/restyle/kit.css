@@ -155,3 +155,5 @@
 .cst dl.facts dt,.cst dl.facts dd{padding:14px 0;border-bottom:1px solid var(--rule)}
 .cst dl.facts dt{--cs-done:1;font:400 12px/1.6 var(--M)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:600px){.cst dl.facts{grid-template-columns:1fr}.cst dl.facts dt{border-bottom:0;padding-bottom:0}}
+/* Dec 13: rebuilt pages size their Fluid Engine rows to the content (the old rows were sized for the old, longer blocks) */
+html body .fluid-engine:has(.cst){grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:0!important}
