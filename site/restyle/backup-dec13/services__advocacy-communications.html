@@ -1,0 +1,327 @@
+<!-- services__advocacy-communications: code blocks as served on Dec 12, 2026, before the template rebuild (rendered copy, for reference or rollback) -->
+
+<style>
+/* Layout: the page is a rate card. The hero card prices the ladder; three rungs lead, then every other package sits in a ledger by kind. */
+.csx-services{--ink:#15171C;--bone:#F3EFE7;--paper:#FBF9F4;--brass:#B08D57;--brass-deep:#7A5F35;--tint:#EADFC9;--plum:#3D2A4E;--plum-tint:#DDD5E6;--stone:#8A8478;--muted:#5E594F;--rule:rgba(21,23,28,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;color:var(--ink);background:var(--paper);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.csx-services *{box-sizing:border-box}
+.csx-services img{display:block;max-width:100%}
+.csx-services a{color:inherit}
+.csx-services .band{position:relative;box-shadow:0 0 0 100vmax var(--bg,var(--paper));clip-path:inset(0 -100vmax);background:var(--bg,var(--paper));padding-block:clamp(80px,11vw,160px)}
+.csx-services .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.csx-services .ink{--bg:var(--ink);color:var(--bone)} .csx-services .bone{--bg:var(--bone)} .csx-services .plum{--bg:var(--plum);color:var(--bone)} .csx-services .tint{--bg:var(--tint)}
+.csx-services h1,.csx-services h2,.csx-services h3,.csx-services h4{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance;color:inherit}
+.csx-services p{margin:0;text-wrap:pretty}
+.csx-services ul,.csx-services ol{margin:0;padding:0;list-style:none}
+.csx-services .cue{display:flex;align-items:center;gap:12px;margin:0 0 28px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .ink .cue{color:var(--brass)} .csx-services .plum .cue,.csx-services .plum .call b{color:var(--tint)}
+.csx-services .cue b{font-weight:500;padding:6px 8px;border:1px solid currentColor;border-radius:4px}
+.csx-services .h2{font-size:clamp(40px,6.4vw,96px);line-height:.96;max-width:15ch}
+.csx-services .lede{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:52ch;color:var(--muted)}
+.csx-services .ink .lede,.csx-services .plum .lede{color:rgba(243,239,231,.78)}
+.csx-services .num{font-variant-numeric:tabular-nums lining-nums}
+.csx-services .src{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csx-services .ink .src,.csx-services .plum .src{color:rgba(243,239,231,.6)}
+.csx-services .fine{font-size:15px;color:var(--muted)}
+.csx-services .nw{white-space:nowrap}
+
+/* buttons */
+.csx-services .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bone);font:600 17px/1.2 var(--text);text-decoration:none;text-align:center;transition:transform .25s var(--ease),color .3s}
+.csx-services .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--plum);transform:translateY(101%);transition:transform .45s var(--ease)}
+.csx-services .btn:hover::before{transform:none}
+.csx-services .btn:active{transform:scale(.98)}
+.csx-services .btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.csx-services .btn:hover svg{transform:translateX(4px)}
+.csx-services .btn.light{background:var(--bone);color:var(--ink)} .csx-services .btn.light::before{background:var(--brass)}
+.csx-services .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .csx-services .btn.ghost:hover{color:var(--bone)}
+.csx-services .link{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease)}
+.csx-services .link:hover{background-size:0 1px;background-position:100% 100%}
+.csx-services p a:not(.link):not(.btn),.csx-services .guar a,.csx-services details a{text-decoration:underline;text-underline-offset:3px}
+.csx-services a:focus-visible,.csx-services button:focus-visible,.csx-services summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+.csx-services .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+/* rail */
+.csx-services .rail{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;mix-blend-mode:difference;color:#F3EFE7}
+.csx-services .rail a{display:flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.csx-services .rail a::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.csx-services .rail a span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--ease)}
+.csx-services .rail a.on,.csx-services .rail a:hover,.csx-services .rail a:focus-visible{opacity:1} .csx-services .rail a.on::before{width:34px}
+.csx-services .rail:hover a span,.csx-services .rail a:focus-visible span{opacity:1;transform:none}
+@media (max-width:1180px){.csx-services .rail{display:none}}
+
+/* hero */
+.csx-services .hero{padding-block:clamp(56px,7vw,110px) clamp(64px,8vw,120px)}
+.csx-services .kicker{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 clamp(24px,3vw,40px);font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .kicker i{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(176,141,87,.2)}
+.csx-services h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;letter-spacing:-.035em}
+.csx-services h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.csx-services h1 .ln>span{display:block;animation:csx-svc-rise 1s var(--ease) both}
+.csx-services h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.csx-services h1 em{font-style:normal;color:var(--brass-deep);font-weight:400;font-variation-settings:"opsz" 144}
+@keyframes csx-svc-rise{from{transform:translateY(102%)}}
+.csx-services .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(28px,3.4vw,52px)}
+.csx-services .hero-copy{display:grid;gap:28px;max-width:560px}
+.csx-services .who{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule);max-width:560px}
+.csx-services .who h2{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep);margin:22px 0 6px}
+.csx-services .who li{border-bottom:1px solid var(--rule)}
+.csx-services .who a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;text-decoration:none;transition:padding .35s var(--ease)}
+.csx-services .who a:hover{padding-left:10px}
+.csx-services .who b{font-weight:600}
+.csx-services .who small{grid-column:1;font-size:15px;color:var(--muted)}
+.csx-services .who em{grid-row:1/3;grid-column:2;font:500 12px/1.3 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-deep);text-align:right;max-width:16ch}
+
+/* rate card instrument */
+.csx-services .rate{position:relative;background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,2.6vw,36px);display:grid;gap:18px;box-shadow:0 40px 80px -40px rgba(21,23,28,.55);animation:csx-svc-card 1.1s .15s var(--ease) both}
+@keyframes csx-svc-card{from{transform:translateY(24px) rotate(1deg)}}
+.csx-services .rate-top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.csx-services .rate-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.csx-services .rate-big b{font:800 clamp(64px,6.4vw,96px)/.85 var(--display);letter-spacing:-.03em}
+.csx-services .rate-big span{font-size:16px;color:rgba(243,239,231,.78);max-width:22ch}
+.csx-services .rate-list{display:grid}
+.csx-services .rate-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:12px 0 14px;border-top:1px solid rgba(243,239,231,.12);text-decoration:none;transition:padding .35s var(--ease),color .3s}
+.csx-services .rate-list a:hover{padding-left:10px;color:var(--brass)}
+.csx-services .rate-list .k{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,231,.6);grid-column:1}
+.csx-services .rate-list .n{grid-column:1;font-size:16px;font-weight:600}
+.csx-services .rate-list .p{grid-column:2;grid-row:1/3;text-align:right;font:800 clamp(20px,1.9vw,26px)/1 var(--display);white-space:nowrap}
+.csx-services .rate-list .p small{display:block;margin-top:4px;font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(243,239,231,.6)}
+.csx-services .rate-list .bar{grid-column:1/-1;height:6px;margin-top:8px;border-radius:3px;background:rgba(243,239,231,.1);overflow:hidden}
+.csx-services .rate-list .bar i{display:block;height:100%;width:var(--w);border-radius:3px;background:var(--brass);transform-origin:0 50%;animation:csx-svc-bar 1.2s var(--ease) both;animation-delay:calc(.45s + var(--i)*.09s)}
+.csx-services .rate-list a:hover .bar i{background:var(--bone)}
+@keyframes csx-svc-bar{from{transform:scaleX(0)}}
+.csx-services .rate-note{font-size:13px;color:rgba(243,239,231,.6)}
+.csx-services .rate-also{border-top:1px dashed rgba(243,239,231,.3);padding-top:16px;display:grid;gap:8px}
+.csx-services .rate-also p{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.csx-services .rate-also a{display:flex;justify-content:space-between;gap:12px;font-size:15px;text-decoration:none;padding:3px 0}
+.csx-services .rate-also a:hover{color:var(--brass)}
+.csx-services .rate-also a b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.csx-services .rate-more{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none;color:var(--bone);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat;transition:background-size .4s var(--ease)}
+.csx-services .rate-more:hover{background-size:0 1px;background-position:100% calc(100% - 10px)}
+.csx-services .rate-more svg{width:16px;height:16px}
+
+/* three rungs */
+.csx-services .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.csx-services .rungs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.csx-services .card{position:relative;background:var(--paper);border-radius:22px;padding:clamp(24px,2.6vw,36px);display:grid;gap:18px;align-content:start;scroll-margin-top:24px}
+.csx-services .card .tag{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .card h3{font-size:clamp(28px,2.6vw,38px);line-height:1.02}
+.csx-services .card .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.csx-services .card .price b{font:800 clamp(52px,5vw,76px)/.9 var(--display);letter-spacing:-.03em}
+.csx-services .card .price span{color:var(--muted);font-size:15px}
+.csx-services .card>p:not(.price){font-size:16px;color:var(--muted)}
+.csx-services .ticks{display:grid;gap:10px;border-top:1px dashed rgba(21,23,28,.3);padding-top:18px}
+.csx-services .ticks li{position:relative;padding-left:28px;font-size:16px;line-height:1.45}
+.csx-services .ticks li::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:7px;border-left:2px solid var(--brass-deep);border-bottom:2px solid var(--brass-deep);transform:rotate(-45deg)}
+.csx-services .card .btn{justify-self:start}
+.csx-services .card.feat{background:var(--ink);color:var(--bone);margin-top:-28px;box-shadow:0 40px 80px -40px rgba(21,23,28,.55)}
+.csx-services .card.feat .tag{color:var(--brass)}
+.csx-services .card.feat>p:not(.price),.csx-services .card.feat .price span{color:rgba(243,239,231,.75)}
+.csx-services .card.feat .ticks{border-color:rgba(243,239,231,.3)}
+.csx-services .card.feat .ticks li::before{border-color:var(--brass)}
+.csx-services .card.feat .fine{color:rgba(243,239,231,.7)}
+.csx-services .guar{border-radius:14px;background:var(--plum-tint);color:var(--plum);padding:16px 18px;font-size:15px}
+.csx-services .guar b{display:block;margin-bottom:4px}
+.csx-services .rung-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.csx-services .rung-path span{display:flex;align-items:center;gap:10px}
+.csx-services .rung-path span::after{content:"";flex:1;height:1px;background:var(--rule)}
+.csx-services .rung-path span:last-child::after{display:none}
+
+/* guarantee */
+.csx-services .gtee{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:end}
+.csx-services .gtee h2{font-size:clamp(38px,5.4vw,82px);line-height:.98;max-width:14ch}
+.csx-services .gtee h2 em{display:block;font-style:normal;font-weight:400;color:var(--brass);font-variation-settings:"opsz" 144}
+.csx-services .gtee p{font-size:17px;color:rgba(243,239,231,.8)}
+.csx-services .gtee a{color:var(--bone)}
+
+/* ledgers */
+.csx-services .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.csx-services .split>div:first-child{position:sticky;top:32px}
+.csx-services .split .h2{font-size:clamp(38px,5vw,76px)}
+.csx-services .split .lede{margin-top:24px}
+.csx-services .grp{margin-top:clamp(40px,5vw,64px)}
+.csx-services .grp:first-child{margin-top:0}
+.csx-services .grp>h3{display:flex;align-items:center;gap:12px;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep);padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.csx-services .grp>h3 span{margin-left:auto;color:var(--muted)}
+.csx-services .grp>.note{margin-top:14px;font-size:15px;color:var(--muted);padding:12px 14px;border-radius:12px;background:rgba(176,141,87,.12)}
+.csx-services .led li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px clamp(16px,3vw,40px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:24px;transition:padding .35s var(--ease)}
+.csx-services .led li:hover{padding-left:10px}
+.csx-services .led li:target{box-shadow:inset 3px 0 0 var(--brass);padding-left:14px;background:linear-gradient(90deg,rgba(176,141,87,.16),transparent)}
+.csx-services .led .nm{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .led .wh{grid-column:1;font-size:16px;color:var(--muted);line-height:1.5;max-width:60ch}
+.csx-services .led .pr{grid-column:2;grid-row:1/3;text-align:right;font:800 clamp(22px,2vw,28px)/1.05 var(--display);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.csx-services .led .pr i{display:block;font:500 10px/1.3 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:4px}
+.csx-services .led .pr small{display:block;margin-top:6px;font:500 11px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:normal;max-width:20ch;margin-left:auto}
+.csx-services .banner{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px 28px;padding:22px 0;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+.csx-services .banner b{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .grp+.banner,.csx-services .led+.banner{margin-top:28px}
+
+/* proof */
+.csx-services .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:clamp(40px,5vw,64px)}
+.csx-services .stats div{display:grid;gap:8px;align-content:start;border-top:1px solid rgba(243,239,231,.2);padding-top:20px}
+.csx-services .stats b{font:800 clamp(44px,5vw,76px)/1 var(--display);letter-spacing:-.03em}
+.csx-services .stats span{font-size:16px;color:rgba(243,239,231,.8)}
+.csx-services .photo{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#2a2c31}
+.csx-services .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.csx-services .photo.in img{transform:none}
+.csx-services .photo figcaption{position:absolute;left:14px;bottom:12px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#F3EFE7;padding:6px 8px;border-radius:6px;background:rgba(21,23,28,.72)}
+.csx-services .names{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.csx-services .names li{padding:8px 14px;border:1px solid rgba(243,239,231,.3);border-radius:999px;font-size:15px}
+
+/* process */
+.csx-services .flow{counter-reset:s;border-top:1px solid var(--rule)}
+.csx-services .flow li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.csx-services .flow li::before{counter-increment:s;content:counter(s,decimal-leading-zero);grid-row:1/3;font:800 clamp(30px,3vw,44px)/1 var(--display);color:var(--brass-deep);font-variant-numeric:tabular-nums}
+.csx-services .flow h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .flow p{font-size:16px;color:var(--muted)}
+.csx-services .split .photo{margin-top:clamp(32px,4vw,48px);aspect-ratio:1400/617}
+
+/* partners */
+.csx-services .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:clamp(40px,5vw,64px) 0}
+.csx-services .modes li{background:var(--paper);border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start}
+.csx-services .modes small{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .modes h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .modes p{font-size:16px;color:var(--muted)}
+
+/* free tools */
+.csx-services .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(40px,5vw,64px)}
+.csx-services .tool{display:grid;gap:10px;align-content:start;padding:24px;background:var(--paper);text-decoration:none;transition:background .3s}
+.csx-services .tool:hover{background:var(--tint)}
+.csx-services .tool small{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .tool b{font:800 22px/1.15 var(--display);letter-spacing:-.01em}
+.csx-services .tool span{font-size:15px;color:var(--muted)}
+.csx-services .tool em{font-style:normal;font-weight:600;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+
+/* FAQ */
+.csx-services .faq{border-top:1px solid var(--rule)}
+.csx-services details{border-bottom:1px solid var(--rule)}
+.csx-services summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:800 clamp(20px,1.8vw,25px)/1.2 var(--display);letter-spacing:-.01em}
+.csx-services summary::-webkit-details-marker{display:none}
+.csx-services summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .35s var(--ease)}
+.csx-services details[open] summary::after{transform:rotate(45deg)}
+.csx-services summary:hover{color:var(--brass-deep)}
+.csx-services details p{padding:0 48px 24px 0;font-size:17px;color:var(--muted);max-width:68ch}
+
+/* close */
+.csx-services .close h2{font-size:clamp(48px,8.4vw,136px);line-height:.9;max-width:12ch}
+.csx-services .close .lede{margin-top:28px}
+.csx-services .close .actions{margin-top:clamp(32px,4vw,56px)}
+.csx-services .close .fine{color:rgba(243,239,231,.75)}
+.csx-services .call{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(243,239,231,.2)}
+.csx-services .call div{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start}
+.csx-services .call div+div{padding-left:22px;border-left:1px solid rgba(243,239,231,.2)}
+.csx-services .call b{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--brass)}
+.csx-services .call span{font-size:17px}
+
+/* sticky booking bar (moved to body by the script) */
+.csx-services .cs-sx-bar{position:fixed;left:50%;bottom:16px;z-index:999;width:min(760px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:var(--bone);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 12px 32px rgba(21,23,28,.28);font:400 15px/1.35 var(--text);transform:translate(-50%,140%);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .35s,visibility 0s .35s}
+.csx-services .cs-sx-bar.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .35s}
+.csx-services .cs-sx-bar b{font-weight:600}
+.csx-services .cs-sx-bar .btn{flex:none;min-height:44px;font-size:16px;padding:0 22px}
+
+/* reveal (visible at rest; only below-the-fold blocks rise in) */
+.csx-services .rv{transition:transform 1s var(--ease),opacity 1s ease}
+.csx-services.js .rv.pre{transform:translateY(32px);opacity:.001}
+
+@media (max-width:1000px){
+  .csx-services .cs-sx-bar{left:12px;width:min(760px,calc(100% - 100px));transform:translateY(140%)}
+  .csx-services .cs-sx-bar.is-on{transform:none}
+}
+@media (max-width:980px){
+  .csx-services .hero-grid,.csx-services .top,.csx-services .gtee,.csx-services .split{grid-template-columns:minmax(0,1fr)}
+  .csx-services .split>div:first-child{position:static}
+  .csx-services .hero-grid>div:first-child{display:contents} .csx-services .who{order:2;margin-top:8px}
+  .csx-services .rungs{grid-template-columns:minmax(0,1fr);max-width:640px}
+  .csx-services .card.feat{margin-top:0;order:-1}
+  .csx-services .rung-path{display:none}
+  .csx-services .stats,.csx-services .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .csx-services .modes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .csx-services{font-size:17px}
+  .csx-services .led li{grid-template-columns:minmax(0,1fr)}
+  .csx-services .led .pr{grid-column:1;grid-row:auto;text-align:left;white-space:normal;margin-top:6px}
+  .csx-services .led .pr i{display:inline;margin-right:6px}
+  .csx-services .led .pr small{margin-left:0;max-width:none}
+  .csx-services .banner{grid-template-columns:minmax(0,1fr);gap:8px}
+  .csx-services .tools{grid-template-columns:minmax(0,1fr)}
+  .csx-services .stats{gap:24px 16px}
+  .csx-services .call{grid-template-columns:minmax(0,1fr)}
+  .csx-services .call div+div{padding-left:0;border-left:0;border-top:1px solid rgba(243,239,231,.2);margin-top:18px}
+  .csx-services details p{padding-right:0}
+  .csx-services .who em{display:none}
+  .csx-services .rate-list .p small{white-space:normal;max-width:13ch;margin-left:auto}
+  .csx-services .cs-sx-bar{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:6px}
+  .csx-services .cs-sx-bar p{display:none}
+  .csx-services .cs-sx-bar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.csx-services *{animation:none!important;transition:none!important}.csx-services.js .rv.pre{transform:none;opacity:1}.csx-services .photo img{transform:none}}
+
+/* wrap fixes (Oct 24, 2026) */
+.csx h1,.csx h2,.csx h3,.csx .h2,.csx blockquote p,.csx a b,.csx li b{text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.csx p,.csx li,.csx dd,.csx td,.csx small{text-wrap:pretty}
+.csx .kicker:has(> i){display:block!important;text-wrap:balance}
+.csx .kicker:has(> i)>i{display:inline-block;vertical-align:1px;margin-right:12px}
+.csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{text-wrap:balance}
+.csx .rule h2 .u{display:inline}
+@media (max-width:600px){
+  .csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{letter-spacing:.06em!important}
+  .csx h1{line-height:1!important}
+  .csx .h2,.csx h2{line-height:1.02!important}
+}
+.csx-services h3>span{display:block;margin-top:6px;white-space:nowrap}
+/* Churchill spacing pass (Oct. 25, 2026). Sitewide: closes empty gaps without touching page content. */
+/* 1. Squarespace sections that hold an award page: no extra section padding, no leftover grid height */
+.page-section:has([data-award]){padding-bottom:0!important;min-height:0!important}
+.page-section:has([data-award]) .content-wrapper{padding-bottom:0!important}
+.fluid-engine:has([data-award]){grid-template-rows:auto!important;row-gap:0!important}
+.fluid-engine:has([data-award]) > .fe-block{grid-area:1 / 1 / 2 / -1!important;height:auto!important;align-self:start}
+.fluid-engine:has([data-award]) > .fe-block:not(:has([data-award])){display:none!important} /* empty or old blocks stacked under the page */
+/* 2. Award bands: tighter rhythm (was up to 160px a side) */
+.csx .band{padding-block:clamp(56px,6.5vw,104px)!important}
+.csx .band.hero,.csx .band:first-child{padding-top:clamp(40px,5vw,80px)!important}
+/* 3. Trackers and hub: chapter dividers and section gaps */
+#etk .wrap{gap:clamp(48px,5.5vw,80px)!important}
+#etk .cs-chap,#etkhub .cs-chap{min-height:0!important;padding:clamp(56px,6.5vw,104px) 0!important}
+#etk .hero,#etkhub .intro{padding-bottom:clamp(24px,3vw,48px)!important}
+/* 4. Tracker Weekly: long province names and the "endorsements" heading no longer break mid-word */
+.csx-tracker-weekly .chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))!important}
+.csx-tracker-weekly .how-h{font-size:clamp(34px,3.6vw,56px)!important;overflow-wrap:normal!important;hyphens:none!important}
+/* 5. Big section headings fit their column (no "conference-s" breaks) */
+@media (min-width:900px){.csx .h2{font-size:min(5.2vw,76px)!important}}
+@media (max-width:600px){.csx .tix-name{font-size:22px!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<div class="csx csx-services" data-award="1">
+<section aria-labelledby="csx-h1" class="band hero"><div class="wrap">
+<p class="kicker"><i aria-hidden="true"></i>Marketing and communications · Edmonton and Alberta</p>
+<style>/* Oct 28: keep "communications," on one line on small phones */@media(max-width:480px){#csx-h1{font-size:clamp(32px,10.2vw,46px)}}</style><h1 id="csx-h1"><span class="ln"><span>Your marketing, run by one team</span></span><span class="ln"><span><em>from one event to the next.</em></span></span></h1>
+<div class="hero-copy" style="margin-top:clamp(28px,3.4vw,52px)"><p class="lede">For associations, nonprofits and campaigns that want the same team between events: strategy, social, email, media relations and paid ads. Monthly, never billed by the hour.</p>
+<div class="actions"><a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=marketing-communications&amp;utm_content=hero">Plan your marketing in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="link" href="/work">See the work</a></div>
+<p class="fine">20 minutes on your goal and timeline. Proposal in 2 business days. Book by December 18 to hold a January start.</p></div>
+</div></section>
+<section class="band"><div class="wrap split">
+<div class="rv"><p class="cue">The problem</p><h2 class="h2">Between events, your audience goes quiet.</h2></div>
+<div class="rv"><p class="lede">When posting stops after the event, the next one starts cold: a list nobody has written to in months and sponsors who have moved on. Keeping the same team on your marketing all year keeps the audience warm for the next date.</p>
+<p style="margin-top:22px"><a class="link" href="/countdown">Free: the sponsor and registration dates for a spring 2027 conference</a></p></div></div></section>
+<section class="band bone"><div class="wrap split">
+<div class="rv"><p class="cue">Marketing</p><h2 class="h2">One team on your marketing, all year.</h2><p class="lede">Planning, content, ads and reporting with one team, so nothing passes between agencies.</p></div>
+<div class="rv"><ul class="led"><li><h3 class="nm">Marketing Essentials</h3><p class="wh">A monthly marketing plan, social content and posting on LinkedIn, Instagram and Facebook, one email newsletter a month, and a monthly report.</p><p class="pr"><i>From</i>$2,500<small>per month</small></p></li><li><h3 class="nm">Marketing Full</h3><p class="wh">Everything in Essentials, plus campaign planning, website updates and landing pages, paid ads management and a quarterly strategy review.</p><p class="pr"><i>From</i>$5,000<small>per month</small></p></li></ul><p class="banner"><b>Not included</b><span>Ad spend is billed to you directly by each platform. Ad design, photo and video, and translation are add-ons, quoted per project.</span></p></div></div></section>
+<section class="band"><div class="wrap split">
+<div class="rv"><p class="cue">What you get</p><h2 class="h2">One message, between events too.</h2></div>
+<div class="rv"><ul class="led"><li><h3 class="nm">Event Communications</h3><p class="wh"><strong>Your event’s story out first, and a plan if it goes wrong.</strong> Social media, media relations, an on-site media desk, a crisis plan and an on-call crisis lead for event week.</p><p class="pr"><i>From</i>$2,500<small>per month</small></p></li><li><h3 class="nm">Brand and Growth Sprint</h3><p class="wh"><strong>A sharper brand and one campaign live in 30 days.</strong> A 30-day brand refresh, key message, and launch of one social or paid campaign.</p><p class="pr">$4,800<small>fixed price</small></p></li><li><h3 class="nm">Growth Retainer</h3><p class="wh"><strong>An audience kept warm, and proof of what worked each month.</strong> Strategy, content, social and paid ads, with a monthly report.</p><p class="pr">$3,000–$5,000<small>per month</small></p></li><li><h3 class="nm">Government Relations</h3><p class="wh"><strong>Know who decides, and walk in with the right ask.</strong> Stakeholder mapping, meeting strategy, briefing notes and advocacy campaigns. <a href="/government-relations">Government relations</a>.</p><p class="pr">Quoted<small>per project</small></p></li></ul></div></div></section>
+<section class="band tint"><div class="wrap">
+<p class="cue rv">What clients say · 5.0 on Clutch</p><h2 class="h2 rv" style="margin-bottom:clamp(32px,4vw,56px)">Engagement more than doubled.</h2>
+<div class="split"><div class="rv"><p class="lede">For the Chinatown Transformation Collaborative in 2024 we ran the website, social and event planning. Online engagement and volunteer sign-ups more than doubled, per the client's Clutch review.</p></div>
+<div class="rv"><p class="lede" style="color:var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);line-height:1.2">“I was impressed with their promptness and creativity in handling our needs.”</p><p class="src" style="margin-top:16px">Joanna Wong, Director, Chinatown Transformation Collaborative</p>
+<p style="margin-top:24px"><a class="link" href="https://clutch.co/profile/churchill-strategy">Read the reviews on Clutch</a></p></div></div>
+</div></section>
+<section class="band bone"><div class="wrap split">
+<div class="rv"><p class="cue">Questions</p><h2 class="h2">Before you book</h2></div>
+<div class="rv"><div class="faq rv"><details><summary>Who do you work with?</summary><p>Alberta associations, nonprofits and campaigns that want the same team before, during and after their events.</p></details><details><summary>Who pays for ads?</summary><p>You do, directly to each platform. Our fee covers planning, content and management.</p></details><details><summary>Do you bill by the hour?</summary><p>No. Packages are monthly or fixed price. Work outside your proposal is quoted first and starts only once you approve it in writing.</p></details></div></div></div></section>
+<section aria-labelledby="csx-h-book" class="band plum close"><div class="wrap">
+<p class="cue">Book</p><h2 id="csx-h-book">Tell us what you need people to hear.</h2><p class="lede">Bring your next event date and your goal for the year. If we're not the right fit, we'll tell you.</p>
+<div class="actions"><a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=marketing-communications&amp;utm_content=close">Plan your marketing in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div class="call"><div><b>01 · 20 MINUTES</b><span>Your date, your goal and your budget range. No prep needed.</span></div><div><b>02 · 2 BUSINESS DAYS</b><span>A proposal with a package, a published starting price and a start date.</span></div><div><b>03 · THE PLAN</b><span>Work starts when you accept the proposal in writing.</span></div></div>
+</div></section>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Marketing and communications","serviceType":"Marketing and communications","provider":{"@id":"https://www.churchillstrategy.ca/#business"},"areaServed":[{"@type":"City","name":"Edmonton"},{"@type":"AdministrativeArea","name":"Alberta"}],"url":"https://www.churchillstrategy.ca/services/advocacy-communications"}</script>

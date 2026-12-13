@@ -1,0 +1,95 @@
+<!-- join-the-bench: code blocks as served on Dec 12, 2026, before the template rebuild (rendered copy, for reference or rollback) -->
+
+ /join-the-bench: freelancer recruiting page. Oct 31, 2026. Self-contained code block. 
+<style>
+.csj{--ink:#15171C;--bone:#F3EFE7;--deep:#7A5F35;--muted:#5E594F;--rule:rgba(21,23,28,.14);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55}
+.csj *{box-sizing:border-box}
+.csj .w{max-width:1180px;margin:0 auto;padding:0 24px}
+.csj section{padding:clamp(56px,7vw,104px) 0}
+.csj .bone{background:var(--bone)}
+.csj .plum{background:#3D2A4E;color:var(--bone)}
+.csj .cue{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:500 13px/1.3 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.csj .cue:after{content:"";width:64px;height:1px;background:currentColor;opacity:.6}
+.csj .plum .cue{color:#D9C29A}
+.csj h1{margin:0 0 22px;font:800 clamp(44px,6.4vw,92px)/.98 Fraunces,Georgia,serif;letter-spacing:-.025em;color:var(--ink)!important;text-wrap:balance;max-width:14ch}
+.csj h2{margin:0 0 clamp(24px,3vw,40px);font:800 clamp(30px,4vw,56px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.015em;color:inherit!important;text-wrap:balance}
+.csj .plum h2{color:var(--bone)!important}
+.csj p{margin:0 0 16px;max-width:66ch}
+.csj .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:58ch;margin-bottom:30px}
+.csj .plum p{color:rgba(243,239,231,.86)}
+.csj .acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.csj .btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;background:var(--ink);color:var(--bone)!important;font:600 16px/1 Archivo,Arial,sans-serif;text-decoration:none}
+.csj .plum .btn{background:var(--bone);color:var(--ink)!important}
+.csj a.lnk{color:inherit;font-weight:600;text-underline-offset:5px}
+.csj .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.csj .roles li{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:26px}
+.csj .roles b{display:block;margin-bottom:8px;font:800 23px/1.12 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.csj .roles span{display:block;font-size:16px;color:var(--muted)}
+.csj ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--rule)}
+.csj ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.csj ol.steps li:before{content:"0" counter(s);font:500 14px/1.6 "JetBrains Mono",monospace;color:var(--deep)}
+.csj ol.steps b{display:block;font-weight:600}
+.csj ol.steps span{color:var(--muted)}
+.csj #csj-form-slot{max-width:720px;margin:30px 0 22px}
+.csj #csj-form-slot .sqs-block{padding:0!important;margin:0!important}
+.csj #csj-form-slot .form-wrapper,.csj #csj-form-slot .sqs-block-content,.csj #csj-form-slot form{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
+.csj #csj-form-slot,.csj #csj-form-slot label,.csj #csj-form-slot legend,.csj #csj-form-slot .title,.csj #csj-form-slot .caption,.csj #csj-form-slot .description,.csj #csj-form-slot p{color:#F3EFE7!important;font-family:Archivo,Arial,sans-serif!important}
+.csj #csj-form-slot .required,.csj #csj-form-slot [class*=required]{color:#D9C29A!important}
+.csj #csj-form-slot input:not([type=checkbox]):not([type=radio]),.csj #csj-form-slot textarea,.csj #csj-form-slot select{background:#FBF9F4!important;color:#15171C!important;border:1px solid rgba(243,239,231,.4)!important;border-radius:10px!important;font:400 16px/1.4 Archivo,Arial,sans-serif!important}
+.csj #csj-form-slot button,.csj #csj-form-slot input[type=submit]{background:#F3EFE7!important;color:#15171C!important;border-radius:999px!important;font:600 16px/1 Archivo,Arial,sans-serif!important;padding:15px 26px!important;border:0!important}
+.csj #csj-form-slot .form-submission-text{color:#F3EFE7!important;font-size:18px}
+.csj .plum .alt{font-size:15px;color:rgba(243,239,231,.78)}
+.csj .plum .alt a{color:#F3EFE7;text-underline-offset:3px}
+@media (max-width:860px){.csj .roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="csj">
+<section>
+<div class="w">
+<p class="cue">Join the bench</p>
+<h1>Work our events and campaigns.</h1>
+<p class="lede">Churchill Strategy is one principal and a bench of freelancers. We bring the bench in as each job needs it, from a one-night town hall to a five-day international conference. If you're good at one of the jobs below, we'd like to meet you before the spring 2027 conference season.</p>
+<div class="acts">
+<a class="btn" href="#csj-go">Apply to join</a>
+<a class="lnk" href="/work">See the work</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="csj-roles" class="bone">
+<div class="w">
+<p class="cue">Who we call</p>
+<h2 id="csj-roles">The jobs on the bench.</h2>
+<ul class="roles">
+<li><b>Producers and stage managers</b><span>Run a room from the run of show: cues, speakers, timing and the crew.</span></li>
+<li><b>AV and technical crew</b><span>Sound, projection, lighting and streaming for conferences, AGMs and galas.</span></li>
+<li><b>Registration and volunteer leads</b><span>Sign-in, badges, volunteer briefings and the front door on event day.</span></li>
+<li><b>Photographers and videographers</b><span>Event coverage, speaker portraits and short clips for social.</span></li>
+<li><b>Designers</b><span>Event identity, signage, programs, sponsor decks and social graphics.</span></li>
+<li><b>Writers and social media</b><span>Speaker bios, member emails, media releases and live posting.</span></li>
+<li><b>Field organizers</b><span>Canvass, phones and get-out-the-vote for campaigns. Tell us if you'd rather work events only.</span></li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="csj-how">
+<div class="w">
+<p class="cue">How it works</p>
+<h2 id="csj-how">From a note to a job.</h2>
+<ol class="steps">
+<li><div><b>Send a short note.</b><span>Your role, where you're based, when you're free in spring 2027, and a link to your work or a résumé.</span></div></li>
+<li><div><b>We'll talk when a job fits.</b><span>A 20-minute call about the event, the date and what we need from you.</span></div></li>
+<li><div><b>Every job starts in writing.</b><span>You get the scope, the date and the fee before you start, and the run of show before event day.</span></div></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="csj-go" class="plum">
+<div class="w">
+<p class="cue">Doors open</p>
+<h2 id="csj-go">Tell us what you do best.</h2>
+<p>Fill in the form and Winston will read it. We reply when a job fits.</p>
+<div id="csj-form-slot"></div>
+<p class="alt">Prefer email? Write to <a href="mailto:winston.pon@churchillstrategy.ca?subject=Join%20the%20bench">winston.pon@churchillstrategy.ca</a> with "Join the bench" in the subject line.</p>
+</div>
+</section>
+</div>
+<script>
+(function(){function lift(){var el=document.querySelector('.csj');if(!el)return;var sec=el.closest('section.page-section');if(!sec||sec.previousElementSibling===el)return;sec.parentNode.insertBefore(el,sec);var fb=sec.querySelector('.sqs-block-form'),slot=el.querySelector('#csj-form-slot');if(fb&&slot)slot.appendChild(fb);sec.style.display='none';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lift);else lift();})();
+</script>

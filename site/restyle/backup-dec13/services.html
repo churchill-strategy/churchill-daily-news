@@ -1,0 +1,886 @@
+<!-- services: code blocks as served on Dec 12, 2026, before the template rebuild (rendered copy, for reference or rollback) -->
+
+ Churchill Strategy&nbsp;· Services&nbsp;· award edition (Oct 24, 2026). One Squarespace code block, scoped to .csx-services. 
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: the page is a rate card. The hero card prices the ladder; three rungs lead, then every other package sits in a ledger by kind. */
+.csx-services{--ink:#15171C;--bone:#F3EFE7;--paper:#FBF9F4;--brass:#B08D57;--brass-deep:#7A5F35;--tint:#EADFC9;--plum:#3D2A4E;--plum-tint:#DDD5E6;--stone:#8A8478;--muted:#5E594F;--rule:rgba(21,23,28,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;color:var(--ink);background:var(--paper);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.csx-services *{box-sizing:border-box}
+.csx-services img{display:block;max-width:100%}
+.csx-services a{color:inherit}
+.csx-services .band{position:relative;box-shadow:0 0 0 100vmax var(--bg,var(--paper));clip-path:inset(0 -100vmax);background:var(--bg,var(--paper));padding-block:clamp(80px,11vw,160px)}
+.csx-services .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.csx-services .ink{--bg:var(--ink);color:var(--bone)} .csx-services .bone{--bg:var(--bone)} .csx-services .plum{--bg:var(--plum);color:var(--bone)} .csx-services .tint{--bg:var(--tint)}
+.csx-services h1,.csx-services h2,.csx-services h3,.csx-services h4{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance;color:inherit}
+.csx-services p{margin:0;text-wrap:pretty}
+.csx-services ul,.csx-services ol{margin:0;padding:0;list-style:none}
+.csx-services .cue{display:flex;align-items:center;gap:12px;margin:0 0 28px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .ink .cue{color:var(--brass)} .csx-services .plum .cue,.csx-services .plum .call b{color:var(--tint)}
+.csx-services .cue b{font-weight:500;padding:6px 8px;border:1px solid currentColor;border-radius:4px}
+.csx-services .h2{font-size:clamp(40px,6.4vw,96px);line-height:.96;max-width:15ch}
+.csx-services .lede{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:52ch;color:var(--muted)}
+.csx-services .ink .lede,.csx-services .plum .lede{color:rgba(243,239,231,.78)}
+.csx-services .num{font-variant-numeric:tabular-nums lining-nums}
+.csx-services .src{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csx-services .ink .src,.csx-services .plum .src{color:rgba(243,239,231,.6)}
+.csx-services .fine{font-size:15px;color:var(--muted)}
+.csx-services .nw{white-space:nowrap}
+
+/* buttons */
+.csx-services .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bone);font:600 17px/1.2 var(--text);text-decoration:none;text-align:center;transition:transform .25s var(--ease),color .3s}
+.csx-services .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--plum);transform:translateY(101%);transition:transform .45s var(--ease)}
+.csx-services .btn:hover::before{transform:none}
+.csx-services .btn:active{transform:scale(.98)}
+.csx-services .btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.csx-services .btn:hover svg{transform:translateX(4px)}
+.csx-services .btn.light{background:var(--bone);color:var(--ink)} .csx-services .btn.light::before{background:var(--brass)}
+.csx-services .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .csx-services .btn.ghost:hover{color:var(--bone)}
+.csx-services .link{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease)}
+.csx-services .link:hover{background-size:0 1px;background-position:100% 100%}
+.csx-services p a:not(.link):not(.btn),.csx-services .guar a,.csx-services details a{text-decoration:underline;text-underline-offset:3px}
+.csx-services a:focus-visible,.csx-services button:focus-visible,.csx-services summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+.csx-services .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+/* rail */
+.csx-services .rail{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;mix-blend-mode:difference;color:#F3EFE7}
+.csx-services .rail a{display:flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.csx-services .rail a::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.csx-services .rail a span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--ease)}
+.csx-services .rail a.on,.csx-services .rail a:hover,.csx-services .rail a:focus-visible{opacity:1} .csx-services .rail a.on::before{width:34px}
+.csx-services .rail:hover a span,.csx-services .rail a:focus-visible span{opacity:1;transform:none}
+@media (max-width:1180px){.csx-services .rail{display:none}}
+
+/* hero */
+.csx-services .hero{padding-block:clamp(56px,7vw,110px) clamp(64px,8vw,120px)}
+.csx-services .kicker{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 clamp(24px,3vw,40px);font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .kicker i{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(176,141,87,.2)}
+.csx-services h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;letter-spacing:-.035em}
+.csx-services h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.csx-services h1 .ln>span{display:block;animation:csx-svc-rise 1s var(--ease) both}
+.csx-services h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.csx-services h1 em{font-style:normal;color:var(--brass-deep);font-weight:400;font-variation-settings:"opsz" 144}
+@keyframes csx-svc-rise{from{transform:translateY(102%)}}
+.csx-services .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(28px,3.4vw,52px)}
+.csx-services .hero-copy{display:grid;gap:28px;max-width:560px}
+.csx-services .who{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule);max-width:560px}
+.csx-services .who h2{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep);margin:22px 0 6px}
+.csx-services .who li{border-bottom:1px solid var(--rule)}
+.csx-services .who a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;text-decoration:none;transition:padding .35s var(--ease)}
+.csx-services .who a:hover{padding-left:10px}
+.csx-services .who b{font-weight:600}
+.csx-services .who small{grid-column:1;font-size:15px;color:var(--muted)}
+.csx-services .who em{grid-row:1/3;grid-column:2;font:500 12px/1.3 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-deep);text-align:right;max-width:16ch}
+
+/* rate card instrument */
+.csx-services .rate{position:relative;background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,2.6vw,36px);display:grid;gap:18px;box-shadow:0 40px 80px -40px rgba(21,23,28,.55);animation:csx-svc-card 1.1s .15s var(--ease) both}
+@keyframes csx-svc-card{from{transform:translateY(24px) rotate(1deg)}}
+.csx-services .rate-top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.csx-services .rate-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.csx-services .rate-big b{font:800 clamp(64px,6.4vw,96px)/.85 var(--display);letter-spacing:-.03em}
+.csx-services .rate-big span{font-size:16px;color:rgba(243,239,231,.78);max-width:22ch}
+.csx-services .rate-list{display:grid}
+.csx-services .rate-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:12px 0 14px;border-top:1px solid rgba(243,239,231,.12);text-decoration:none;transition:padding .35s var(--ease),color .3s}
+.csx-services .rate-list a:hover{padding-left:10px;color:var(--brass)}
+.csx-services .rate-list .k{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,231,.6);grid-column:1}
+.csx-services .rate-list .n{grid-column:1;font-size:16px;font-weight:600}
+.csx-services .rate-list .p{grid-column:2;grid-row:1/3;text-align:right;font:800 clamp(20px,1.9vw,26px)/1 var(--display);white-space:nowrap}
+.csx-services .rate-list .p small{display:block;margin-top:4px;font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(243,239,231,.6)}
+.csx-services .rate-list .bar{grid-column:1/-1;height:6px;margin-top:8px;border-radius:3px;background:rgba(243,239,231,.1);overflow:hidden}
+.csx-services .rate-list .bar i{display:block;height:100%;width:var(--w);border-radius:3px;background:var(--brass);transform-origin:0 50%;animation:csx-svc-bar 1.2s var(--ease) both;animation-delay:calc(.45s + var(--i)*.09s)}
+.csx-services .rate-list a:hover .bar i{background:var(--bone)}
+@keyframes csx-svc-bar{from{transform:scaleX(0)}}
+.csx-services .rate-note{font-size:13px;color:rgba(243,239,231,.6)}
+.csx-services .rate-also{border-top:1px dashed rgba(243,239,231,.3);padding-top:16px;display:grid;gap:8px}
+.csx-services .rate-also p{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.csx-services .rate-also a{display:flex;justify-content:space-between;gap:12px;font-size:15px;text-decoration:none;padding:3px 0}
+.csx-services .rate-also a:hover{color:var(--brass)}
+.csx-services .rate-also a b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.csx-services .rate-more{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none;color:var(--bone);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat;transition:background-size .4s var(--ease)}
+.csx-services .rate-more:hover{background-size:0 1px;background-position:100% calc(100% - 10px)}
+.csx-services .rate-more svg{width:16px;height:16px}
+
+/* three rungs */
+.csx-services .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.csx-services .rungs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.csx-services .card{position:relative;background:var(--paper);border-radius:22px;padding:clamp(24px,2.6vw,36px);display:grid;gap:18px;align-content:start;scroll-margin-top:24px}
+.csx-services .card .tag{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .card h3{font-size:clamp(28px,2.6vw,38px);line-height:1.02}
+.csx-services .card .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.csx-services .card .price b{font:800 clamp(52px,5vw,76px)/.9 var(--display);letter-spacing:-.03em}
+.csx-services .card .price span{color:var(--muted);font-size:15px}
+.csx-services .card>p:not(.price){font-size:16px;color:var(--muted)}
+.csx-services .ticks{display:grid;gap:10px;border-top:1px dashed rgba(21,23,28,.3);padding-top:18px}
+.csx-services .ticks li{position:relative;padding-left:28px;font-size:16px;line-height:1.45}
+.csx-services .ticks li::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:7px;border-left:2px solid var(--brass-deep);border-bottom:2px solid var(--brass-deep);transform:rotate(-45deg)}
+.csx-services .card .btn{justify-self:start}
+.csx-services .card.feat{background:var(--ink);color:var(--bone);margin-top:-28px;box-shadow:0 40px 80px -40px rgba(21,23,28,.55)}
+.csx-services .card.feat .tag{color:var(--brass)}
+.csx-services .card.feat>p:not(.price),.csx-services .card.feat .price span{color:rgba(243,239,231,.75)}
+.csx-services .card.feat .ticks{border-color:rgba(243,239,231,.3)}
+.csx-services .card.feat .ticks li::before{border-color:var(--brass)}
+.csx-services .card.feat .fine{color:rgba(243,239,231,.7)}
+.csx-services .guar{border-radius:14px;background:var(--plum-tint);color:var(--plum);padding:16px 18px;font-size:15px}
+.csx-services .guar b{display:block;margin-bottom:4px}
+.csx-services .rung-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.csx-services .rung-path span{display:flex;align-items:center;gap:10px}
+.csx-services .rung-path span::after{content:"";flex:1;height:1px;background:var(--rule)}
+.csx-services .rung-path span:last-child::after{display:none}
+
+/* guarantee */
+.csx-services .gtee{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:end}
+.csx-services .gtee h2{font-size:clamp(38px,5.4vw,82px);line-height:.98;max-width:14ch}
+.csx-services .gtee h2 em{display:block;font-style:normal;font-weight:400;color:var(--brass);font-variation-settings:"opsz" 144}
+.csx-services .gtee p{font-size:17px;color:rgba(243,239,231,.8)}
+.csx-services .gtee a{color:var(--bone)}
+
+/* ledgers */
+.csx-services .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.csx-services .split>div:first-child{position:sticky;top:32px}
+.csx-services .split .h2{font-size:clamp(38px,5vw,76px)}
+.csx-services .split .lede{margin-top:24px}
+.csx-services .grp{margin-top:clamp(40px,5vw,64px)}
+.csx-services .grp:first-child{margin-top:0}
+.csx-services .grp>h3{display:flex;align-items:center;gap:12px;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep);padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.csx-services .grp>h3 span{margin-left:auto;color:var(--muted)}
+.csx-services .grp>.note{margin-top:14px;font-size:15px;color:var(--muted);padding:12px 14px;border-radius:12px;background:rgba(176,141,87,.12)}
+.csx-services .led li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px clamp(16px,3vw,40px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:24px;transition:padding .35s var(--ease)}
+.csx-services .led li:hover{padding-left:10px}
+.csx-services .led li:target{box-shadow:inset 3px 0 0 var(--brass);padding-left:14px;background:linear-gradient(90deg,rgba(176,141,87,.16),transparent)}
+.csx-services .led .nm{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .led .wh{grid-column:1;font-size:16px;color:var(--muted);line-height:1.5;max-width:60ch}
+.csx-services .led .pr{grid-column:2;grid-row:1/3;text-align:right;font:800 clamp(22px,2vw,28px)/1.05 var(--display);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.csx-services .led .pr i{display:block;font:500 10px/1.3 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:4px}
+.csx-services .led .pr small{display:block;margin-top:6px;font:500 11px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:normal;max-width:20ch;margin-left:auto}
+.csx-services .banner{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px 28px;padding:22px 0;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+.csx-services .banner b{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .grp+.banner,.csx-services .led+.banner{margin-top:28px}
+
+/* proof */
+.csx-services .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:clamp(40px,5vw,64px)}
+.csx-services .stats div{display:grid;gap:8px;align-content:start;border-top:1px solid rgba(243,239,231,.2);padding-top:20px}
+.csx-services .stats b{font:800 clamp(44px,5vw,76px)/1 var(--display);letter-spacing:-.03em}
+.csx-services .stats span{font-size:16px;color:rgba(243,239,231,.8)}
+.csx-services .photo{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#2a2c31}
+.csx-services .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.csx-services .photo.in img{transform:none}
+.csx-services .photo figcaption{position:absolute;left:14px;bottom:12px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#F3EFE7;padding:6px 8px;border-radius:6px;background:rgba(21,23,28,.72)}
+.csx-services .names{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.csx-services .names li{padding:8px 14px;border:1px solid rgba(243,239,231,.3);border-radius:999px;font-size:15px}
+
+/* process */
+.csx-services .flow{counter-reset:s;border-top:1px solid var(--rule)}
+.csx-services .flow li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.csx-services .flow li::before{counter-increment:s;content:counter(s,decimal-leading-zero);grid-row:1/3;font:800 clamp(30px,3vw,44px)/1 var(--display);color:var(--brass-deep);font-variant-numeric:tabular-nums}
+.csx-services .flow h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .flow p{font-size:16px;color:var(--muted)}
+.csx-services .split .photo{margin-top:clamp(32px,4vw,48px);aspect-ratio:1400/617}
+
+/* partners */
+.csx-services .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:clamp(40px,5vw,64px) 0}
+.csx-services .modes li{background:var(--paper);border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start}
+.csx-services .modes small{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .modes h3{font-size:clamp(22px,2vw,28px);line-height:1.1}
+.csx-services .modes p{font-size:16px;color:var(--muted)}
+
+/* free tools */
+.csx-services .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(40px,5vw,64px)}
+.csx-services .tool{display:grid;gap:10px;align-content:start;padding:24px;background:var(--paper);text-decoration:none;transition:background .3s}
+.csx-services .tool:hover{background:var(--tint)}
+.csx-services .tool small{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-services .tool b{font:800 22px/1.15 var(--display);letter-spacing:-.01em}
+.csx-services .tool span{font-size:15px;color:var(--muted)}
+.csx-services .tool em{font-style:normal;font-weight:600;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+
+/* FAQ */
+.csx-services .faq{border-top:1px solid var(--rule)}
+.csx-services details{border-bottom:1px solid var(--rule)}
+.csx-services summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:800 clamp(20px,1.8vw,25px)/1.2 var(--display);letter-spacing:-.01em}
+.csx-services summary::-webkit-details-marker{display:none}
+.csx-services summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .35s var(--ease)}
+.csx-services details[open] summary::after{transform:rotate(45deg)}
+.csx-services summary:hover{color:var(--brass-deep)}
+.csx-services details p{padding:0 48px 24px 0;font-size:17px;color:var(--muted);max-width:68ch}
+
+/* close */
+.csx-services .close h2{font-size:clamp(48px,8.4vw,136px);line-height:.9;max-width:12ch}
+.csx-services .close .lede{margin-top:28px}
+.csx-services .close .actions{margin-top:clamp(32px,4vw,56px)}
+.csx-services .close .fine{color:rgba(243,239,231,.75)}
+.csx-services .call{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(243,239,231,.2)}
+.csx-services .call div{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start}
+.csx-services .call div+div{padding-left:22px;border-left:1px solid rgba(243,239,231,.2)}
+.csx-services .call b{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--brass)}
+.csx-services .call span{font-size:17px}
+
+/* sticky booking bar (moved to body by the script) */
+.csx-services .cs-sx-bar{position:fixed;left:50%;bottom:16px;z-index:999;width:min(760px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:var(--bone);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 12px 32px rgba(21,23,28,.28);font:400 15px/1.35 var(--text);transform:translate(-50%,140%);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .35s,visibility 0s .35s}
+.csx-services .cs-sx-bar.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .35s}
+.csx-services .cs-sx-bar b{font-weight:600}
+.csx-services .cs-sx-bar .btn{flex:none;min-height:44px;font-size:16px;padding:0 22px}
+
+/* reveal (visible at rest; only below-the-fold blocks rise in) */
+.csx-services .rv{transition:transform 1s var(--ease),opacity 1s ease}
+.csx-services.js .rv.pre{transform:translateY(32px);opacity:.001}
+
+@media (max-width:1000px){
+  .csx-services .cs-sx-bar{left:12px;width:min(760px,calc(100% - 100px));transform:translateY(140%)}
+  .csx-services .cs-sx-bar.is-on{transform:none}
+}
+@media (max-width:980px){
+  .csx-services .hero-grid,.csx-services .top,.csx-services .gtee,.csx-services .split{grid-template-columns:minmax(0,1fr)}
+  .csx-services .split>div:first-child{position:static}
+  .csx-services .hero-grid>div:first-child{display:contents} .csx-services .who{order:2;margin-top:8px}
+  .csx-services .rungs{grid-template-columns:minmax(0,1fr);max-width:640px}
+  .csx-services .card.feat{margin-top:0;order:-1}
+  .csx-services .rung-path{display:none}
+  .csx-services .stats,.csx-services .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .csx-services .modes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .csx-services{font-size:17px}
+  .csx-services .led li{grid-template-columns:minmax(0,1fr)}
+  .csx-services .led .pr{grid-column:1;grid-row:auto;text-align:left;white-space:normal;margin-top:6px}
+  .csx-services .led .pr i{display:inline;margin-right:6px}
+  .csx-services .led .pr small{margin-left:0;max-width:none}
+  .csx-services .banner{grid-template-columns:minmax(0,1fr);gap:8px}
+  .csx-services .tools{grid-template-columns:minmax(0,1fr)}
+  .csx-services .stats{gap:24px 16px}
+  .csx-services .call{grid-template-columns:minmax(0,1fr)}
+  .csx-services .call div+div{padding-left:0;border-left:0;border-top:1px solid rgba(243,239,231,.2);margin-top:18px}
+  .csx-services details p{padding-right:0}
+  .csx-services .who em{display:none}
+  .csx-services .rate-list .p small{white-space:normal;max-width:13ch;margin-left:auto}
+  .csx-services .cs-sx-bar{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:6px}
+  .csx-services .cs-sx-bar p{display:none}
+  .csx-services .cs-sx-bar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.csx-services *{animation:none!important;transition:none!important}.csx-services.js .rv.pre{transform:none;opacity:1}.csx-services .photo img{transform:none}}
+
+/* wrap fixes (Oct 24, 2026) */
+.csx h1,.csx h2,.csx h3,.csx .h2,.csx blockquote p,.csx a b,.csx li b{text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.csx p,.csx li,.csx dd,.csx td,.csx small{text-wrap:pretty}
+.csx .kicker:has(> i){display:block!important;text-wrap:balance}
+.csx .kicker:has(> i)>i{display:inline-block;vertical-align:1px;margin-right:12px}
+.csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{text-wrap:balance}
+.csx .rule h2 .u{display:inline}
+@media (max-width:600px){
+  .csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{letter-spacing:.06em!important}
+  .csx h1{line-height:1!important}
+  .csx .h2,.csx h2{line-height:1.02!important}
+}
+.csx-services h3>span{display:block;margin-top:6px;white-space:nowrap}
+</style>
+<div class="csx csx-services" data-award="1">
+<nav aria-label="On this page"><ol class="rail">
+<li><a href="#csx-rates"><span>Rate card</span></a></li>
+<li><a href="#packages"><span>Packages</span></a></li>
+<li><a href="#events"><span>Events</span></a></li>
+<li><a href="#political-events"><span>Political</span></a></li>
+<li><a href="#campaigns"><span>Campaigns</span></a></li>
+<li><a href="#marketing"><span>Marketing</span></a></li>
+<li><a href="#process"><span>Process</span></a></li>
+<li><a href="#csx-faq"><span>Questions</span></a></li>
+<li><a href="#csx-book"><span>Book</span></a></li>
+</ol></nav>
+<section aria-labelledby="csx-h1" class="band hero" id="csx-rates">
+<div class="wrap">
+<h1 id="csx-h1"><span class="kicker"><i aria-hidden="true"></i>Edmonton event planning and campaign services · Starting prices in CAD</span><span class="ln"><span>Events run end to end.</span></span><span class="ln"><span><em>Campaigns run to win.</em></span></span></h1>
+<div class="hero-grid">
+<div>
+<div class="hero-copy">
+<p class="lede">Event and campaign budgets often leak in the handoffs between a planner, a designer and an agency. We run events from venue hold to strike as one team, at published starting prices for events, political events and campaigns. We do not bill packages by the hour. Every package starts with the plan.</p>
+<div class="actions">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-top">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="#the-2027-conference-desk">See the 2027 Conference Desk</a>
+</div>
+<p class="fine">Proposal in 2 business days. Book by December 18 to hold a January start.</p>
+</div>
+<div class="who">
+<h2>Who we work with</h2>
+<ul>
+<li><a href="/conference-desk"><b>Associations</b><small>Executive directors and conference chairs with a conference or AGM to run.</small><em>The 2027 Conference Desk</em></a></li>
+<li><a href="#partners"><b>Agencies and public affairs firms</b><small>Your clients' events, produced under your lead.</small><em>Production partners</em></a></li>
+<li><a href="#campaigns"><b>Campaigns and parties</b><small>Announcements, rallies and war rooms ahead of the October 18, 2027 Alberta election.</small><em>Campaign services</em></a></li>
+<li><a href="#packages"><b>Cultural nonprofits</b><small>Festivals, galas and community events that need to fill the room.</small><em>Event packages</em></a></li>
+</ul>
+</div>
+</div>
+<aside aria-labelledby="csx-rate-h" class="rate">
+<div class="rate-top"><p id="csx-rate-h">Rate card · CAD, before GST</p><p aria-hidden="true">Season 2027</p></div>
+<p class="rate-big"><b class="num">35</b><span>packages, every one with a published starting price</span></p>
+<ol class="rate-list">
+<li><a href="#event-day-support" style="--w:17%;--i:0"><span class="k">One event day</span><span class="n">Event Day Support</span><span class="p num">$1,900<small>first day</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+<li><a href="#town-hall-production" style="--w:33%;--i:1"><span class="k">One public meeting</span><span class="n">Town Hall and Public Meeting</span><span class="p num">$2,700<small>from</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+<li><a href="#agm-production" style="--w:42%;--i:2"><span class="k">One AGM</span><span class="n">AGM Production</span><span class="p num">$3,700<small>from</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+<li><a href="#gala-production" style="--w:50%;--i:3"><span class="k">One gala</span><span class="n">Gala and Fundraising Dinner</span><span class="p num">$7,800<small>from</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+<li><a href="#the-2027-conference-desk" style="--w:75%;--i:4"><span class="k">One conference season</span><span class="n">The 2027 Conference Desk</span><span class="p num">$6,000<small>from, per month · 6 months</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+<li><a href="#event-partner-retainer" style="--w:100%;--i:5"><span class="k">Your whole year</span><span class="n">Event Partner Retainer</span><span class="p num">$4,000<small>from, per month · 12 months</small></span><span aria-hidden="true" class="bar"><i></i></span></a></li>
+</ol>
+<p class="rate-note">Bar length shows how much of your year we cover, not the price. Venue, catering and AV are paid by you, directly.</p>
+<div class="rate-also">
+<p>Also on the card</p>
+<a href="#the-2027-conference-plan"><span>The 2027 Conference Plan</span><b>$1,700</b></a>
+<a href="#sponsorship-and-funding"><span>Sponsorship and Funding</span><b>$2,500 + 10%</b></a>
+<a href="#announcement-and-rally-production"><span>Announcement or rally</span><b>from $2,700</b></a>
+<a href="#campaign-readiness-audit"><span>Campaign Readiness Audit</span><b>$2,800</b></a>
+</div>
+<a class="rate-more" href="#events">See all 35 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</aside>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-price" class="band bone" id="packages">
+<div class="wrap">
+<div class="top rv">
+<div>
+<p class="cue">Packages · CAD, before GST</p>
+<h2 class="h2" id="csx-h-price">Start with a plan. Stay for the season.</h2>
+</div>
+<p class="lede">Three rungs for associations. Starting prices, published. Packages are never billed by the hour. Venue, catering and AV are paid by you, directly. Registered charities and nonprofits get 10% off (<a href="/terms#ngo-rate">NGO rate</a>).</p>
+</div>
+<div class="rungs">
+<article aria-labelledby="csx-p1" class="card rv" id="the-2027-conference-plan">
+<p class="tag">Rung 01 · The smaller first step</p>
+<h3 id="csx-p1">The 2027 Conference Plan</h3>
+<p class="price"><b class="num">$1,700</b><span>one time, two weeks</span></p>
+<ul class="ticks">
+<li>Three venue options</li>
+<li>A budget and a backward timeline to event day</li>
+<li>20 sponsor targets</li>
+<li>Every deadline dated in a calendar file</li><li>Delivered in 10 business days, or $500 off</li><li>Credited in full if you sign the Desk by December 18, 2026</li>
+</ul>
+<p>Not ready yet? Try the free <a href="/countdown">Spring 2027 Conference Countdown</a>.</p>
+<a class="btn ghost" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-price-plan">Plan your event in 20 minutes</a>
+</article>
+<article aria-labelledby="csx-p2" class="card feat rv" id="the-2027-conference-desk">
+<p class="tag">Rung 02 · Three conferences a season</p>
+<h3 id="csx-p2">The 2027 Conference Desk</h3>
+<p class="price"><span>from</span><b class="num">$6,000</b><span>/month, 6-month term, + $9,900 one-time set-up</span><span class="ngo" style="color:#7A5F35"> · NGO rate $5,400/month + $8,910 set-up</span></p>
+<p>Your spring conference, run from venue hold to the report your board reads, with one producer you can call.</p>
+<ul class="ticks">
+<li>Event management and communications, one producer</li>
+<li>Sponsor deck and tier sheet in the first 30 days</li>
+<li>AGM run of show and floor plan</li>
+<li>Room block and speaker travel handled, no added fee</li>
+<li>Board-ready wrap-up report and a 2028 date-hold plan</li>
+</ul>
+<div class="guar"><b>Plan guarantee</b>Your full run of show and vendor plan within 30 days of confirming your date, budget and decision-maker, or your next monthly fee is waived. <a href="/terms#guarantees">Full terms</a></div>
+<a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-price-desk">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p class="fine">Book by December 18 to hold a January start. <a href="/conference-desk">See everything the Desk covers</a>.</p>
+</article>
+<article aria-labelledby="csx-p3" class="card rv" id="event-partner-retainer">
+<p class="tag">Rung 03 · Next year, without starting over</p>
+<h3 id="csx-p3">Event Partner Retainer</h3>
+<p class="price"><span>from</span><b class="num">$4,000</b><span>/month, 12-month term, + $4,800 one-time set-up</span><span class="ngo" style="color:#7A5F35"> · NGO rate $3,600/month + $4,320 set-up</span></p>
+<p>For associations with a conference and an AGM every year. The next step after a Conference Desk, starting from your 2028 date-hold plan.</p>
+<ul class="ticks">
+<li>Annual conference and AGM on one 12-month calendar</li>
+<li>Sponsor package carried year to year</li>
+<li>One producer who knows your members</li>
+</ul>
+<p>Design and sponsorship commission extra.</p>
+<a class="btn ghost" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-price-partner">Plan your event in 20 minutes</a>
+</article>
+</div>
+<div aria-hidden="true" class="rung-path"><span>Two weeks</span><span>Six months</span><span>Every year</span></div>
+</div>
+</section>
+<section aria-labelledby="csx-h-gtee" class="band ink">
+<div class="wrap gtee rv">
+<div>
+<p class="cue">Our guarantees</p>
+<h2 id="csx-h-gtee">We guarantee the plan. <em>Never attendance, votes or coverage.</em></h2>
+</div>
+<p>Plan guarantee: your full run of show and vendor plan within 30 days of the start date (14 days if your event is less than 60 days away), or your next monthly fee is waived. The start date is the day you confirm the event date, budget range and decision-maker; client delays extend the deadline day for day. <a href="/terms#guarantees">Full terms</a>.</p>
+</div>
+</section>
+<section aria-labelledby="csx-h-events" class="band" id="events">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Other events</p>
+<h2 class="h2" id="csx-h-events">Edmonton event production</h2>
+<p class="lede">For associations, cultural organizations and political parties: conferences, AGMs, conventions and festivals in Edmonton, across Alberta and Saskatchewan. Take one package or all four.</p>
+</div>
+<div>
+<div class="grp rv">
+<h3>One event <span>4 packages</span></h3>
+<ul class="led">
+<li id="event-day-support"><h4 class="nm">Event Day Support</h4><p class="wh">Short-notice help on the day: registration, run of show, AV and volunteer leads, up to 10 hours on site, with a pre-event call and a run-of-show review. Travel extra outside Edmonton. <a href="/event-day-support">More on Event Day Support</a>.</p><p class="pr">$1,900<small>first day, $1,000 each extra day</small><small class="ngo" style="color:#7A5F35">NGO rate $1,710 first day, $900 each extra</small></p></li>
+<li id="agm-production"><h4 class="nm">AGM Production</h4><p class="wh">Your annual general meeting: run of show and floor plan, agenda timing, registration and sign-in, AV coordination and a producer on the day. You run the vote. A member-notice email and agenda template within 5 business days of signing. <a href="/agm">More on AGMs</a>.</p><p class="pr"><i>From</i>$3,700<small>per AGM, travel extra outside Edmonton</small><small class="ngo" style="color:#7A5F35">NGO rate $3,330</small></p></li>
+<li id="town-hall-production"><h4 class="nm">Town Hall and Public Meeting Production</h4><p class="wh">One town hall or public meeting: venue and room set, AV, sign-in, a moderator run of show and a producer on the night. <a href="/town-hall">More on town halls</a>.</p><p class="pr"><i>From</i>$2,700<small>per meeting, plus travel</small><small class="ngo" style="color:#7A5F35">NGO rate $2,430</small></p></li>
+<li id="gala-production"><h4 class="nm">Gala and Fundraising Dinner Production</h4><p class="wh">Run of show, vendor plan, program and sponsor recognition, and a producer on the night. Every sponsor thanked from the stage, in the order you approve. You sign and pay vendors directly. <a href="/gala">More on galas</a>.</p><p class="pr"><i>From</i>$7,800<small>per gala</small><small class="ngo" style="color:#7A5F35">NGO rate $7,020</small></p></li>
+</ul>
+<p class="note">AGM, town hall and gala: run of show 14 days before the event, or $500 off (<a href="/terms#guarantees">full terms</a>). The fee is credited if you sign the Desk or Event Partner Retainer by December 18, 2026.</p>
+</div>
+<div class="grp rv">
+<h3>Build your own desk <span>7 packages</span></h3>
+<ul class="led">
+<li id="the-event-desk"><h4 class="nm">The Event Desk</h4><p class="wh">Event Management and Event Communications together. One producer owns your event from venue booking to the wrap-up report. Plan guarantee: your full run of show and vendor plan within 30 days, or your next monthly fee is waived (<a href="/terms#guarantees">full terms</a>).</p><p class="pr"><i>From</i>$6,000/month<small>3-month minimum</small><small>+ $4,000 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $5,400/month + $3,600 set-up</small></p></li>
+<li id="event-management"><h4 class="nm">Event Management</h4><p class="wh">Venues and vendors, budget, run of show, speaker and VIP logistics, volunteers, on-site management and wrap-up.</p><p class="pr"><i>From</i>$3,500/month<small>3-month minimum</small><small>+ $3,000 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $3,150/month + $2,700 set-up</small></p></li>
+<li id="event-communications"><h4 class="nm">Event Communications</h4><p class="wh">Social media, media relations, an on-site media desk, a crisis plan and an on-call crisis lead for event week. <a href="/public-relations">More on public relations</a>.</p><p class="pr"><i>From</i>$2,500/month<small>+ $2,300 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $2,250/month + $2,070 set-up</small></p></li>
+<li id="event-creative-and-design"><h4 class="nm">Event Creative and Design</h4><p class="wh">Event identity, event website or platform setup, program, signage, badges and on-site print. <a href="/creative-services">More on creative services</a>.</p><p class="pr"><i>From</i>$4,800<small>fixed fee, set by scope</small><small class="ngo" style="color:#7A5F35">NGO rate $4,320</small></p></li>
+<li id="event-promo-pack"><h4 class="nm">Event Promo Pack</h4><p class="wh">Ten branded graphics with captions, three promo emails and a posting calendar for one event, ready to post within 24 hours of your intake form. You confirm you have the rights to every logo and photo you send.</p><p class="pr">$295<small>per event, in 24 hours or it's free</small><small>$295 credited toward a package booked within 30 days</small></p></li>
+<li id="sponsorship-and-funding"><h4 class="nm">Sponsorship and Funding</h4><p class="wh">Sponsor deck and tiers, sponsor outreach and fulfilment, grant application support. Grant writing is a flat fee, never a commission. Sponsorship guarantee: the cash sponsorships we secure cover the $2,500 setup fee, or we refund the difference (<a href="/terms#guarantees">full terms</a>). <a href="/sponsorship">More on sponsorship</a>.</p><p class="pr">$2,500 setup<small>+ 10% of cash sponsorships we secure</small><small class="ngo" style="color:#7A5F35">NGO rate $2,250 setup</small></p></li>
+<li id="full-service-event-desk"><h4 class="nm">Full-Service Event Desk</h4><p class="wh">All four packages, one team.</p><p class="pr">10% off<small>the four packages; add-ons not discounted</small></p></li>
+</ul>
+</div>
+<p class="banner rv" id="ngo-rate"><b>NGO rate</b><span>Registered charities and incorporated nonprofits get 10% off event, communications, marketing, web and creative packages, set-up fees included. Not for political campaign packages, the Conference Plan or store items. <a href="/terms#ngo-rate">Terms</a>.</span></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-political" class="band tint" id="political-events">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Announcements and rallies</p>
+<h2 class="h2" id="csx-h-political">Political events</h2>
+<p class="lede">Announcements and rallies, staged and run for the cameras. Winston was Digital Strategist for <a href="/work#saskatchewan">every announcement of a winning provincial campaign</a>.</p>
+</div>
+<div class="rv">
+<ul class="led">
+<li id="announcement-and-rally-production"><h3 class="nm">Announcement and Rally Production</h3><p class="wh">Site, staging, visuals, media riser, run of show and advance for one announcement or rally. Free: the <a href="/announcement-template?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services">announcement run-of-show template</a>. <a href="/rallies">More on announcements and rallies</a>.</p><p class="pr"><i>From</i>$2,700<small>per event, plus travel</small></p></li>
+<li id="campaign-events-desk"><h3 class="nm">Campaign Events Desk</h3><p class="wh">Every announcement and rally for a campaign or writ period.</p><p class="pr"><i>From</i>$10,000/month<small>+ $1,500 one-time set-up</small></p></li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-proof" class="band ink">
+<div class="wrap">
+<p class="cue rv">Recent work, by the numbers</p>
+<h2 class="h2 rv" id="csx-h-proof">Rooms we filled.</h2>
+<div class="stats">
+<div class="rv"><b class="num">350+</b><span>attendees at the 2026 International Chinatown Conference</span><span class="src">The Chinatown Transformation Collaborative's recap</span></div>
+<div class="rv"><b class="num">54</b><span>hosts, funders, sponsors and partners for the same conference</span><span class="src">The Chinatown Transformation Collaborative's recap</span></div>
+<div class="rv"><b class="num">8,500+</b><span>visitors over three days of the 2026 Edmonton Dragon Festival</span><span class="src">By our count</span></div>
+<div class="rv"><b class="num">5.0</b><span>rating on <a href="https://clutch.co/profile/churchill-strategy">Clutch</a></span><span class="src">From 2 verified reviews</span></div>
+</div>
+<figure class="photo rv" style="aspect-ratio:1400/446;margin-top:clamp(48px,6vw,80px)"><img alt="Attendees at a session table while a delegate asks a question at the 2026 International Chinatown Conference" decoding="async" height="446" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/908cd4f6-37ec-4d94-be57-aedf566a9c46/Chinatown2026Conference-50.JPG?format=1500w" width="1400"/><figcaption>International Chinatown Conference 2026 · Photo: <a href="https://www.instagram.com/larrywongphotography/" rel="noopener" target="_blank">Larry Wong Photography</a></figcaption></figure>
+<div class="rv" style="margin-top:clamp(40px,5vw,64px)">
+<p class="src" style="color:var(--brass)">Worked with · client and contractor engagements</p>
+<ul class="names">
+<li>Chinatown Transformation Collaborative</li>
+<li>Edmonton Dragon Festival</li>
+<li>Saskatchewan Party</li>
+<li>Conservative Party of Canada</li>
+<li>Kerry Diotte, Edmonton Griesbach</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-campaigns" class="band" id="campaigns">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Campaigns and public affairs</p>
+<h2 class="h2" id="csx-h-campaigns">Flipped a federal seat. Won a council ward on a recount.</h2>
+<p class="lede">Campaigns and public affairs for federal, provincial and municipal candidates, nomination races, advocacy groups and associations.</p>
+</div>
+<div>
+<div class="grp rv">
+<h3>The race <span>8 packages</span></h3>
+<ul class="led">
+<li id="campaign-readiness-audit"><h4 class="nm">Campaign Readiness Audit</h4><p class="wh">Two-week review of your message, brand, digital and team, plus a 90-day plan, delivered in 14 days or $500 off. Start with the free <a href="/readiness">2027 Campaign Readiness Checklist</a>.</p><p class="pr">$2,800<small>fixed price</small></p></li>
+<li id="candidate-nomination-package"><h4 class="nm">The 2027 Nomination Plan</h4><p class="wh">Nomination race strategy, membership sign-up drive, member outreach and call scripts, candidate brand and social kit, nomination speech and meeting-day floor plan, and turnout for the nomination meeting, plus an Event Promo Pack for the meeting. Contested riding, 3 or more candidates: $9,900. <a href="/ucpagm">See the full plan</a>.</p><p class="pr"><i>From</i>$7,900<small>up to 2 candidates</small></p></li>
+<li id="candidate-nomination-printing-package"><h4 class="nm">Candidate Nomination Printing Package</h4><p class="wh">Pairs with the 2027 Nomination Plan. Design and printing of 2,500 6x9 literature cards, 1,000 business cards, 500 buttons, 1 pull-up banner and 1,000 4x9 get-out-the-vote cards.</p><p class="pr"><i>From</i>$3,700<small>design included</small></p></li>
+<li id="nomination-website-upgrade"><h4 class="nm">Nomination Website Upgrade</h4><p class="wh">Turns the landing page in the 2027 Nomination Plan into a full campaign site: bio, member sign-up, donations and meeting details, hosted for 12 months. Donation fees from Stripe are paid by the campaign.</p><p class="pr"><i>From</i>$3,700<small>added to the Plan</small></p></li>
+<li id="nomination-plan-with-website"><h4 class="nm">The 2027 Nomination Plan with Website</h4><p class="wh">The 2027 Nomination Plan and the Nomination Website Upgrade together, $11,600 bought separately. Includes an Event Promo Pack for the nomination meeting.</p><p class="pr">$10,900<small>plan and website</small></p></li>
+<li id="campaign-retainer"><h4 class="nm">Campaign Retainer</h4><p class="wh">Strategy, messaging, brand, digital, print coordination, war room and GOTV through election day. Includes everything in the War Room Sprint and Turnout Push.</p><p class="pr">$6,000–$10,000<small>per month</small><small>+ $3,200 one-time set-up</small></p></li>
+<li id="war-room-sprint"><h4 class="nm">War Room Sprint</h4><p class="wh">For campaigns not on a retainer: media monitoring, rapid response, ad management and daily reporting for the final weeks.</p><p class="pr"><i>From</i>$6,700</p></li>
+<li id="turnout-push"><h4 class="nm">Turnout Push</h4><p class="wh">For campaigns not on a retainer: get-out-the-vote plan, volunteer schedule, call and text scripts, turnout ads for the last 10 days.</p><p class="pr"><i>From</i>$3,700</p></li>
+</ul>
+</div>
+<div class="grp rv" id="voter-data-management-system">
+<h3>Phones and polling <span>2 packages</span></h3>
+<ul class="led">
+<li id="ivr-polling"><h4 class="nm">IVR Polling</h4><p class="wh">Automated phone (IVR) poll: questionnaire design, fieldwork through our research partner, a topline and crosstab briefing, and a one-page results brief for your team.</p><p class="pr"><i>From</i>$3,950<small>by sample size and length</small></p></li>
+<li id="telephone-ring-test"><h4 class="nm">Telephone Ring Test</h4><p class="wh">Checks every phone number on your campaign's own list to confirm it is still in service, so volunteers and call programs skip dead numbers.</p><p class="pr">$1,350<small>per test</small></p></li>
+</ul>
+</div>
+<div class="grp rv">
+<h3>Public affairs and growth <span>4 packages</span></h3>
+<ul class="led">
+<li id="government-relations"><h4 class="nm">Government Relations</h4><p class="wh">Stakeholder mapping, meeting strategy, briefing notes and advocacy campaigns.</p><p class="pr">Quoted<small>per project</small><small class="ngo" style="color:#7A5F35">NGO rate 10% off the quote</small></p></li>
+<li id="issue-post"><h4 class="nm">Hearing-Ready Issue Post</h4><p class="wh">For councillors and trustees: one plain-language email and three graphics on a decision in front of Council, ready to send at least 7 days before the hearing, or $250 off. Graphics only $450; two a month $2,000/month. <a href="/issue-post">See the issue post</a>.</p><p class="pr">$1,250<small>per post</small></p></li>
+<li id="brand-and-growth-sprint"><h4 class="nm">Brand and Growth Sprint</h4><p class="wh">30-day brand refresh, key message, and launch of one social or paid campaign.</p><p class="pr">$4,800<small>fixed price</small><small class="ngo" style="color:#7A5F35">NGO rate $4,320</small></p></li>
+<li id="growth-retainer"><h4 class="nm">Growth Retainer</h4><p class="wh">Strategy, content, social and paid ads, monthly report.</p><p class="pr">$3,000–$5,000<small>per month</small><small>+ $700 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $2,700–$4,500/month + $630 set-up</small></p></li>
+</ul>
+</div>
+<p class="banner rv"><b>Compliance</b><span>Campaign ads carry the authorization statements Elections Alberta, Elections Saskatchewan or Elections Canada require, approved by your official agent or chief financial officer. Calling programs follow CRTC rules and, in federal elections, Voter Contact Registry requirements. Your campaign stays responsible for its own lists.</span></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-marketing" class="band tint" id="marketing">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Marketing</p>
+<h2 class="h2" id="csx-h-marketing">One team on your marketing, all year.</h2>
+<p class="lede">For associations, nonprofits and campaigns that want the same team between events. Monthly, never billed by the hour.</p>
+</div>
+<div>
+<div class="grp rv">
+<h3>Marketing agency <span>2 packages</span></h3>
+<ul class="led">
+<li id="marketing-essentials"><h4 class="nm">Marketing Essentials</h4><p class="wh">A monthly marketing plan, social content and posting on LinkedIn, Instagram and Facebook, one email newsletter a month, and a monthly report. <a href="/digital-marketing">More on digital marketing</a>.</p><p class="pr"><i>From</i>$2,500<small>per month</small><small>+ $500 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $2,250/month + $450 set-up</small></p></li>
+<li id="marketing-full"><h4 class="nm">Marketing Full</h4><p class="wh">Everything in Essentials, plus campaign planning, website updates and landing pages, paid ads management and a quarterly strategy review.</p><p class="pr"><i>From</i>$5,000<small>per month</small><small>+ $700 one-time set-up</small><small class="ngo" style="color:#7A5F35">NGO rate $4,500/month + $630 set-up</small></p></li>
+</ul>
+</div>
+<div class="grp rv">
+<h3>Web development <span>3 packages</span></h3>
+<ul class="led">
+<li id="event-website"><h4 class="nm">Event website</h4><p class="wh">Event website or platform setup: program, speakers, registration links, sponsor wall and updates through event day. <a href="/web-development">More on web development</a>.</p><p class="pr"><i>From</i>$2,700<small>fixed fee, set by scope</small><small class="ngo" style="color:#7A5F35">NGO rate $2,430</small></p></li>
+<li id="organization-website"><h4 class="nm">Organization website</h4><p class="wh">For non-profits, associations and societies: up to three languages, donate and volunteer sign-up, news and events, and training so your team can update it. Translation is supplied by your team or quoted separately.</p><p class="pr"><i>From</i>$7,900<small>fixed fee, set by scope</small><small class="ngo" style="color:#7A5F35">NGO rate $7,110</small></p></li>
+<li id="visitor-website"><h4 class="nm">Visitor website</h4><p class="wh">For districts, main streets and attractions: eat, shop and see directories, an events calendar, tour or experience booking, and maps.</p><p class="pr"><i>From</i>$9,900<small>fixed fee, set by scope</small><small class="ngo" style="color:#7A5F35">NGO rate $8,910</small></p></li>
+</ul>
+</div>
+<p class="banner rv"><b>Not included</b><span>Ad spend is billed to you directly by each platform. Ad design, photo and video, and translation are add-ons, quoted per project.</span></p>
+<p class="banner rv"><b>NGO rate</b><span>Registered charities and incorporated nonprofits get 10% off event, communications, marketing, web and creative packages, set-up fees included. Not for political campaign packages, the Conference Plan or store items. <a href="/terms#ngo-rate">Terms</a>.</span></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-addons" class="band bone">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Add-ons</p>
+<h2 class="h2" id="csx-h-addons">Quoted per project.</h2>
+<p class="lede">All suppliers, including venues, catering and AV, bill you directly, never through us. We find and manage them for you.</p>
+</div>
+<div class="rv">
+<ul class="led">
+<li id="photo-video-livestream"><h3 class="nm">Photo, video and livestream</h3><p class="wh">Event photography, video and livestreaming, in house or through our bench.</p><p class="pr">Quoted<small>per project</small></p></li>
+<li id="translation"><h3 class="nm">Translation</h3><p class="wh">Event materials and signage in another language, reviewed by us.</p><p class="pr">Quoted<small>per project</small></p></li>
+<li id="ad-design"><h3 class="nm">Ad design</h3><p class="wh">Print, digital and outdoor ads for your event.</p><p class="pr">Quoted<small>per project</small></p></li>
+<li id="printing-promotional-items"><h3 class="nm">Printing and promotional items</h3><p class="wh">Event, campaign and business print and branded items, designed, produced and delivered by us. <a href="/printing-promotional-items">More on printing</a>.</p><p class="pr">Quoted<small>per project</small></p></li>
+</ul>
+<p class="banner"><b>Good to know</b><span>Monthly packages have a one-time set-up fee, shown under their price, for the planning and onboarding done once per client. Per-event and fixed-fee packages include it in their price. Printing in the Candidate Nomination Printing Package is included in its price, and travel outside the Edmonton region is billed at cost with your approval.</span></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-process" class="band" id="process">
+<div class="wrap split">
+<div class="rv">
+<p class="cue"><b>Cue 01–07</b> Process</p>
+<h2 class="h2" id="csx-h-process">How an event runs with us</h2>
+<figure class="photo"><img alt="A presenter speaks beside a slide of historic Chinatown streets at the 2026 International Chinatown Conference" decoding="async" height="617" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/a2016f72-a6a4-425d-b8dc-2efcb7be79eb/Chinatown2026Conference-39.JPG?format=1500w" width="1400"/><figcaption>International Chinatown Conference 2026 · Photo: <a href="https://www.instagram.com/larrywongphotography/" rel="noopener" target="_blank">Larry Wong Photography</a></figcaption></figure>
+</div>
+<ol class="flow rv">
+<li><h3>First call</h3><p>20 minutes. Bring the date and the rough size.</p></li>
+<li><h3>Proposal</h3><p>Scope, fee and timeline in writing. Work starts when you accept it.</p></li>
+<li><h3>Start date</h3><p>You confirm the event date, budget range and decision-maker.</p></li>
+<li><h3>The plan</h3><p>Full run of show and vendor plan within 30 days, or 14 if your event is under 60 days away.</p></li>
+<li><h3>The build</h3><p>Venues, vendors, design, sponsors and media on one calendar, with weekly numbers.</p></li>
+<li><h3>Event week</h3><p>One producer runs the show on site, from load-in to strike.</p></li>
+<li><h3>Wrap-up</h3><p>A report with the numbers: attendance, sponsorship, media and budget.</p></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="csx-h-partners" class="band bone" id="partners">
+<div class="wrap">
+<div class="top rv" style="margin-bottom:0">
+<div>
+<p class="cue">For agencies and public affairs firms</p>
+<h2 class="h2" id="csx-h-partners">Your clients' events, produced under your lead</h2>
+</div>
+<p class="lede">Agencies and government relations firms bring us in to produce their clients' announcements, receptions, town halls and conferences. You keep the client and the strategy. We never pitch your clients for any other work.</p>
+</div>
+<ul class="modes">
+<li class="rv"><small>Option one</small><h3>Refer the client</h3><p>We contract and run the event at our published prices.</p></li>
+<li class="rv"><small>Option two</small><h3>Or bring us in</h3><p>You contract your client. We produce under your lead, as your production team.</p></li>
+<li class="rv"><small>Either way</small><h3>One producer on the day</h3><p>From venue hold to strike, with a name next to every job.</p></li>
+</ul>
+<div class="actions rv">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-partners">Talk about a partnership <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="/partners">More for production partners</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-tools" class="band">
+<div class="wrap">
+<p class="cue rv">Free tools</p>
+<h2 class="h2 rv" id="csx-h-tools">Not ready to talk? Start here.</h2>
+<div class="tools">
+<a class="tool rv" href="/countdown?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services"><small>For spring 2027 conferences</small><b>Spring 2027 Conference Countdown</b><span>Work back from event day: venue, sponsor asks, registration and program, dated for your conference.</span><em>Get the countdown</em></a>
+<a class="tool rv" href="/announcement-template?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services"><small>For announcements and rallies</small><b>Announcement run-of-show template</b><span>Two pages: seven days out to the clips after, with a timed day-of table.</span><em>Get the template</em></a>
+<a class="tool rv" href="/readiness?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services"><small>For Alberta campaigns</small><b>2027 Campaign Readiness Checklist</b><span>Thirteen checks before the writ, each sourced to Elections Alberta's guides.</span><em>Get the checklist</em></a>
+<a class="tool rv" href="/tracker-weekly?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services"><small>For anyone following politics</small><b>Tracker Weekly</b><span>What changed across all 14 election trackers, with sources, every Monday.</span><em>Get the Monday email</em></a>
+</div>
+<p class="fine rv" style="margin-top:20px">Every election tracker, free: <a href="/elections?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services">churchillstrategy.ca/elections</a>. Canada’s big-city councils, live: <a href="/big-cities?utm_source=churchillstrategy.ca&amp;utm_medium=free-tools&amp;utm_content=services">churchillstrategy.ca/big-cities</a></p>
+</div>
+</section>
+<section aria-labelledby="csx-h-faq" class="band tint" id="csx-faq">
+<div class="wrap split">
+<div class="rv">
+<p class="cue">Questions</p>
+<h2 class="h2" id="csx-h-faq">Before you book</h2>
+</div>
+<div class="faq rv">
+<details><summary>Can you run our spring 2027 conference?</summary><p>Yes. The 2027 Conference Desk runs your spring conference and AGM from venue hold to wrap-up, from $6,000/month on a 6-month term, plus a one-time $9,900 set-up fee. We take three spring conferences a season. Book by December 18 to hold a January start.</p></details>
+<details><summary>Is there a smaller first step?</summary><p>Yes. The 2027 Conference Plan is $1,700 for two weeks: three venue options, a budget, a backward timeline and 20 sponsor targets, delivered in 10 business days or $500 off. It is credited in full if you sign the Desk by December 18, 2026.</p></details>
+<details><summary>What kinds of events do you produce?</summary><p>Party conventions and AGMs, campaign announcements and rallies, association conferences, international conferences, festivals and championships.</p></details>
+<details><summary>Do you work outside Edmonton?</summary><p>Yes. We are based in Edmonton and produce events across Alberta, Saskatchewan and Canada.</p></details>
+<details><summary>How do you price an event?</summary><p>By scope and length: a monthly fee for management and communications, fixed prices for design, published above. Monthly packages also have a one-time set-up fee, shown with their price. Packages are never billed by the hour. Work outside your proposal is quoted first at $150 an hour, before GST, and starts only once you approve it in writing.</p></details>
+<details><summary>Who pays the venue, catering and AV?</summary><p>You do, directly. We find and coordinate the vendors; you sign with them and pay them, so your event budget never runs through us.</p></details>
+<details><summary>Can you help find sponsors and funding?</summary><p>Yes. We build the sponsor package, make the asks and support grant applications. We co-led outreach that brought in 54 hosts, funders, sponsors and partners for the 2026 International Chinatown Conference (the Chinatown Transformation Collaborative's recap).</p></details>
+<details><summary>Do you offer a guarantee?</summary><p>Yes, two. On The 2027 Conference Desk and The Event Desk, you get your full run of show and vendor plan within 30 days of the start date (14 days if your event is less than 60 days away), or your next monthly fee is waived. The start date is the day you confirm the event date, budget range and decision-maker. Client delays extend the deadline day for day. If we miss it, you may also end the term on 30 days' written notice. On Sponsorship and Funding, the cash sponsorships we secure cover the $2,500 setup fee by your event date (or 120 days after setup, if that comes first or there is no event date), or we refund the difference. Only cash paid or committed in writing counts. We never guarantee attendance, votes or media coverage. <a href="/terms#guarantees">Full terms</a>.</p></details>
+<details><summary>Do you plan association AGMs and annual conferences?</summary><p>Yes. The Event Partner Retainer puts your annual conference and AGM on one 12-month calendar, with the sponsor package carried year to year. From $4,000/month on a 12-month term, plus a one-time $4,800 set-up fee.</p></details>
+<details><summary>Can you produce events for the 2027 Alberta election?</summary><p>Yes. Announcement and Rally Production starts at $2,700 per event plus travel. The Campaign Events Desk covers every announcement and rally for a campaign or writ period, from $10,000/month plus a one-time $1,500 set-up fee. Alberta's next general election is scheduled for October 18, 2027.</p></details>
+<details><summary>Do you still run campaigns?</summary><p>Yes. Campaigns are where our method comes from: strategy, war rooms and turnout, with one plan built backward from election day. Every event we produce draws on it. <a href="/political-campaigns">Political campaigns</a>.</p></details>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-book" class="band plum close" id="csx-book">
+<div class="wrap">
+<p class="cue">Not sure which fits?</p>
+<h2 id="csx-h-book">Tell us your date. We'll match the package.</h2>
+<p class="lede">Book a 20-minute call. We'll tell you which package fits, with a timeline and a starting price. If none fits, we'll tell you that too.</p>
+<div class="actions">
+<a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-close">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p class="fine">Proposal in 2 business days. Book by December 18 to hold a January start.</p>
+</div>
+<div class="call">
+<div><b>01 · 20 MINUTES</b><span>Your date, your goal and your budget range. No prep needed.</span></div>
+<div><b>02 · 2 BUSINESS DAYS</b><span>A proposal with a package, a published starting price and a start date.</span></div>
+<div><b>03 · 30 DAYS</b><span>On the Desk, your full run of show and vendor plan, or next month's fee is waived. <a href="/terms#guarantees">Terms</a></span></div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="cs-sx-bar" data-sx-bar="" inert=""><p><b>The 2027 Conference Desk</b> from $6,000/month. Book by December 18 for a January start.</p><a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=services-sticky">Plan your event in 20 minutes</a></div>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you run our spring 2027 conference?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 2027 Conference Desk runs your spring conference and AGM from venue hold to wrap-up, from $6,000/month on a 6-month term, plus a one-time $9,900 set-up fee. We take three spring conferences a season. Book by December 18 to hold a January start."}}, {"@type": "Question", "name": "Is there a smaller first step?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 2027 Conference Plan is $1,700 for two weeks: three venue options, a budget, a backward timeline and 20 sponsor targets, delivered in 10 business days or $500 off. It is credited in full if you sign the Desk by December 18, 2026."}}, {"@type": "Question", "name": "What kinds of events do you produce?", "acceptedAnswer": {"@type": "Answer", "text": "Party conventions and AGMs, campaign announcements and rallies, association conferences, international conferences, festivals and championships."}}, {"@type": "Question", "name": "Do you work outside Edmonton?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are based in Edmonton and produce events across Alberta, Saskatchewan and Canada."}}, {"@type": "Question", "name": "How do you price an event?", "acceptedAnswer": {"@type": "Answer", "text": "By scope and length: a monthly fee for management and communications, fixed prices for design, published above. Monthly packages also have a one-time set-up fee, shown with their price. Packages are never billed by the hour. Work outside your proposal is quoted first at $150 an hour, before GST, and starts only once you approve it in writing."}}, {"@type": "Question", "name": "Who pays the venue, catering and AV?", "acceptedAnswer": {"@type": "Answer", "text": "You do, directly. We find and coordinate the vendors; you sign with them and pay them, so your event budget never runs through us."}}, {"@type": "Question", "name": "Can you help find sponsors and funding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build the sponsor package, make the asks and support grant applications. We co-led outreach that brought in 54 hosts, funders, sponsors and partners for the 2026 International Chinatown Conference (the Chinatown Transformation Collaborative’s recap)."}}, {"@type": "Question", "name": "Do you offer a guarantee?", "acceptedAnswer": {"@type": "Answer", "text": "Two. On The 2027 Conference Desk and The Event Desk, you get your full run of show and vendor plan within 30 days of the start date (14 days if your event is less than 60 days away), or your next monthly fee is waived. The start date is the day you confirm the event date, budget range and decision-maker. Client delays extend the deadline day for day. If we miss it, you may also end the term on 30 days' written notice. On Sponsorship and Funding, the cash sponsorships we secure cover the $2,500 setup fee by your event date (or 120 days after setup, if that comes first or there is no event date), or we refund the difference. Only cash paid or committed in writing counts. We never guarantee attendance, votes or media coverage."}}, {"@type": "Question", "name": "Do you plan association AGMs and annual conferences?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Event Partner Retainer puts your annual conference and AGM on one 12-month calendar, with the sponsor package carried year to year. From $4,000/month on a 12-month term, plus a one-time $4,800 set-up fee."}}, {"@type": "Question", "name": "Can you produce events for the 2027 Alberta election?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Announcement and Rally Production starts at $2,700 per event plus travel. The Campaign Events Desk covers every announcement and rally for a campaign or writ period, from $10,000/month plus a one-time $1,500 set-up fee. Alberta’s next general election is scheduled for October 18, 2027."}}, {"@type": "Question", "name": "Do you still run campaigns?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Campaign strategy, war rooms and turnout are our second line of work, and every campaign event we produce draws on it."}}]}</script>
+<script>
+(function(){
+  var root=document.querySelector(".csx-services"); if(!root||root.dataset.on) return; root.dataset.on=1; root.classList.add("js");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* below-the-fold blocks rise in once; everything above the fold is already visible */
+  if("IntersectionObserver" in window && !reduce){
+    var vh=innerHeight;
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("pre"); e.target.classList.add("in"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -8% 0px"});
+    [].forEach.call(root.querySelectorAll(".rv,.photo"),function(el){ if(el.getBoundingClientRect().top>vh){ if(el.classList.contains("rv")) el.classList.add("pre"); io.observe(el); } else el.classList.add("in"); });
+    var links=[].slice.call(root.querySelectorAll(".rail a"));
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id); }); } }); },{rootMargin:"-45% 0px -50% 0px"});
+    links.forEach(function(a){ var t=root.querySelector(a.getAttribute("href")); if(t) so.observe(t); });
+  } else { [].forEach.call(root.querySelectorAll(".photo"),function(el){ el.classList.add("in"); }); }
+  /* sticky booking bar: moved to <body> so Squarespace block transforms cannot trap position:fixed; shows between hero and close */
+  var bar=root.querySelector("[data-sx-bar]");
+  if(bar && "IntersectionObserver" in window){
+    var host=document.createElement("div"); host.className="csx-services cs-sx-host"; host.style.cssText="height:0;background:none;overflow:visible"; document.body.appendChild(host); host.appendChild(bar);
+    var hero=root.querySelector(".hero"), close=root.querySelector(".close"), heroIn=true, closeIn=false;
+    var set=function(){ var on=!heroIn&&!closeIn; bar.classList.toggle("is-on",on); bar.inert=!on; bar.setAttribute("aria-hidden",on?"false":"true"); };
+    var bo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===hero) heroIn=e.isIntersecting; else closeIn=e.isIntersecting; }); set(); });
+    bo.observe(hero); bo.observe(close); set();
+  }
+})();
+</script>
+ Oct 25, 2026: spacing pass + creative layer (built in; safe alongside the sitewide versions) 
+<style data-cs-spacing="" id="cs-spacing">/* Churchill spacing pass (Oct. 25, 2026). Sitewide: closes empty gaps without touching page content. */
+/* 1. Squarespace sections that hold an award page: no extra section padding, no leftover grid height */
+.page-section:has([data-award]){padding-bottom:0!important;min-height:0!important}
+.page-section:has([data-award]) .content-wrapper{padding-bottom:0!important}
+.fluid-engine:has([data-award]){grid-template-rows:auto!important;row-gap:0!important}
+.fluid-engine:has([data-award]) > .fe-block{grid-area:1 / 1 / 2 / -1!important;height:auto!important;align-self:start}
+.fluid-engine:has([data-award]) > .fe-block:not(:has([data-award])){display:none!important} /* empty or old blocks stacked under the page */
+/* 2. Award bands: tighter rhythm (was up to 160px a side) */
+.csx .band{padding-block:clamp(56px,6.5vw,104px)!important}
+.csx .band.hero,.csx .band:first-child{padding-top:clamp(40px,5vw,80px)!important}
+/* 3. Trackers and hub: chapter dividers and section gaps */
+#etk .wrap{gap:clamp(48px,5.5vw,80px)!important}
+#etk .cs-chap,#etkhub .cs-chap{min-height:0!important;padding:clamp(56px,6.5vw,104px) 0!important}
+#etk .hero,#etkhub .intro{padding-bottom:clamp(24px,3vw,48px)!important}
+/* 4. Tracker Weekly: long province names and the "endorsements" heading no longer break mid-word */
+.csx-tracker-weekly .chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))!important}
+.csx-tracker-weekly .how-h{font-size:clamp(34px,3.6vw,56px)!important;overflow-wrap:normal!important;hyphens:none!important}
+/* 5. Big section headings fit their column (no "conference-s" breaks) */
+@media (min-width:900px){.csx .h2{font-size:min(5.2vw,76px)!important}}
+@media (max-width:600px){.csx .tix-name{font-size:22px!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}}
+</style>
+<style data-cs-creative="" id="cs-creative">
+:root{--cl-brass:#B08D57;--cl-deep:#7A5F35;--cl-ink:#15171C;--cl-ease:cubic-bezier(.2,.7,.2,1)}
+/* 1. Scroll progress: a brass run-sheet line along the top */
+#cl-progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--cl-brass);z-index:2147483000;pointer-events:none}
+/* 2. Brass cursor dot (fine pointers only; native cursor stays) */
+#cl-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cl-brass);pointer-events:none;z-index:2147483001;opacity:0;transition:width .25s var(--cl-ease),height .25s var(--cl-ease),margin .25s var(--cl-ease),opacity .3s,background-color .25s;mix-blend-mode:normal}
+#cl-dot.on{opacity:.9}
+#cl-dot.big{width:36px;height:36px;margin:-18px 0 0 -18px;background:rgba(176,141,87,.22);box-shadow:inset 0 0 0 1px var(--cl-brass)}
+/* 3. Run-sheet ruler motif on each band's top edge */
+.cl-ruler{position:absolute;left:50%;top:0;width:min(100% - 40px,1240px);transform:translateX(-50%);height:14px;pointer-events:none;color:currentColor;opacity:.22;z-index:0}
+.cl-ruler svg{display:block;width:100%;height:100%}
+.cl-ruler line{stroke:currentColor;stroke-width:1}
+.cl-in .cl-ruler,.cl-ruler.cl-static{animation:cl-draw 1.1s var(--cl-ease) both}
+@keyframes cl-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* 4. Ballot-check watermark on dark closing bands */
+.cl-check{position:absolute;right:clamp(16px,4vw,64px);bottom:clamp(16px,4vw,56px);width:clamp(90px,14vw,200px);height:auto;pointer-events:none;opacity:.12;z-index:0;color:var(--cl-brass)}
+.cl-check path{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160}
+.cl-in .cl-check path{animation:cl-tick 1.2s .2s var(--cl-ease) forwards}
+@keyframes cl-tick{to{stroke-dashoffset:0}}
+.csx .band>*:not(.cl-ruler):not(.cl-check):not(.cl-seal):not(.cl-mark){position:relative;z-index:1}
+/* 5. Paper grain on coloured bands */
+.csx .band.ink,.csx .band.plum,.csx .band.tint,.csx .band.bone,.csx [class*="band t-"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 6. Cue tags: a brass rule draws out from each numbered cue */
+.csx .cue,.csx .kicker{position:relative}
+.cl-cue-rule{display:inline-block;width:0;height:1px;background:currentColor;vertical-align:middle;margin-left:10px;opacity:.6;transition:width .9s .15s var(--cl-ease)}
+.cl-in .cl-cue-rule{width:clamp(24px,5vw,56px)}
+/* 7. Photo treatments: soft duotone at rest, colour on hover, a frame-wipe reveal */
+.cl-photo{transition:filter .6s var(--cl-ease),transform .9s var(--cl-ease),clip-path 1.1s var(--cl-ease)}
+@media (hover:hover) and (pointer:fine){
+  .cl-photo{filter:grayscale(.35) sepia(.12) contrast(1.02)}
+  .cl-photo:hover{filter:none;transform:scale(1.025)}
+}
+.cl-photo.cl-pre{clip-path:inset(6% 6% 6% 6% round 18px)}
+.cl-photo.cl-shown{clip-path:inset(0 0 0 0 round 0)}
+figcaption.cl-cap{transition:opacity .8s .3s,transform .8s .3s var(--cl-ease)}
+figcaption.cl-cap.cl-pre{opacity:0;transform:translateY(6px)}
+/* 8. Interactive moments */
+.cl-tilt{transition:transform .5s var(--cl-ease);transform-style:preserve-3d;will-change:transform}
+.cl-mag{transition:transform .35s var(--cl-ease)}
+.cl-spot>*{transition:opacity .3s}
+.cl-spot:hover>*:not(:hover){opacity:.45}
+.cl-stamp{position:absolute;width:22px;height:22px;right:-30px;top:50%;margin-top:-11px;color:var(--cl-brass);pointer-events:none;opacity:0;transition:opacity .25s}
+.cl-stamp path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s var(--cl-ease)}
+.cl-row:hover .cl-stamp,.cl-row:focus-within .cl-stamp{opacity:1}
+.cl-row:hover .cl-stamp path,.cl-row:focus-within .cl-stamp path{stroke-dashoffset:0}
+/* 9. Badges: rotating seal in each page hero */
+.cl-seal{position:absolute;width:clamp(96px,9vw,132px);aspect-ratio:1;right:clamp(12px,3vw,40px);top:clamp(8px,2vw,28px);z-index:2;pointer-events:none;color:var(--cl-ink)}
+.cl-seal svg{width:100%;height:100%;overflow:visible}
+.cl-seal .ring{animation:cl-spin 28s linear infinite;transform-origin:50% 50%}
+.cl-seal text{font:500 8.6px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;fill:currentColor}
+.cl-seal circle{fill:#FBF9F4;stroke:currentColor;stroke-width:.8}
+.cl-seal path{fill:none;stroke:var(--cl-brass);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cl-spin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.cl-seal{width:78px;top:6px;right:8px}}@media (max-width:420px){.cl-seal{display:none}}
+/* 10. Layers: a stack of run sheets behind the hero instrument card, and the Mark as a deep background layer */
+.cl-stack{box-shadow:12px 12px 0 -1px #EADFC9,24px 24px 0 -2px #DDD5E6,0 30px 60px -30px rgba(21,23,28,.45)!important}
+@media (max-width:700px){.cl-stack{box-shadow:8px 8px 0 -1px #EADFC9,16px 16px 0 -2px #DDD5E6!important}}
+.cl-mark{position:absolute;left:-6vw;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translate3d(0,calc(-50% + var(--cl-py,0px)),0);pointer-events:none;z-index:0;opacity:.055;color:var(--cl-ink)}
+.cl-mark svg{width:100%;height:100%}
+.cl-mark .c{fill:none;stroke:currentColor;stroke-width:22}
+.cl-mark .k{fill:none;stroke:var(--cl-brass);stroke-width:18;opacity:1.6}
+.band.ink .cl-mark,.band.plum .cl-mark{color:#F3EFE7}
+/* trackers: ruler on chapter dividers */
+#etk .cs-chap,#etkhub .cs-chap{position:relative}
+@media (prefers-reduced-motion:reduce){
+  #cl-dot,#cl-progress{display:none}
+  .cl-ruler,.cl-check path,.cl-cue-rule,.cl-photo,figcaption.cl-cap{animation:none!important;transition:none!important;clip-path:none!important;stroke-dashoffset:0!important}
+  .cl-cue-rule{width:clamp(24px,5vw,56px)}
+  .cl-photo.cl-pre,figcaption.cl-cap.cl-pre{opacity:1;transform:none}
+  .cl-tilt,.cl-mag{transform:none!important}
+  .cl-seal .ring{animation:none}
+  .cl-mark{transform:translate3d(0,-50%,0)!important}
+}
+@media print{#cl-dot,#cl-progress,.cl-ruler,.cl-check,.cl-seal,.cl-mark{display:none}}
+</style>
+<script>
+(function(){
+  if(window.__clCreative) return; window.__clCreative=1;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var NS='http://www.w3.org/2000/svg';
+  function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
+  function ruler(){
+    var w=1240,s='<svg viewBox="0 0 '+w+' 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+    for(var x=0;x<=w;x+=20){var h=(x%200===0)?14:(x%100===0)?9:5;s+='<line x1="'+(x+.5)+'" y1="0" x2="'+(x+.5)+'" y2="'+h+'"/>'}
+    return s+'</svg>';
+  }
+  var CHECK='<svg class="cl-check" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M12 54 L44 84 L108 14"/></svg>';
+  var STAMP='<svg class="cl-stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13 L10 19 L20 6"/></svg>';
+  // Footer rescue: a few pages render with an empty Squarespace footer. Borrow the sitewide footer from /about (no scripts copied).
+  ready(function(){
+    var fs=document.getElementById('footer-sections');
+    if(!fs||fs.querySelector('.cs-foot')||!window.fetch||!window.DOMParser) return;
+    fetch('/about',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      if(!h||fs.querySelector('.cs-foot')) return;
+      var d=new DOMParser().parseFromString(h,'text/html'),src=d.getElementById('footer-sections');
+      if(!src||!src.querySelector('.cs-foot')) return;
+      src.querySelectorAll('script,noscript').forEach(function(x){x.remove()});
+      fs.innerHTML=src.innerHTML;
+      fs.querySelectorAll('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
+      fs.querySelectorAll('img[data-src]').forEach(function(i){if(!i.getAttribute('src'))i.setAttribute('src',i.getAttribute('data-src'))});
+    }).catch(function(){});
+  });
+  ready(function(){
+    var pages=document.querySelectorAll('[data-award], #etk, #etkhub');
+    if(!pages.length) return;
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cl-in');e.target.querySelectorAll('.cl-pre').forEach(function(p){p.classList.remove('cl-pre');p.classList.add('cl-shown')});io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'}):null;
+    function watch(el){if(io&&!reduce)io.observe(el);else el.classList.add('cl-in')}
+    pages.forEach(function(root){
+      // bands and tracker chapters: ruler + (on dark closers) check
+      root.querySelectorAll('.band, .cs-chap').forEach(function(b,i){
+        if(b.querySelector(':scope > .cl-ruler')) return;
+        if(i>0){var r=document.createElement('span');r.className='cl-ruler';r.setAttribute('aria-hidden','true');r.innerHTML=ruler();b.insertBefore(r,b.firstChild)}
+        if(/\b(close|fin)\b/.test(b.className)){b.insertAdjacentHTML('beforeend',CHECK)}
+        watch(b);
+      });
+      // cue tags: brass rule
+      root.querySelectorAll('.cue, .kicker').forEach(function(c){
+        if(c.querySelector('.cl-cue-rule')||c.closest('.cl-cue-done')) return;
+        var s=document.createElement('span');s.className='cl-cue-rule';s.setAttribute('aria-hidden','true');c.appendChild(s);c.classList.add('cl-cue-done');
+        if(!c.closest('.band, .cs-chap')) watch(c);
+      });
+      // photos (not logos or icons)
+      if(!root.matches('#etk, #etkhub')) root.querySelectorAll('img').forEach(function(im){
+        var w=+im.getAttribute('width')||0;
+        if(w&&w<600) return;
+        if(im.closest('a[class*="logo"], [class*="logo"], .rail, .cl-photo-skip')) return;
+        im.classList.add('cl-photo');
+        if(!reduce){im.classList.add('cl-pre');var fig=im.closest('figure');if(fig){var cap=fig.querySelector('figcaption');if(cap){cap.classList.add('cl-cap','cl-pre')}}}
+        var host=im.closest('figure')||im.parentElement;watch(host);
+      });
+      // badge: rotating seal + the Mark layer in the hero (award pages only)
+      if(!root.matches('#etk, #etkhub')){
+        var hb=root.querySelector('.band.hero')||root.querySelector('.band');
+        if(hb&&!hb.querySelector('.cl-seal')){
+          var T='Won before the doors open \u00b7 Edmonton, Alberta \u00b7 ';
+          hb.insertAdjacentHTML('beforeend','<span class="cl-seal" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><path id="cl-arc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="57"/><g class="ring"><text><textPath href="#cl-arc">'+T+'</textPath></text></g><path d="M44 61 L55 72 L78 47"/></svg></span>');
+          hb.insertAdjacentHTML('afterbegin','<span class="cl-mark" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><path class="c" d="M153.6 55 A70 70 0 1 0 153.6 145"/><path class="k" d="M80 102 L104 124 L180 52"/></svg></span>');
+          var mk=hb.querySelector('.cl-mark');
+          if(!reduce&&mk){var raf=0;addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=hb.getBoundingClientRect();if(r.bottom>0)mk.style.setProperty('--cl-py',(-r.top*0.18).toFixed(1)+'px')})},{passive:true})}
+        }
+      }
+      if(reduce) return;
+      // hero instrument card: gentle 3D tilt
+      if(fine){
+        var hero=root.querySelector('.band.hero, .hero');
+        if(hero){
+          var cards=[].filter.call(hero.querySelectorAll('div,aside,section,ol,figure'),function(el){
+            var cs=getComputedStyle(el),r=el.getBoundingClientRect();
+            return r.width>260&&r.height>200&&r.width<innerWidth*0.6&&parseFloat(cs.borderTopLeftRadius)>=12&&/rgb\(21, 23, 28\)|rgb\(251, 249, 244\)|rgb\(255, 255, 255\)/.test(cs.backgroundColor)&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!el.closest('.cl-tilt');
+          });
+          var card=cards.sort(function(a,b){return b.getBoundingClientRect().height-a.getBoundingClientRect().height})[0];
+          if(card&&/rgb\(21, 23, 28\)/.test(getComputedStyle(card).backgroundColor)){
+            card.classList.add('cl-tilt','cl-stack');
+            card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*5).toFixed(2)+'deg) rotateX('+(-y*5).toFixed(2)+'deg)'});
+            card.addEventListener('pointerleave',function(){card.style.transform=''});
+          }
+        }
+        // magnetic primary buttons
+        root.querySelectorAll('.btn').forEach(function(b){
+          b.classList.add('cl-mag');
+          b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px'});
+          b.addEventListener('pointerleave',function(){b.style.translate=''});
+        });
+        // stat strips: spotlight the one under the pointer
+        root.querySelectorAll('.strip, .stats, .figs, .nums, .ledger').forEach(function(s){if(s.children.length>=3)s.classList.add('cl-spot')});
+        // index rows: a brass check draws on hover
+        root.querySelectorAll('.index li, .cases li, .case-index li, ol.rows li, .list li').forEach(function(li){
+          if(li.querySelector('.cl-stamp')||getComputedStyle(li).display==='inline') return;
+          if(getComputedStyle(li).position==='static') li.style.position='relative';
+          li.classList.add('cl-row');li.insertAdjacentHTML('beforeend',STAMP);
+        });
+      }
+    });
+    if(reduce) return;
+    // scroll progress
+    var bar=document.createElement('div');bar.id='cl-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+    var tick=false;function prog(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
+    // cursor dot
+    if(fine){
+      var dot=document.createElement('div');dot.id='cl-dot';dot.setAttribute('aria-hidden','true');document.body.appendChild(dot);
+      var tx=0,ty=0,cx=0,cy=0,run=false;
+      function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;dot.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(loop);else run=false}
+      addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;dot.classList.add('on');var t=e.target;dot.classList.toggle('big',!!(t.closest&&t.closest('a,button,summary,[role=button],input,select,textarea,label')));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+      document.addEventListener('pointerleave',function(){dot.classList.remove('on')});
+    }
+  });
+})();
+</script>

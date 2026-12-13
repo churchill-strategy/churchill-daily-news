@@ -1,0 +1,1061 @@
+<!-- work: code blocks as served on Dec 12, 2026, before the template rebuild (rendered copy, for reference or rollback) -->
+
+ Churchill Strategy&nbsp;&middot; Work&nbsp;&middot; award edition (Oct 24, 2026). One Squarespace code block, scoped to .csx-work. 
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: the Work page reads like a case book. The hero instrument is the case index; each case is an editorial chapter (challenge, what we did, result, sourced numbers). */
+.csx-work{--ink:#15171C;--bone:#F3EFE7;--paper:#FBF9F4;--brass:#B08D57;--brass-deep:#7A5F35;--tint:#EADFC9;--plum:#3D2A4E;--plum-tint:#DDD5E6;--stone:#8A8478;--muted:#5E594F;--rule:rgba(21,23,28,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;color:var(--ink);background:var(--paper);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.csx-work *{box-sizing:border-box}
+.csx-work img{display:block;max-width:100%}
+.csx-work a{color:inherit}
+.csx-work .band{position:relative;box-shadow:0 0 0 100vmax var(--bg,var(--paper));clip-path:inset(0 -100vmax);background:var(--bg,var(--paper));padding-block:clamp(72px,9vw,140px)}
+.csx-work .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.csx-work .ink{--bg:var(--ink);color:var(--bone)} .csx-work .bone{--bg:var(--bone)} .csx-work .plum{--bg:var(--plum);color:var(--bone)} .csx-work .tint{--bg:var(--tint)}
+.csx-work h1,.csx-work h2,.csx-work h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance;color:inherit}
+.csx-work p{margin:0;text-wrap:pretty}
+.csx-work ul,.csx-work ol,.csx-work dl,.csx-work dd,.csx-work figure,.csx-work blockquote{margin:0;padding:0}
+.csx-work .nw{white-space:nowrap}
+.csx-work .cue{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 28px;font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-work .ink .cue{color:var(--brass)} .csx-work .plum .cue{color:var(--tint)}
+.csx-work .cue b{font-weight:500;padding:6px 8px;border:1px solid currentColor;border-radius:4px}
+.csx-work .h2{font-size:clamp(40px,6.4vw,96px);line-height:.96;max-width:15ch}
+.csx-work .lede{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:52ch;color:var(--muted)}
+.csx-work .ink .lede,.csx-work .plum .lede{color:rgba(243,239,231,.78)}
+.csx-work .num{font-variant-numeric:tabular-nums lining-nums}
+.csx-work .src{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6F6A5F}
+.csx-work .ink .src,.csx-work .plum .src{color:rgba(243,239,231,.62)}
+
+/* buttons and links */
+.csx-work .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bone);font:600 17px/1 var(--text);text-decoration:none;transition:transform .25s var(--ease),color .3s}
+.csx-work .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--plum);transform:translateY(101%);transition:transform .45s var(--ease)}
+.csx-work .btn:hover::before{transform:none}
+.csx-work .btn:active{transform:scale(.98)}
+.csx-work .btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.csx-work .btn:hover svg{transform:translateX(4px)}
+.csx-work .btn.light{background:var(--bone);color:var(--ink)} .csx-work .btn.light::before{background:var(--brass)}
+.csx-work .link{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease)}
+.csx-work .link:hover{background-size:0 1px;background-position:100% 100%}
+.csx-work .link svg{width:16px;height:16px;flex:none}
+.csx-work a:focus-visible,.csx-work button:focus-visible,.csx-work summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+
+/* cue rail */
+.csx-work .rail{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;list-style:none;margin:0;padding:0;mix-blend-mode:difference;color:#F3EFE7}
+.csx-work .rail a{display:flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.csx-work .rail a::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.csx-work .rail a span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--ease)}
+.csx-work .rail a.on,.csx-work .rail a:hover,.csx-work .rail a:focus-visible{opacity:1} .csx-work .rail a.on::before{width:34px}
+.csx-work .rail:hover a span,.csx-work .rail a.on span,.csx-work .rail a:focus-visible span{opacity:1;transform:none}
+@media (max-width:1180px){.csx-work .rail{display:none}}
+
+/* hero */
+.csx-work .hero{padding-block:clamp(56px,7vw,110px) clamp(64px,8vw,120px)}
+.csx-work .kicker{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:clamp(24px,3vw,40px);font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-work .kicker i{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(176,141,87,.2)}
+.csx-work h1{font-size:clamp(52px,9vw,148px);line-height:.88;letter-spacing:-.035em}
+.csx-work h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.csx-work h1 .ln>span{display:block;animation:csx-work-rise 1s var(--ease) both}
+.csx-work h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.csx-work h1 em{font-style:normal;color:var(--brass-deep);font-weight:400;font-variation-settings:"opsz" 144}
+@keyframes csx-work-rise{from{transform:translateY(102%)}}
+.csx-work .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy sheet" "proof sheet";grid-template-rows:auto 1fr;gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(28px,3.4vw,52px)}
+.csx-work .hero-copy{grid-area:copy;display:grid;gap:28px;max-width:560px} .csx-work .sheet{grid-area:sheet} .csx-work .proof{grid-area:proof;display:grid;gap:24px;max-width:560px;align-content:start}
+.csx-work .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.csx-work .fine{font-size:15px;color:var(--muted)}
+.csx-work .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;border-top:1px solid var(--rule);margin-top:clamp(12px,2vw,24px);padding-top:24px}
+.csx-work .strip h2{grid-column:1/-1;margin:0;font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-work .strip div{display:grid;gap:6px;align-content:start}
+.csx-work .strip b{font:800 clamp(34px,3.4vw,52px)/1 var(--display);letter-spacing:-.02em}
+.csx-work .strip span{font-size:15px;color:var(--muted)}
+.csx-work .credit{font-size:14px;color:var(--muted);border-left:2px solid var(--brass);padding-left:12px}
+
+/* case index instrument */
+.csx-work .sheet{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,2.4vw,32px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(21,23,28,.55);animation:csx-work-card 1.1s .2s var(--ease) both}
+@keyframes csx-work-card{from{transform:translateY(24px) rotate(-1deg)}}
+.csx-work .sheet-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.csx-work .sheet-top span{color:rgba(243,239,231,.62)}
+.csx-work .sheet-big{display:flex;align-items:flex-end;gap:16px}
+.csx-work .sheet-big b{font:800 clamp(64px,6vw,92px)/.85 var(--display);letter-spacing:-.04em}
+.csx-work .sheet-big span{font-size:15px;color:rgba(243,239,231,.78);max-width:20ch;padding-bottom:6px}
+.csx-work .ix-grp{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-top:6px}
+.csx-work .ix{list-style:none;display:grid}
+.csx-work .ix li{border-top:1px solid rgba(243,239,231,.1)}
+.csx-work .ix a{display:grid;grid-template-columns:30px minmax(0,1fr) auto 44px;gap:10px;align-items:baseline;padding:9px 0;min-height:24px;text-decoration:none;font-size:15px;transition:padding .35s var(--ease),background .3s}
+.csx-work .ix a:hover,.csx-work .ix a.on{padding-left:10px;background:linear-gradient(90deg,rgba(176,141,87,.16),transparent);box-shadow:inset 3px 0 0 var(--brass)}
+.csx-work .ix .n{font:500 12px/1 var(--mono);color:var(--brass)}
+.csx-work .ix .v{font:800 16px/1 var(--display);letter-spacing:-.01em;white-space:nowrap;text-align:right}
+.csx-work .ix time{font:500 12px/1 var(--mono);color:rgba(243,239,231,.6);text-align:right}
+.csx-work .ix li{animation:csx-work-row .7s var(--ease) both}
+@keyframes csx-work-row{from{transform:translateY(10px);opacity:.15}}
+.csx-work .ix-before{display:flex;justify-content:space-between;gap:12px;padding:12px 0 2px;border-top:1px dashed rgba(243,239,231,.3);font-size:14px;color:rgba(243,239,231,.78);text-decoration:none}
+.csx-work .ix-before:hover{color:var(--bone)}
+
+/* part headers */
+.csx-work .part .h2{font-size:clamp(48px,8vw,128px);max-width:13ch;line-height:.92}
+.csx-work .part .h2 em{font-style:normal;font-weight:400;color:var(--brass);font-variation-settings:"opsz" 144}
+.csx-work .part .lede{margin-top:28px}
+
+/* case chapter */
+.csx-work .case{scroll-margin-top:24px}
+.csx-work .case-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(20px,3vw,48px);align-items:start}
+.csx-work .chap-no{grid-row:span 3;font:400 clamp(72px,11vw,180px)/.8 var(--display);letter-spacing:-.05em;color:var(--brass-deep);font-variation-settings:"opsz" 144;transition:transform 1s var(--ease)}
+.csx-work .case-head .cue{margin-bottom:18px}
+.csx-work .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--bone);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.csx-work .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.csx-work .case-h{font-size:clamp(36px,5vw,76px);line-height:.98;max-width:18ch}
+.csx-work .client{margin-top:18px;font-size:16px;color:var(--muted);max-width:62ch}
+.csx-work .client a{text-underline-offset:3px}
+.csx-work .case-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,5vw,88px);margin-top:clamp(40px,5vw,72px);align-items:start}
+.csx-work .side{display:grid;gap:24px;position:sticky;top:24px}
+.csx-work .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;border-top:2px solid var(--ink);padding-top:20px}
+.csx-work .figs div{display:grid;gap:8px;align-content:start}
+.csx-work .figs dt{font:500 11px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);order:2}
+.csx-work .figs dd{font:800 clamp(40px,4.4vw,68px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;order:1}
+.csx-work .figs.one{grid-template-columns:minmax(0,1fr)}
+.csx-work .figs dd{white-space:nowrap} .csx-work .figs .w{grid-column:1/-1}
+.csx-work .beats{display:grid}
+.csx-work .beats dt{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep);padding-top:20px;border-top:1px solid var(--rule)}
+.csx-work .beats dd{padding:12px 0 28px;font-size:clamp(18px,1.4vw,20px);line-height:1.6;max-width:60ch}
+.csx-work .beats dd a{text-underline-offset:3px}
+.csx-work .beats dt.res{color:var(--ink)}
+.csx-work .beats dd.res{font:400 clamp(24px,2.3vw,34px)/1.25 var(--display);letter-spacing:-.015em;font-variation-settings:"opsz" 144;max-width:28ch}
+.csx-work .quote{margin-top:4px;padding:24px;border-radius:18px;background:var(--plum-tint);color:var(--plum)}
+.csx-work .quote p{font:400 clamp(22px,2vw,28px)/1.3 var(--display);font-variation-settings:"opsz" 144}
+.csx-work .quote figcaption{margin-top:12px;font-size:15px}
+.csx-work .svc{margin-top:clamp(36px,4vw,56px)}
+
+/* photos */
+.csx-work .reel{margin-top:clamp(40px,5vw,72px)}
+.csx-work .reel ul{list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.csx-work .reel li{flex:none;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#2a2c31}
+.csx-work .reel img{height:clamp(220px,30vw,400px);width:auto;object-fit:cover}
+.csx-work .reel figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+
+/* video */
+.csx-work .vid{max-width:300px}
+.csx-work .vid-frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--plum)}
+.csx-work .vid-frame iframe,.csx-work .vid-play{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.csx-work .vid-play{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;padding:22px;text-align:left;background:linear-gradient(160deg,var(--plum),#241830);color:var(--bone);cursor:pointer;font:inherit}
+.csx-work .vid-play:focus-visible{outline:3px solid var(--brass);outline-offset:-6px}
+.csx-work .vid-ico{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.csx-work .vid-ico svg{width:28px;height:28px;margin-left:4px}
+.csx-work .vid-play:hover .vid-ico{transform:translate(-50%,-50%) scale(1.08)}
+.csx-work .vid-label{font:400 22px/1.2 var(--display);max-width:14ch}
+.csx-work .vid-play .src{color:rgba(243,239,231,.75)}
+.csx-work .vid figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px}
+.csx-work .vid figcaption a{padding-block:4px;text-underline-offset:3px}
+
+/* press: typographic cards, no outlet images */
+.csx-work .press{margin-top:clamp(48px,6vw,88px);padding-top:28px;border-top:1px solid var(--rule)}
+.csx-work .press-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
+.csx-work .press-h{font-size:clamp(26px,2.4vw,36px);line-height:1}
+.csx-work .press-note{font-size:15px;color:var(--muted)}
+.csx-work .grp{margin:28px 0 12px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-work .pgrid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.csx-work .pc{position:relative;display:grid;gap:10px;align-content:start;height:100%;padding:18px 44px 20px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--rule);text-decoration:none;transition:border-color .3s,transform .35s var(--ease),background .3s}
+.csx-work .bone .pc{background:var(--paper)} .csx-work .band:not(.bone) .pc{background:var(--bone)}
+.csx-work .pc::after{content:"\2197";position:absolute;right:16px;top:14px;font:500 16px/1 var(--mono);color:var(--brass-deep);transition:transform .3s var(--ease)}
+.csx-work .pc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.csx-work .pc:hover::after{transform:translate(2px,-2px)}
+.csx-work .pc-m{font:500 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-work .pc-t{font:400 19px/1.3 var(--display);letter-spacing:-.01em;font-variation-settings:"opsz" 30}
+.csx-work .pc-a{font-size:14px;color:var(--muted)}
+.csx-work .press.is-collapsed .is-extra{display:none}
+.csx-work .ptoggle,.csx-work .press summary{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--text);cursor:pointer;transition:background .3s,color .3s}
+.csx-work .ptoggle:hover,.csx-work .press summary:hover{background:var(--ink);color:var(--bone)}
+.csx-work .press summary{list-style:none} .csx-work .press summary::-webkit-details-marker{display:none}
+.csx-work .press summary::after{content:"+";font:500 16px/1 var(--mono)} .csx-work .press details[open] summary::after{content:"\2212"}
+.csx-work .press details[open] summary{margin-bottom:4px}
+.csx-work .auto{margin-left:8px;color:var(--stone)}
+
+/* mid-page call */
+.csx-work .mid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-block:clamp(36px,4vw,56px)}
+.csx-work .mid p{font:400 clamp(22px,2.2vw,32px)/1.25 var(--display);max-width:32ch;font-variation-settings:"opsz" 144}
+
+/* before Churchill */
+.csx-work .before{border:2px dashed rgba(21,23,28,.35);border-radius:22px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px)}
+.csx-work .before .h2{font-size:clamp(34px,4.4vw,64px)}
+.csx-work .before ul{list-style:none;display:grid;gap:0;align-content:start}
+.csx-work .before li{padding:16px 0;border-top:1px solid var(--rule)}
+
+/* after the event timeline */
+.csx-work .tl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,64px);counter-reset:t}
+.csx-work .tl li{position:relative;padding:28px 24px 0 0;border-top:2px solid var(--ink);display:grid;gap:8px;align-content:start}
+.csx-work .tl li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--brass-deep)}
+.csx-work .tl b{font:800 clamp(22px,2vw,28px)/1.1 var(--display)}
+.csx-work .tl span{font-size:16px;color:var(--muted)}
+.csx-work .note{margin-top:32px;font-size:15px;color:var(--muted)}
+
+/* steps */
+.csx-work .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px);counter-reset:s}
+.csx-work .steps li{counter-increment:s;display:grid;gap:12px;align-content:start;padding-top:20px;border-top:1px solid var(--rule)}
+.csx-work .steps li::before{content:"0" counter(s);font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--brass-deep)}
+.csx-work .steps h3{font-size:clamp(24px,2.2vw,32px);line-height:1.08}
+.csx-work .steps p{font-size:16px;color:var(--muted)}
+.csx-work .steps a{color:var(--ink);text-underline-offset:3px}
+.csx-work .after{margin-top:clamp(40px,5vw,56px)}
+
+/* close */
+.csx-work .close h2{font-size:clamp(48px,8vw,128px);line-height:.92;max-width:13ch}
+.csx-work .close .lede{margin-top:28px}
+.csx-work .close .actions{margin-top:clamp(32px,4vw,48px)}
+
+/* sticky booking bar (moved to body by the script) */
+.csx-work .sbar{position:fixed;left:50%;bottom:16px;z-index:40;display:flex;align-items:center;gap:16px 24px;width:min(760px,calc(100% - 24px));padding:10px 10px 10px 22px;border-radius:999px;background:var(--ink);color:var(--bone);box-shadow:0 24px 48px -20px rgba(21,23,28,.6);transform:translate(-50%,140%);transition:transform .5s var(--ease);font:400 15px/1.35 var(--text)}
+.csx-work .sbar.is-on{transform:translate(-50%,0)}
+.csx-work .sbar p{flex:1;margin:0}
+.csx-work .sbar .btn{min-height:48px;padding:0 20px;font-size:15px;flex:none;background:var(--bone);color:var(--ink)} .csx-work .sbar .btn::before{background:var(--brass)}
+
+/* reveal: visible at rest; only below-the-fold blocks rise in */
+.csx-work .rv{transition:transform 1s var(--ease),opacity 1s ease}
+.csx-work.js .rv.pre{transform:translateY(32px);opacity:.001}
+.csx-work.js .case.pre .chap-no{transform:translateY(40%)}
+
+@media (max-width:980px){
+  .csx-work .hero-grid,.csx-work .case-grid,.csx-work .before{grid-template-columns:minmax(0,1fr)}
+  .csx-work .hero-grid{grid-template-areas:"copy" "sheet" "proof";grid-template-rows:auto}
+  .csx-work .side{position:static}
+  .csx-work .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .csx-work .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}
+  .csx-work .steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .csx-work{font-size:17px}
+  .csx-work .case-head{grid-template-columns:minmax(0,1fr)}
+  .csx-work .chap-no{grid-row:auto;font-size:72px;margin-bottom:12px}
+  .csx-work .pgrid,.csx-work .tl{grid-template-columns:minmax(0,1fr)}
+  .csx-work .ix a{grid-template-columns:26px minmax(0,1fr) auto;font-size:14px}
+  .csx-work .ix time{display:none}
+  .csx-work .sbar{border-radius:18px;flex-direction:column;align-items:stretch;padding:14px;bottom:10px}
+  .csx-work .sbar .btn{justify-content:center}
+  .csx-work .reel img{height:220px}
+}
+@media (prefers-reduced-motion:reduce){.csx-work *{animation:none!important;transition:none!important}.csx-work.js .rv.pre{transform:none;opacity:1}.csx-work.js .case.pre .chap-no{transform:none}}
+
+/* wrap fixes (Oct 24, 2026) */
+.csx h1,.csx h2,.csx h3,.csx .h2,.csx blockquote p,.csx a b,.csx li b{text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.csx p,.csx li,.csx dd,.csx td,.csx small{text-wrap:pretty}
+.csx .kicker:has(> i){display:block!important;text-wrap:balance}
+.csx .kicker:has(> i)>i{display:inline-block;vertical-align:1px;margin-right:12px}
+.csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{text-wrap:balance}
+.csx .rule h2 .u{display:inline}
+@media (max-width:600px){
+  .csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{letter-spacing:.06em!important}
+  .csx h1{line-height:1!important}
+  .csx .h2,.csx h2{line-height:1.02!important}
+}
+</style>
+<div class="csx csx-work" data-award="1" id="csx-work">
+<ol aria-label="On this page" class="rail">
+<li><a href="#csx-index"><span>Index</span></a></li>
+<li><a href="#csx-events"><span>Events</span></a></li>
+<li><a href="#csx-campaigns"><span>Campaigns</span></a></li>
+<li><a href="#before"><span>Before</span></a></li>
+<li><a href="#csx-next"><span>Next</span></a></li>
+</ol>
+<section aria-labelledby="cs-h1" class="band hero cs-head" id="csx-index">
+<div class="wrap">
+<h1 id="cs-h1"><span class="kicker"><i aria-hidden="true"></i>Edmonton event planning and campaign case studies</span><span class="ln"><span>Results you</span></span><span class="ln"><span><em>can count.</em></span></span></h1>
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="lede">Thirteen case studies for associations, nonprofits, cultural groups and campaigns, from our event production and campaign work in Edmonton, Saskatchewan and across Canada. Each one names the client, what we did before the doors opened and the number at the end, because boards and campaign managers answer for results.</p>
+<div class="actions">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-top">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="#conference">Start with case 01</a>
+</div>
+<p class="fine">20 minutes on your date and goal. Proposal in 2 business days. Book by December 18 to hold a January start.</p>
+</div>
+<div class="proof">
+<div class="strip">
+<h2 id="cs-h-chap">The numbers at the end</h2>
+<div><b class="num">350+</b><span>conference attendees, International Chinatown Conference 2026</span><span class="src">The Chinatown Transformation Collaborative's recap</span></div>
+<div><b class="num">8,500+</b><span>visitors, Edmonton Dragon Festival 2026</span><span class="src">Our count</span></div>
+<div><b class="num">5,539</b><span>vote margin that flipped Edmonton Griesbach, 2025</span><span class="src">Elections Canada</span></div>
+<div><b class="num">34 of 61</b><span>seats, the Saskatchewan Party's fifth straight majority, 2024</span><span class="src">Party result; our role: digital</span></div>
+</div>
+<p class="credit" id="csx-covered" style="margin-bottom:10px"><b style="font-weight:600;color:inherit">Covered by</b> CBC News, CTV News, Global News, the Edmonton Journal, CityNews and Taproot Edmonton, among others. More than 100 stories on these events and campaigns, each linked from its case study. <a href="#cs-h-news-lion">See the coverage</a></p>
+<p class="credit">In the news: every headline below is the outlet's own, and each card opens the original story.</p>
+</div>
+<nav aria-label="Case studies" class="sheet">
+<div class="sheet-top">Case index<span>Jump to a case</span></div>
+<p class="sheet-big"><b class="num">13</b><span>case studies, each ending on a number</span></p>
+<p class="ix-grp">Events · 01 to 08</p>
+<ol class="ix">
+<li><a href="#conference"><span class="n">01</span><span>Chinatown Conference</span><span class="v">350+</span><time>2026</time></a></li>
+<li><a href="#saskatchewan"><span class="n">02</span><span>Sask Party announcements</span><span class="v">34 of 61</span><time>2024</time></a></li>
+<li><a href="#cpc"><span class="n">03</span><span>CPC convention</span><span class="v">2,500+</span><time>2023</time></a></li>
+<li><a href="#lion-dance"><span class="n">04</span><span>Lion Dance</span><span class="v">8,500+</span><time>2026</time></a></li>
+<li><a href="#food-tour"><span class="n">05</span><span>Dragon Food Tour</span><span class="v">Award</span><time>2026</time></a></li>
+<li><a href="#ctc"><span class="n">06</span><span>The Chinatown Transformation Collaborative</span><span class="v">2×+</span><time>2024</time></a></li>
+<li><a href="#safety-townhall"><span class="n">07</span><span>Safety Council town hall</span><span class="v">~200</span><time>2026</time></a></li>
+<li><a href="#bia-agm"><span class="n">08</span><span>Chinatown &amp; Area BIA AGM</span><span class="v">3 languages</span><time>2026</time></a></li>
+</ol>
+<p class="ix-grp">Campaigns · 09 to 13</p>
+<ol class="ix" start="9">
+<li><a href="#griesbach"><span class="n">09</span><span>Griesbach</span><span class="v">5,539</span><time>2025</time></a></li>
+<li><a href="#sipiwiyiniwak"><span class="n">10</span><span>sipiwiyiniwak</span><span class="v">30%</span><time>2025</time></a></li>
+<li><a href="#whitemud"><span class="n">11</span><span>Whitemud nomination</span><span class="v">78%</span><time>2023</time></a></li>
+<li><a href="#jaffer"><span class="n">12</span><span>Jaffer for Mayor</span><span class="v">15 stories</span><time>2025</time></a></li>
+<li><a href="#vote-to-stay"><span class="n">13</span><span>Vote to Stay</span><span class="v">3 days out</span><time>2026</time></a></li>
+</ol>
+<a class="ix-before" href="#before"><span>Before Churchill · staff experience</span><span aria-hidden="true">↓</span></a>
+</nav>
+</div>
+</div>
+</section>
+<section aria-labelledby="csx-h-tw" class="band tint" id="csx-trust-work">
+<style>
+/* Nov 10 2026: proof band and in-page booking calendar */
+.csx #csx-trust-work .tw-top{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 clamp(28px,4vw,48px);padding:0;list-style:none}
+.csx #csx-trust-work .tw-top li{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border:1px solid rgba(21,23,28,.16);border-radius:14px;background:rgba(255,255,255,.55);font:400 15px/1.4 var(--text);color:var(--ink)}
+.csx #csx-trust-work .tw-top b{font:800 22px/1 var(--display);color:var(--ink)}
+.csx #csx-trust-work .tw-top a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.csx #csx-trust-work .tw-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:0 0 clamp(28px,4vw,44px)}
+.csx #csx-trust-work blockquote{margin:0}
+.csx #csx-trust-work blockquote p{font:700 clamp(21px,2.2vw,28px)/1.25 var(--display);color:var(--ink);margin:0 0 14px;max-width:none}
+.csx #csx-trust-work cite{font:400 14px/1.45 var(--text);font-style:normal;color:var(--ink);display:block}
+.csx #csx-trust-work cite b{display:block;font-weight:700}
+.csx #csx-trust-work .tw-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.csx #csx-trust-work .tw-act span{font:400 15px/1.45 var(--text);color:var(--ink)}
+.csx #csx-cal-work{margin-top:28px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(21,23,28,.18)}
+.csx #csx-cal-work[hidden]{display:none}
+.csx #csx-cal-work iframe{display:block;width:100%;height:720px;border:0}
+.csx #csx-cal-work p{margin:0;padding:12px 18px;font:400 14px/1.4 var(--text);color:#15171C;background:#F3EFE7;max-width:none}
+.csx #csx-cal-work p a{color:#15171C}
+@media (max-width:760px){.csx #csx-trust-work .tw-q{grid-template-columns:minmax(0,1fr)}.csx #csx-cal-work iframe{height:980px}}
+</style>
+<div class="wrap">
+<p class="cue">What clients say</p>
+<h2 class="h2" id="csx-h-tw" style="margin-bottom:clamp(28px,4vw,48px)">Checked by the people who hired us.</h2>
+<ul class="tw-top">
+<li><b>5.0</b><span>on Clutch, from 2 verified reviews. <a href="https://clutch.co/profile/churchill-strategy">Read them</a></span></li>
+<li><b>2026</b><span>Edmonton Tourism Award for the Dragon Food Tour. <a href="#food-tour">See the case</a></span></li>
+<li><b>13</b><span>case studies, each naming the client and the number at the end</span></li>
+</ul>
+<div class="tw-q">
+<blockquote><p>“I was impressed with their promptness and creativity in handling our needs.”</p><cite><b>Joanna Wong</b>Director, Chinatown Transformation Collaborative · Website, social and event planning, 2024</cite></blockquote>
+<blockquote><p>“Churchill Strategy is committed to delivering high-quality work in a short amount of time.”</p><cite><b>Jennifer De Paz</b>Director of Digital Strategy &amp; Creative</cite></blockquote>
+</div>
+<div class="tw-act">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-proof" id="csx-tw-btn">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span>Proposal in 2 business days. Book by December 18 to hold a January start.</span>
+</div>
+<div hidden="" id="csx-cal-work"><p>Calendar not loading? <a href="https://calendly.com/churchillstrategy/20-minute-call">Open the booking page</a>.</p></div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("csx-tw-btn"),box=document.getElementById("csx-cal-work"); if(!btn||!box) return;
+  btn.setAttribute("aria-controls","csx-cal-work"); btn.setAttribute("aria-expanded","false");
+  btn.addEventListener("click",function(ev){
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button) return;
+    ev.preventDefault();
+    if(!box.querySelector("iframe")){var f=document.createElement("iframe");f.title="Book a 20-minute call with Churchill Strategy";f.src=btn.href+"&embed_domain="+encodeURIComponent(location.hostname)+"&embed_type=Inline";box.insertBefore(f,box.firstChild);}
+    box.hidden=false; btn.setAttribute("aria-expanded","true");
+    box.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"center"});
+  });
+})();
+</script>
+</section>
+<section aria-labelledby="csx-h-events" class="band ink part" id="csx-events">
+<div class="wrap rv">
+<p class="cue"><b>Part one</b> Eight events</p>
+<h2 class="h2" id="csx-h-events">Events, run end to end.</h2>
+<p class="lede">From a five-day international conference to a one-evening community town hall, each run from the first plan to the number at the end.</p>
+</div>
+</section>
+<article aria-labelledby="cs-h-conference" class="band case" id="conference">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">01</span>
+<p class="cue">Event · 2026 <span class="tag">Delivered</span></p>
+<h2 class="case-h" id="cs-h-conference">Running an international conference end to end</h2>
+<p class="client">Chinatown Transformation Collaborative and the University of Alberta · Edmonton, September <span class="nw">26 to 30,</span> 2026</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Attendees</dt><dd>350+</dd></div><div><dt>Speakers</dt><dd>70+</dd></div><div><dt>Universities</dt><dd>18</dd></div><div><dt>Hosts, funders, sponsors and partners</dt><dd>54</dd></div></dl>
+<p class="src">Source: the Chinatown Transformation Collaborative's recap</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Host an international conference on the future of Chinatowns across two Edmonton venues, with researchers from 18 universities in nine countries.</dd>
+<dt>What we did</dt><dd>We ran it end to end: venues, AV, catering and speaker logistics; the PheedLoop event website; the program, signage and badges; social media; and the wrap-up news release. We co-led the sponsor and partner outreach with the Chinatown Transformation Collaborative.</dd>
+<dt class="res">Result</dt><dd class="res">Five days, two venues, 350+ attendees and 70+ speakers, including a UNESCO representative from Paris. 22 research presentations, 18 universities from nine countries, and 54 hosts, funders, sponsors and partners.</dd>
+</dl>
+</div>
+<figure class="reel rv">
+<ul aria-label="International Chinatown Conference 2026 photos, scroll for more" tabindex="0">
+<li><img alt="A speaker presents on Chinatowns as cultural reservoirs at the 2026 International Chinatown Conference" decoding="async" height="1114" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/ac5cc8c3-ee35-4842-81c0-7f4852fd150b/Chinatown2026Conference-49.JPG?format=1000w" width="1400"/></li>
+<li><img alt="Delegates walk together outside during the 2026 International Chinatown Conference" decoding="async" height="1029" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/849fb1d2-9869-4cbe-b2be-3503763fe6c4/Chinatown2026Conference-41.JPG?format=1000w" width="1400"/></li>
+<li><img alt="A graphic recording wall during a session at the 2026 International Chinatown Conference" decoding="async" height="1169" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/0e0f0432-c5f4-420d-9de7-9eb5bba7dbc5/Chinatown2026Conference-48.JPG?format=1000w" width="1400"/></li>
+<li><img alt="A presenter speaks beside a slide of a 1912 or 1913 street scene of Jasper Avenue at the 2026 International Chinatown Conference" decoding="async" height="617" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/a2016f72-a6a4-425d-b8dc-2efcb7be79eb/Chinatown2026Conference-39.JPG?format=1000w" width="1400"/></li>
+<li><img alt="A five-person panel at the 2026 International Chinatown Conference" decoding="async" height="863" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/fc4bdc90-814e-44b8-b9b7-d2ff732c461b/Chinatown+conference-3.jpg?format=1000w" width="1400"/></li>
+<li><img alt="Delegates line up at a floor microphone during a session at the 2026 International Chinatown Conference" decoding="async" height="446" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/908cd4f6-37ec-4d94-be57-aedf566a9c46/Chinatown2026Conference-50.JPG?format=1000w" width="1400"/></li>
+</ul>
+<figcaption class="src"><span>Photo: <a href="https://www.instagram.com/larrywongphotography/" rel="noopener" target="_blank">Larry Wong Photography</a></span><span aria-hidden="true">Scroll for more →</span></figcaption>
+</figure>
+<p class="svc"><a class="link" href="/conference-desk">Conference planning for Alberta associations: The 2027 Conference Desk <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<aside aria-label="Book a call" class="band tint">
+<div class="wrap mid" style="padding-block:0">
+<p>Planning a spring 2027 conference? The 2027 Conference Desk runs it from venue hold to board report.</p>
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-case1">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+<article aria-labelledby="cs-h-saskatchewan" class="band case bone" id="saskatchewan">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">02</span>
+<p class="cue">Political event · 2024 <span class="tag">Fifth majority</span></p>
+<h2 class="case-h" id="cs-h-saskatchewan">Every announcement, Saskatchewan 2024</h2>
+<p class="client">Saskatchewan Party · 2024 Saskatchewan general election</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div class="w"><dt>Seats won by the party</dt><dd>34 of 61</dd></div><div><dt>Consecutive majority</dt><dd>5th</dd></div></dl>
+<p class="src">The party's result. Our role: digital strategy for announcements</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>In a provincial campaign, every announcement is live on the evening news. Each one had to look right, start on time and carry the day's message.</dd>
+<dt>What we did</dt><dd>Winston was Digital Strategist for every campaign announcement and the Saskatoon rally with Leader Scott Moe, and worked in the war room.</dd>
+<dt class="res">Result</dt><dd class="res">The Saskatchewan Party won a fifth consecutive majority, 34 of 61 seats.</dd>
+</dl>
+</div>
+<p class="svc"><a class="link" href="/rallies">Announcement and rally production, from $2,700 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-cpc" class="band case" id="cpc">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">03</span>
+<p class="cue">Political event · 2023 <span class="tag">In person</span></p>
+<h2 class="case-h" id="cs-h-cpc">Media team, CPC National Policy Convention 2023</h2>
+<p class="client">Conservative Party of Canada · 2023</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs one"><div><dt>Delegates</dt><dd>2,500+</dd></div></dl>
+</div>
+<dl class="beats rv">
+<dt>Role</dt><dd>Media team, hired as a contractor.</dd>
+<dt class="res">What it took</dt><dd class="res">We supported the party's media operation at a national convention, with 2,500+ delegates and media on site.</dd>
+</dl>
+<p class="src">Source: the party reported over 2,500 registrations (<a href="https://www.cbc.ca/lite/story/1.6961493" rel="noopener" target="_blank">CBC News</a>)</p>
+</div>
+<p class="svc"><a class="link" href="/public-relations">Event Communications and media relations, from $2,500/month + $2,300 set-up <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-lion-dance" class="band case bone" id="lion-dance">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">04</span>
+<p class="cue">Event · 2025 and 2026 <span class="tag">Free admission</span></p>
+<h2 class="case-h" id="cs-h-lion-dance">Bringing the Americas to Edmonton</h2>
+<p class="client">National Lion Dance Sports Championship (2025, 2026) and Pan American Lion Dance Championship (2026)</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Festival visitors, our count</dt><dd>8,500+</dd></div><div><dt>Days</dt><dd>3</dd></div><div><dt>Teams</dt><dd>30</dd></div><div><dt>Countries</dt><dd>5</dd></div></dl>
+<figure class="vid"><div class="vid-frame"><button aria-label="Edmonton Dragon Festival 2026, video montage. Plays from Facebook" class="vid-play" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F1HrFHMbYmR%2F&amp;show_text=false&amp;width=360" data-title="Edmonton Dragon Festival 2026, video montage" type="button"><span aria-hidden="true" class="vid-ico"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="vid-label">Edmonton Dragon Festival 2026, video montage</span><span class="src">Plays from Facebook</span></button></div>
+<figcaption class="src"><span>Video: <a href="https://www.instagram.com/emmabrownproduction/" rel="noopener" target="_blank">Emma Brown Productions</a></span> <a href="https://www.facebook.com/share/r/1HrFHMbYmR/">Watch on Facebook</a></figcaption></figure>
+<figure class="clip" style="margin:28px 0 0;max-width:460px;background:#FFFFFF;border:1px solid #D9D3C6;border-top:4px double #15171C;padding:22px 24px 20px;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(21,23,28,.10)"><p style="margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #15171C;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#15171C">In the paper</p><blockquote style="margin:0;padding:0;border:0"><p style="margin:0;font-size:19px;line-height:1.5;color:#15171C;text-align:justify;hyphens:auto">“Winston Pon, a 25-year veteran of the sport now turned promoter, said it’s a once-in-a-lifetime chance to host a competition like this in his hometown.”</p></blockquote><figcaption style="margin-top:14px;font-size:14px;line-height:1.4;color:#5F5A50"><a href="https://edmontonjournal.com/news/chinatown-lion-dance-championship-2026" rel="noopener" style="color:#7A5F35" target="_blank">Edmonton Journal</a>, August 21, 2026</figcaption></figure>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Stage an international sports championship for a traditional art form, with teams travelling from five countries over three days and a crowd to fill.</dd>
+<dt>What we did</dt><dd>We managed the event from venue to run of show, marketed it to fill the grounds, secured and managed sponsors, and worked with government and community partners. Led by Winston Pon, a Pan American Dragon and Lion Dance Judge for Canada, certified by the Canada Dragon and Lion Dance Sports Association.</dd>
+<dt class="res">Result</dt><dd class="res">At the 2026 Dragon Festival, 8,500+ visitors came over three days (our count) and 30 teams from Canada, the USA, Panama, Trinidad and Tobago, and Mexico competed.</dd>
+<dt>Visitor spending</dt><dd>By our estimate, visitors spent over $80,000 on flights and $45,000 on hotels and Airbnb stays.</dd>
+</dl>
+</div>
+<figure class="reel rv">
+<ul aria-label="2026 Lion Dance Championship photos, scroll for more" tabindex="0">
+<li><img alt="Lion dance teams and officials stand behind rows of colourful lion heads laid out on a gymnasium floor, with team flags behind them" decoding="async" height="564" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/3277967a-0be0-4d74-839f-fef830332cdc/IMG_0346.jpg?format=1000w" width="1000"/></li>
+<li><img alt="Dignitaries hold a ribbon in front of the outdoor stage, with lion dancers and team flags lined up behind them" decoding="async" height="563" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/f8b691f1-8b8a-41fb-8729-70c7abe36ca0/c9aaa84d-e8ea-4068-91d2-a16acee639a7.jpg?format=1000w" width="1000"/></li>
+<li><img alt="A seated crowd fills the grounds in front of the outdoor stage during the lion dance competition" decoding="async" height="749" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1c0e66e0-8945-4f1d-a826-e9db2280972c/IMG_0350.jpg?format=1000w" width="1000"/></li>
+</ul>
+<figcaption class="src"><span>National and Pan American Lion Dance Championships, Edmonton, 2026</span><span aria-hidden="true">Scroll for more →</span></figcaption>
+</figure>
+<section aria-labelledby="cs-h-news-lion" class="press rv" data-exclude="dragon boat" data-require="^(?=.*(lion|dragon festival))(?=.*(championship|festival|chinatown))" data-since="2026-08-23" data-topic="lion"><div class="press-top"><h3 class="press-h" id="cs-h-news-lion">In the news</h3><p class="press-note">8 stories on the championships and the Edmonton Dragon Festival.</p></div><p class="grp">2026 · Pan American Championship and Dragon Festival</p><ul class="pgrid"><li><a class="pc" href="https://www.cbc.ca/player/play/video/9.7316589" rel="noopener" target="_blank"><span class="pc-m">CBC News · Video · Aug 22</span><span class="pc-t">Lion dancing enters the realm of competitive sport</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/chinatown-lion-dance-championship-2026" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Aug 21</span><span class="pc-t">Chinatown a lion's den for dancing this weekend as <span class="nw">Pan-American</span> competition begins</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/lions-dragons-and-dancers-oh-my-chinatown-festival-celebrates-community-and-competition/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Aug 21</span><span class="pc-t">Lions, dragons and dancers, oh my! Chinatown festival celebrates community and competition</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/video/2026/08/21/international-lion-dance-competition-coming-to-edmontons-chinatown/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Video · Aug 21</span><span class="pc-t">International lion dance competition coming to Edmonton's Chinatown</span></a></li><li><a class="pc" href="https://edifyedmonton.com/culture/performing-arts/edmonton-hosts-pan-american-lion-dance-championship-for-the-first-time/" rel="noopener" target="_blank"><span class="pc-m">Edify Edmonton · Magazine · Aug 19</span><span class="pc-t">Edmonton Hosts Pan American Lion Dance Championship</span></a></li><li><a class="pc" href="https://curiocity.com/edmonton-dragon-festival-2026/" rel="noopener" target="_blank"><span class="pc-m">Curiocity · Online · Jul 31</span><span class="pc-t">This Edmonton festival offers three days of lion dances, Asian cuisine, and local vendors</span></a></li></ul><p class="grp">2025 · National Championship debut</p><ul class="pgrid"><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/spectacular-death-defying-lion-dance-championship-makes-debut-in-edmonton/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Aug 26, 2025</span><span class="pc-t">‘Spectacular, <span class="nw">death-defying’:</span> Lion Dance championship makes debut in Edmonton</span></a></li><li><a class="pc" href="https://curiocity.com/dragon-festival-edmonton-alberta/" rel="noopener" target="_blank"><span class="pc-m">Curiocity · Online · Jul 23, 2025</span><span class="pc-t">This Edmonton festival celebrates Asian heritage with 10 days of festivities</span></a></li></ul><div class="live" hidden=""><p class="grp">Latest coverage <span class="auto">updated automatically</span></p><ul aria-live="polite" class="pgrid live-list"></ul></div></section>
+<p class="svc"><a class="link" href="/event-production">Event planning and production in Edmonton <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<aside aria-label="Book a 20-minute call" class="band tint">
+<div class="wrap mid" style="padding-block:0">
+<p>Planning something like this?</p>
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-case4">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+<article aria-labelledby="cs-h-food-tour" class="band case" id="food-tour">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">05</span>
+<p class="cue">Event · 2024 to 2026 <span class="tag">Award winner</span></p>
+<h2 class="case-h" id="cs-h-food-tour">The food tour that won the Chinatown Transformation Collaborative a tourism award</h2>
+<p class="client">Chinatown Transformation Collaborative, Edmonton</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Launched in May</dt><dd>2024</dd></div><div><dt>Edmonton Tourism Award</dt><dd>2026</dd></div><div><dt>Edmonton Tourism Awards finalist</dt><dd>2025</dd></div><div><dt>Participants, 2025 season</dt><dd>1,064</dd></div><div><dt>Tours, 2025</dt><dd>73</dd></div><div><dt>Workshops, 2025</dt><dd>11</dd></div></dl><p style="margin:10px 0 0;font-size:13px;line-height:1.4;color:#5F5A50">2025 figures: <a href="https://edmontontourismawards.com/finalists-2026/" rel="noopener" style="color:#7A5F35" target="_blank">Edmonton Tourism Awards, 2026 finalists</a>.</p>
+<figure style="margin:24px 0 0"><img alt="Edmonton Tourism Awards 2026 banner: Winner, Culinary Tourism Award" decoding="async" height="96" loading="lazy" src="https://images.squarespace-cdn.com/content/v1/69d2b4be3d74fb0bfc7917f3/10cdc42e-55e4-4a82-bcc5-cf3623a26ed7/EDMH+ETA+2026+Email+Winner+Culinary+Tourism.jpg?format=1000w" style="display:block;width:100%;max-width:600px;height:auto;border-radius:10px" width="600"/></figure>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Give people a reason to come to Edmonton's Chinatown, spend money with its restaurants and shops, and come back.</dd>
+<dt>What we did</dt><dd>We curated the Dragon Food Tour series, a guided walk through Chinatown's food and culture, and launched it in May 2024.</dd>
+<dt class="res">Result</dt><dd class="res">The series won the Chinatown Transformation Collaborative the culinary tourism award at the 2026 Edmonton Tourism Awards on June 5, 2026.</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-food" class="press rv" data-exclude="" data-since="2026-10-15" data-topic="food"><div class="press-top"><h3 class="press-h" id="cs-h-news-food">In the news</h3><p class="press-note">17 stories, recommendations and listings that feature the Dragon Food Tour.</p></div><p class="grp">The award · Edmonton Tourism Awards 2026</p><ul class="pgrid"><li><a class="pc" href="https://edmontontourismawards.com/finalists-2026/" rel="noopener" target="_blank"><span class="pc-m">Edmonton Tourism Awards · Online · 2026</span><span class="pc-t">Finalists 2026: Culinary Tourism Award</span><span class="pc-a">Lists the Dragon Food Tour as a finalist and counts 1,064 participants across 73 tours and 11 workshops in 2025.</span></a></li><li><a class="pc" href="https://edmontontourismawards.com/finalist-2025/" rel="noopener" target="_blank"><span class="pc-m">Edmonton Tourism Awards · Online · 2025</span><span class="pc-t">2025 Finalists</span><span class="pc-a">Lists Chase the Dragon: Chinatown Dragon Food Tours among the 2025 finalists.</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/roundups/business/2026/06/12" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Newsletter · Jun 12</span><span class="pc-t">Business Roundup - June 12, 2026</span><span class="pc-a">Names the Dragon Food Tour among the 12 Edmonton Tourism Award honourees.</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/06/09" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Newsletter · Jun 9</span><span class="pc-t">Food Roundup - June 9, 2026</span><span class="pc-a">Reports the series won the Culinary Tourism Award on June 5.</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/04/14" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Newsletter · Apr 14</span><span class="pc-t">Food Roundup - April 14, 2026</span><span class="pc-a">Names Dragon Food Tours a Culinary Tourism Award finalist.</span></a></li></ul><p class="grp">Recommended by</p><ul class="pgrid"><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/08/18" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Newsletter · Aug 18</span><span class="pc-t">Food Roundup - Aug. 18, 2026</span><span class="pc-a">Recommends the Dragon Food Tours among summer food tours.</span></a></li><li><a class="pc" href="https://www.ualberta.ca/en/youalberta/2026/06/cheap-eats-to-fuel-your-summer-in-edmonton.html" rel="noopener" target="_blank"><span class="pc-m">University of Alberta · YouAlberta · Online · Jul 2</span><span class="pc-t">Cheap eats to fuel your summer in Edmonton</span><span class="pc-a">Picks the Dragon Food Tours for eating well on a budget.</span></a></li><li><a class="pc" href="https://www.todocanada.ca/fathers-day-weekend-edmonton/" rel="noopener" target="_blank"><span class="pc-m">To Do Canada · Online · Jun 9</span><span class="pc-t">Things to Do to Celebrate 2026 Father’s Day in Edmonton</span><span class="pc-a">Suggests the Dragon Food Tour for Father’s Day.</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/things-to-do-in-edmonton-labour-day-long-weekend/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Aug 29, 2025</span><span class="pc-t">Things to do in Edmonton Labour Day long weekend</span><span class="pc-a">Includes the Dragon Food Tour in its <span class="nw">long-weekend</span> picks.</span></a></li><li><a class="pc" href="https://dailyhive.com/edmonton/edmonton-food-tours" rel="noopener" target="_blank"><span class="pc-m">Daily Hive · Online · Jul 10, 2025</span><span class="pc-t">Savour the city: Edmonton food tours you need to try</span><span class="pc-a">Features the Chinatown Dragon Food Tours among Edmonton food tours to try.</span></a></li></ul><details><summary>Event listings · 7</summary><ul class="pgrid"><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/08/11" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Listing · Aug 11</span><span class="pc-t">Food Roundup - Aug. 11, 2026</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://www.todocanada.ca/Heritage-Day-Long-Weekend-Activities-Edmonton/" rel="noopener" target="_blank"><span class="pc-m">To Do Canada · Listing · Jul 26</span><span class="pc-t">Heritage Day – 2026 August Long Weekend Activities &amp; Festivals in Edmonton</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://www.todocanada.ca/things-edmonton-august/" rel="noopener" target="_blank"><span class="pc-m">To Do Canada · Listing · Jul 15</span><span class="pc-t">Things to Do in Edmonton in August</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/05/26" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Listing · May 26</span><span class="pc-t">Food Roundup - May 26, 2026</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/roundups/food/2026/05/12" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Listing · May 12</span><span class="pc-t">Food Roundup - May 12, 2026</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://www.todocanada.ca/Victoria-Day-Weekend-Activities-in-Edmonton/" rel="noopener" target="_blank"><span class="pc-m">To Do Canada · Listing · May 6</span><span class="pc-t">Victoria Day/ May Long Weekend Activities in Edmonton – 2026</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li><li><a class="pc" href="https://www.todocanada.ca/things-edmonton-may/" rel="noopener" target="_blank"><span class="pc-m">To Do Canada · Listing · Apr 26</span><span class="pc-t">Things to Do in Edmonton in May</span><span class="pc-a">Lists Dragon Food Tour dates.</span></a></li></ul></details><div class="live" hidden=""><p class="grp">Latest coverage <span class="auto">updated automatically</span></p><ul aria-live="polite" class="pgrid live-list"></ul></div></section>
+<p class="svc"><a class="link" href="/event-production">Event planning and production in Edmonton <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-ctc" class="band case bone" id="ctc">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">06</span>
+<p class="cue">Event and digital · 2024 <span class="tag">Doubled</span></p>
+<h2 class="case-h" id="cs-h-ctc">More than doubling engagement for the Chinatown Transformation Collaborative</h2>
+<p class="client">The Chinatown Transformation Collaborative (nonprofit) · January to August 2024</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Engagement</dt><dd>2×+</dd></div><div><dt>Volunteer sign-ups</dt><dd>2×+</dd></div></dl>
+<p class="src">Source: the client's verified Clutch review</p>
+</div>
+<div class="rv">
+<dl class="beats">
+<dt>Challenge</dt><dd>A nonprofit that needed more people online, more volunteers signing up, and a bigger turnout for its events.</dd>
+<dt>What we did</dt><dd>We refreshed the website, ran social media marketing, and planned the events.</dd>
+<dt class="res">Result</dt><dd class="res">Online engagement and volunteer sign-ups more than doubled, and event attendance beat expectations.</dd>
+</dl>
+<figure class="quote"><blockquote><p>“I was impressed with their promptness and creativity in handling our needs.”</p></blockquote><figcaption>Joanna Wong, Director, Chinatown Transformation Collaborative</figcaption></figure>
+</div>
+</div>
+<p class="svc"><a class="link" href="/services#events">Event production services and starting prices <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-safety-townhall" class="band case" id="safety-townhall">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">07</span>
+<p class="cue">Community event · 2026 <span class="tag">About 200 came</span></p>
+<h2 class="case-h" id="cs-h-safety-townhall">A community town hall on safety in Chinatown</h2>
+<p class="client">Edmonton Chinatown Safety Council · Community Town Hall · Edmonton, October 8, 2026</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>People in the room, about</dt><dd>200</dd></div><div><dt>Briefings built</dt><dd>2</dd></div></dl>
+<p class="src">Count reported live from the room by Edmonton Journal columnist Keith Gerein</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Give Chinatown residents, business owners and community groups one evening to hear the facts on safety in the neighbourhood and speak, in a room where every speaker could be heard.</dd>
+<dt>What we did</dt><dd>We ran the audio and tech on the night, from 5:30 to 9 p.m. Before it, we built two briefings: one for Chinatown's convenience stores and pharmacies, and a map of the social agencies that serve the area with a gap analysis. We also resized the town hall ad for a half page in the Edmonton Chinese Journal.</dd>
+<dt class="res">Result</dt><dd class="res">About 200 people came, as reported live from the room by Edmonton Journal columnist Keith Gerein.</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-safety" class="press rv" data-exclude="\b(UCP|NDP)\b" data-require="chinatown" data-since="2026-10-10" data-topic="safety"><div class="press-top"><h3 class="press-h" id="cs-h-news-safety">In the news</h3><p class="press-note">43 stories on the town hall and the issue it was called on.</p></div><p class="grp">The town hall · October 8 and 9</p><ul class="pgrid"><li><a class="pc" href="https://edmontonjournal.com/news/crime/big-trouble-in-little-china" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Oct 9</span><span class="pc-t">Chinatown feels snubbed by province, feds over detainee <span class="nw">drop-off</span> issue</span></a></li><li><a class="pc" href="https://globalnews.ca/video/12098119/chinatown-community-wants-provincial-updates-on-solutions-to-drop-offs-in-edmontons-inner-city/" rel="noopener" target="_blank"><span class="pc-m">Global News · TV · Oct 9</span><span class="pc-t">Chinatown community wants provincial updates on solutions to <span class="nw">drop-offs</span> in Edmonton's inner city</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/edmonton-chinatown-ndp-detainee-dropoffs-9.7376986" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Oct 9</span><span class="pc-t">Community leaders want more communication from province on issue of detainee <span class="nw">drop-offs</span> in Edmonton's Chinatown</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=v6JwCS5wdng" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Oct 9</span><span class="pc-t">Hundreds attend Chinatown meeting in Edmonton about social disorder</span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/2026/10/08/edmonton-chinatown-prisoner-drop-offs-townhall/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Oct 8</span><span class="pc-t">A warm handoff: Edmonton Chinatown hunts for solutions after prisoner <span class="nw">drop-offs,</span> disorder</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=Pl9JBFfwgvc" rel="noopener" target="_blank"><span class="pc-m">CityNews · YouTube · Video · Oct 8</span><span class="pc-t">A warm handoff: Edmonton Chinatown seeks solutions after prisoner <span class="nw">drop-offs,</span> disorder</span></a></li></ul><details><summary>Earlier coverage · September 9 to October 7 · 37 stories</summary><ul class="pgrid"><li><a class="pc" href="https://edmontonjournal.com/news/edmonton-police-chief-video-detainee-drop-off-chinatown" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Oct 7</span><span class="pc-t">'Not the desirable outcome': Edmonton police chief responds to new video of detainee <span class="nw">drop-off</span> in Chinatown</span></a></li><li><a class="pc" href="https://www.culturealberta.com/articles/edmonton-chinatown-detainee-drop-offs-were-human-error-alberta-minister-says-the-city-says-it-keeps" rel="noopener" target="_blank"><span class="pc-m">Culture Alberta · Independent · Sep 28</span><span class="pc-t">Edmonton Chinatown Detainee <span class="nw">Drop-Offs</span> Were "Human Error," Alberta Minister Says. The City Says It Keeps Happening.</span></a></li><li><a class="pc" href="https://calgaryjournal.ca/2026/09/27/alberta-minister-says-human-error-saw-detainees-dropped-off-in-edmonton-streets/" rel="noopener" target="_blank"><span class="pc-m">Calgary Journal · The Canadian Press · Online · Sep 27</span><span class="pc-t">Alberta minister says 'human error' saw detainees dropped off in Edmonton streets</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/mike-ellis-public-safety-minister-downtown-release-inmate-dropoff-edmonton-9.7359332" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Sep 25</span><span class="pc-t">Alberta public safety minister says inmate releases to city streets aren't a common occurrence</span></a></li><li><a class="pc" href="https://globalnews.ca/news/12073770/mike-ellis-central-edmonton-inmate-drop-offs/" rel="noopener" target="_blank"><span class="pc-m">Global News · The Canadian Press · Online · Sep 25</span><span class="pc-t">'Human error' saw detainees dropped off in Edmonton streets: Alberta safety minister</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/alberta-minister-says-human-error-saw-detainees-dropped-off-in-edmonton-streets/" rel="noopener" target="_blank"><span class="pc-m">CTV News · The Canadian Press · Online · Sep 25</span><span class="pc-t">Alberta minister says 'human error' saw detainees dropped off in Edmonton streets</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/politics/it-was-human-error-public-safety-minister-outraged-over-chinatown-inmate-drop-offs" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Sep 25</span><span class="pc-t">'It was human error': Public safety minister outraged over Chinatown inmate <span class="nw">drop-offs</span></span></a></li><li><a class="pc" href="https://www.westernstandard.news/alberta/alberta-public-safety-minister-says-former-inmates-dropped-in-edmontons-chinatown-was-human-error/77351" rel="noopener" target="_blank"><span class="pc-m">Western Standard · Independent · Sep 25</span><span class="pc-t">Alberta public safety minister says former inmates dropped in Edmonton's Chinatown was 'human error'</span></a></li><li><a class="pc" href="https://www.narcity.com/edmonton/alberta-minister-prisoner-drop-offs-human-error" rel="noopener" target="_blank"><span class="pc-m">Narcity · The Canadian Press · Online · Sep 25</span><span class="pc-t">Alberta minister says 'human error' saw detainees dropped off in Edmonton streets</span></a></li><li><a class="pc" href="https://www.castanet.net/news/Alberta/632484/Alberta-minister-says-human-error-saw-detainees-dropped-off-in-Edmonton-streets" rel="noopener" target="_blank"><span class="pc-m">Castanet · The Canadian Press · Online · Sep 25</span><span class="pc-t">Alberta minister says 'human error' saw detainees dropped off in Edmonton streets</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/recovery-group-working-to-provide-supports-for-inmates-released-from-custody/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Sep 21</span><span class="pc-t">Recovery group working to provide supports for inmates released from custody</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=lOnkQ0y-4tw" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 21</span><span class="pc-t">Former inmate, addict offers solutions for Edmonton's prisoner <span class="nw">drop-off</span> issue</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=AT6PRUvE8-o" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 19</span><span class="pc-t">Knack talks snow clearing, Chinatown <span class="nw">drop-offs,</span> predecessor criticism</span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/2026/09/18/edmonton-police-chief-calls-for-better-handoff-in-chinatown-with-detainee-drop-offs/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Sep 18</span><span class="pc-t">Edmonton Police Chief calls for better handoff in Chinatown with detainee drop offs</span></a></li><li><a class="pc" href="https://www.singtao.ca/7631126/2026-09-18/news-%E6%84%9B%E6%B0%91%E9%A0%93%E8%8F%AF%E5%9F%A0%E6%B7%AA%E7%82%BA%E3%80%8C%E9%87%8B%E5%9B%9A%E6%A3%84%E7%BD%AE%E5%A0%B4%E3%80%8D%E3%80%80%E8%AD%A6%E5%AF%9F%E5%B1%80%E9%95%B7%E6%89%BF%E8%AA%8D%E4%BA%A4%E6%8E%A5%E5%AD%98%E5%9C%A8%E5%95%8F%E9%A1%8C/" rel="noopener" target="_blank"><span class="pc-m">Sing Tao Canada 星島加拿大 · Online · Sep 18</span><span class="pc-t" lang="zh-Hant">愛民頓華埠淪為「釋囚棄置場」　警察局長承認交接存在問題</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/edmonton-police-chief-chinatown-drop-offs-9.7348988" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Sep 17</span><span class="pc-t">Edmonton police chief responds to Chinatown detainee <span class="nw">drop-offs,</span> calls for changes</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=Uqrs2oJQMAI" rel="noopener" target="_blank"><span class="pc-m">CityNews · YouTube · Video · Sep 17</span><span class="pc-t">Edmonton Police Chief calls for better handoff in Chinatown with detainee drop offs</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/video/2026/09/16/knack-talks-snow-clearing-chinatown-drop-offs-predecessor-criticism/" rel="noopener" target="_blank"><span class="pc-m">CTV Your Morning · TV · Sep 16</span><span class="pc-t">Knack talks snow clearing, Chinatown <span class="nw">drop-offs,</span> predecessor criticism</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=Cy3HN7nVcvQ" rel="noopener" target="_blank"><span class="pc-m">Global News · YouTube · Video · Sep 15</span><span class="pc-t">Calls for changes over Chinatown inmate dropoffs in Edmonton</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=4ObaiKpqZLc" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 15</span><span class="pc-t">Calls for support for recently released inmates grow / CTV News Edmonton at Five, Sept. 15</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=rTpOcx4FTME" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 15</span><span class="pc-t">More calls for support for newly released inmates</span></a></li><li><a class="pc" href="https://globalnews.ca/news/12058135/edmonton-chinatown-detainees-release-correctional-services/" rel="noopener" target="_blank"><span class="pc-m">Global News · Online · Sep 14</span><span class="pc-t">Detainee releases raise concerns over Chinatown being used as a 'dumping ground'</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/edmonton-chinatown-detainee-van-mayor-9.7343900" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Sep 14</span><span class="pc-t">Edmonton mayor calls for province to address release protocols after detainees dropped off in Chinatown</span></a></li><li><a class="pc" href="https://ca.news.yahoo.com/video-detainees-released-edmontons-chinatown-003000340.html" rel="noopener" target="_blank"><span class="pc-m">CBC News · TV · Sep 14</span><span class="pc-t">New video of detainees released in Edmonton's Chinatown renews calls for action</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/city-calls-on-province-for-funding-more-services-to-address-chinatown-prisoner-drop-offs/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Sep 14</span><span class="pc-t">City calls on province for funding, more services to address Chinatown prisoner <span class="nw">drop-offs</span></span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/2026/09/14/concerns-detainees-released-edmonton-chinatown/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Sep 14</span><span class="pc-t">'A dumping ground': Concerns raised after former inmates released in Edmonton's Chinatown</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/local-news/city-calls-for-provincial-reintegration-co-ordination-framework-after-video-surfaces-showing-inmates-dropped-off-in-chinatown-late-friday" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Sep 14</span><span class="pc-t">'Sounding the alarm': Edmonton mayor, councillor calling for provincial plan after video surfaces showing inmates dropped off in Chinatown</span></a></li><li><a class="pc" href="https://globalnews.ca/video/12060354/global-news-hour-at-6-edmonton-sept-14" rel="noopener" target="_blank"><span class="pc-m">Global News Hour at 6 · TV · Sep 14</span><span class="pc-t">Global News Hour at 6 Edmonton: Sept. 14</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=Rxygclajsq8" rel="noopener" target="_blank"><span class="pc-m">CBC News Alberta · YouTube · Video · Sep 14</span><span class="pc-t">New video of detainees released in Edmonton's Chinatown renews calls for action</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=RtcaBAqRZx8" rel="noopener" target="_blank"><span class="pc-m">CityNews · YouTube · Video · Sep 14</span><span class="pc-t">Community members sounding safety alarm after former detainees released in Edmonton’s Chinatown</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=uQM0z4MVSS8" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 14</span><span class="pc-t">Videos show inmates being dropped off in Edmonton / CTV News Edmonton at Five, Sept. 14</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=hdONOygLtJY" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 14</span><span class="pc-t">Videos of inmates being dropped off in Edmonton lead to calls for more support</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=WJmCqOyPIWE" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Sep 14</span><span class="pc-t">Videos show inmates being dropped off on Edmonton streets, mayor calls for more support</span></a></li><li><a class="pc" href="https://edmonton.taproot.news/briefs/2026/09/10/headlines-sept-10-2026" rel="noopener" target="_blank"><span class="pc-m">Taproot Edmonton · Independent · Sep 10</span><span class="pc-t">Headlines: Sept. 10, 2026</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/alberta-chinatown-corrections-release-9.7337497" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Sep 9</span><span class="pc-t">Release of detainee into Chinatown parking lot prompts anger, calls for reform in Edmonton</span></a></li><li><a class="pc" href="https://ici.radio-canada.ca/nouvelle/2282089/prison-chinatown-edmonton-controverse" rel="noopener" target="_blank"><span class="pc-m"><span class="nw">Radio-Canada</span> · Online · Sep 9</span><span class="pc-t" lang="fr">Controverse après une remise en liberté sur un terrain privé à Edmonton</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=vQUy92X02Tw" rel="noopener" target="_blank"><span class="pc-m">CBC News: The National · YouTube · Video · Sep 9</span><span class="pc-t">Alarm in Edmonton after Alberta corrections van drops man in Chinatown</span></a></li></ul></details><div class="live" hidden=""><p class="grp">Latest coverage <span class="auto">updated automatically</span></p><ul aria-live="polite" class="pgrid live-list"></ul></div></section>
+<p class="svc"><a class="link" href="/event-day-support">Event Day Support, $1,900 for the first day <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+<p class="svc"><a class="link" href="/town-hall">Town Hall and Public Meeting Production, from $2,700 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-bia-agm" class="band case" id="bia-agm">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">08</span>
+<p class="cue">Annual general meeting · 2026 <span class="tag">3 languages</span></p>
+<h2 class="case-h" id="cs-h-bia-agm">A 25th AGM every member could read in their own language</h2>
+<p class="client">Chinatown &amp; Area BIA · 25th Annual General Meeting · Dynasty Century Palace, Edmonton, November 4, 2026</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Languages on every page</dt><dd>3</dd></div><div><dt>Pieces, one producer</dt><dd>4</dd></div><div><dt>2027 goals voted in the room</dt><dd>3</dd></div></dl>
+<p class="src">English, <span lang="zh">中文</span> and <span lang="vi">Tiếng Việt</span>: annual report, governance manual, voting cards and the night itself</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Give the BIA's member businesses a 25th AGM they could follow in English, Chinese or Vietnamese: the year in plain language, a governance manual the board could adopt, and a vote every member business could cast.</dd>
+<dt>What we did</dt><dd>We wrote and designed the 2025–2026 annual report, trilingual on every page: 3,500+ visitors at Lunar New Year, 920 needles and 301 bags of garbage picked up, $302,297 in for 2025 and a $282,069 budget for 2027. We built the Governance Manual 2026, version 3.0, in seven parts, and bound it into the AGM book. We printed YES/NO voting cards, one per member business, and ran the night: agenda, stage deck, speakers and timing, with the deck following the book page for page.</dd>
+<dt class="res">Result</dt><dd class="res">On November 4, members, partners, the City and police filled the room, and members voted on three goals for 2027 with the cards in hand.</dd>
+</dl>
+</div>
+<figure class="reel rv">
+<ul aria-label="Chinatown &amp; Area BIA AGM photos" tabindex="0">
+<li class="ctbia-agm-book"><img alt="Cover of the Chinatown and Area Business Association Annual Report 2025 to 2026, in English, Chinese and Vietnamese" decoding="async" height="1100" loading="lazy" referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/d/13P-CpuFN_LNmVJmkDMSrj3Kl-4WKN-gF=w1000" width="850"/></li>
+<li class="ctbia-agm-book"><img alt="The amended agenda page for the 25th Annual General Meeting, listing each item, who leads it and what members do" decoding="async" height="1100" loading="lazy" referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/d/1QGxjLl_RuZ9oYyN61pbNvO734p7SZ4QU=w1000" width="850"/></li>
+<li class="ctbia-agm-book"><img alt="The Our year in review page from the annual report, with visitor counts and 2026 highlights" decoding="async" height="1100" loading="lazy" referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/d/1EQfgw3BVUmIAU2EsjKpkILv9dmemOaIp=w1000" width="850"/></li>
+<li class="ctbia-agm-book"><img alt="The Our 2026 events page from the annual report, with dates, posters and photos from the year" decoding="async" height="1100" loading="lazy" referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/d/1Ofaoqin7VBLl6PuH2aDU6ugYfQK_aR9t=w1000" width="850"/></li>
+<li><img alt="Members at round banquet tables at Dynasty Century Palace as a message from Karl Miu plays on the stage screen" decoding="async" height="751" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/eeb8ed3d-58f7-405e-9435-3c7833957e6f/ad363171-2482-4671-88d1-8a8cd0bf5f13.jpg?format=1000w" width="1000"/></li>
+<li><img alt="Members, partners and police at the tables, with the Annual Report 2025–2026 on the stage screen" decoding="async" height="751" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/e8244e78-e201-4c22-af9f-ff3389112d48/379c0bfc-51dd-4668-ba4d-d9e68df56f4b.jpg?format=1000w" width="1000"/></li>
+<li><img alt="Edmonton police officers and members at a table as the stage deck walks through the governing document" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/056af7c8-daf2-48d6-a8b9-e48a3607eba8/fb3c8b6b-2afd-4cec-a099-c138c90726e6.jpg?format=1000w" width="750"/></li>
+<li><img alt="YES and NO voting cards printed for each member business at the Chinatown &amp; Area BIA 25th AGM" decoding="async" height="443" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/a6979f59-6e04-47f9-857b-08f007d111b1/chinatown-bia-agm-voting-cards.webp" width="480"/></li>
+</ul>
+</figure>
+<p class="svc"><a class="link" href="/agm">AGM Production, $3,700 per AGM <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+<p class="svc"><a class="link" href="/agm-guide-alberta">Free guide: how to run an AGM in Alberta <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<section aria-labelledby="cs-h-ch2" class="band plum part" id="csx-campaigns">
+<div class="wrap rv">
+<p class="cue"><b>Part two</b> Campaigns</p>
+<h2 class="h2" id="cs-h-ch2">From a nomination race <em>to a flipped federal seat.</em></h2>
+</div>
+</section>
+<article aria-labelledby="cs-h-griesbach" class="band case" id="griesbach">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">09</span>
+<p class="cue">Campaign · 2025 <span class="tag">Seat flipped</span></p>
+<h2 class="case-h" id="cs-h-griesbach">Flipping Edmonton Griesbach</h2>
+<p class="client">Kerry Diotte, Conservative candidate · 2025 federal election</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Margin</dt><dd>5,539</dd></div><div><dt>Vote share</dt><dd>45.5%</dd></div><div><dt>Votes</dt><dd>22,256</dd></div></dl>
+<p class="src">Source: Elections Canada results</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>Edmonton Griesbach had been held by the NDP since 2021. Winning it back meant persuading swing voters and turning out the base.</dd>
+<dt>What we did</dt><dd>We led the campaign strategy and messaging, built the brand and digital campaign, produced and managed signs and print, and ran the war room and get-out-the-vote operation.</dd>
+<dt class="res">Result</dt><dd class="res">Diotte won with 22,256 votes (45.5%) against 34.1% for the incumbent, a <span class="nw">5,539-vote</span> margin and a Conservative gain.</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-diotte" class="press rv" data-exclude="" data-require="^(?=.*diotte)(?=.*(elect|win|won|riding|griesbach|campaign|vote))" data-since="2025-05-01" data-topic="diotte"><div class="press-top"><h3 class="press-h" id="cs-h-news-diotte">In the news</h3><p class="press-note">10 stories on the Edmonton Griesbach race and the win.</p></div><p class="grp">Election night and after · April 28 to 30, 2025</p><ul class="pgrid"><li><a class="pc" href="https://edmontonjournal.com/news/local-news/live-albertans-vote-in-2025-federal-election" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Live blog · Apr 28, 2025</span><span class="pc-t">Recap: Liberals hold Edmonton Centre, Conservatives pick up Griesbach, rural sweep for Tories</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/politics/election-2025-edmonton-griesbach-kerry-diotte-blake-desjarlais" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Apr 29, 2025</span><span class="pc-t">Election 2025: Edmonton Griesbach returns to Conservative fold as Kerry Diotte beats Blake Desjarlais</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/video/2025/04/29/kerry-diotte-speaks-after-election-win/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Video · Apr 29, 2025</span><span class="pc-t">Kerry Diotte speaks after election win</span></a></li><li><a class="pc" href="https://www.youtube.com/watch?v=zgmsbW85nzY" rel="noopener" target="_blank"><span class="pc-m">CTV News · YouTube · Video · Apr 2025</span><span class="pc-t">Diotte unseats incumbent in Edmonton Griesbach</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/alberta-s-blue-wave-has-conservatives-projected-to-win-nearly-every-seat-in-edmonton-1.7520836" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Apr 29, 2025</span><span class="pc-t">Alberta's blue wave has Conservatives projected to win nearly every seat in Edmonton</span></a></li><li><a class="pc" href="https://globalnews.ca/news/11154507/canada-election-2025-alberta-results/" rel="noopener" target="_blank"><span class="pc-m">Global News · Online · Apr 29, 2025</span><span class="pc-t">Conservatives dominate Alberta in federal election, few wins for Liberals and NDP</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/edmonton-conservative-ridings-win-1.7522287" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Apr 30, 2025</span><span class="pc-t">Edmonton voters wanted change, action on affordability, Conservative candidates say</span></a></li><li><a class="pc" href="https://globalnews.ca/news/11130628/canada-election-2025-results-edmonton-griesbach/" rel="noopener" target="_blank"><span class="pc-m">Global News · Results · Apr 22, 2025</span><span class="pc-t">Canada election 2025 results: Edmonton Griesbach</span></a></li></ul><p class="grp">The campaign</p><ul class="pgrid"><li><a class="pc" href="https://edmontonjournal.com/news/national/federal_election/edmonton-griesbach-candidates-election-2025-blake-desjarlais-kerry-diotte" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Apr 11, 2025</span><span class="pc-t">Edmonton Griesbach: <span class="nw">much-anticipated</span> <span class="nw">Desjarlais-Diotte</span> rematch a bellwether for NDP's 'blue to orange' hopes</span></a></li><li><a class="pc" href="https://www.nationalobserver.com/2025/04/24/news/federal-election-2025-ndp-edmonton" rel="noopener" target="_blank"><span class="pc-m">Canada's National Observer · Online · Apr 24, 2025</span><span class="pc-t">In Edmonton Griesbach, the NDP incumbent hopes to hold on</span></a></li></ul><div class="live" hidden=""><p class="grp">Latest coverage <span class="auto">updated automatically</span></p><ul aria-live="polite" class="pgrid live-list"></ul></div></section>
+<p class="svc"><a class="link" href="/political-campaigns">Political campaign management <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-sipiwiyiniwak" class="band case bone" id="sipiwiyiniwak">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">10</span>
+<p class="cue">Campaign · 2025 <span class="tag">Recount win</span></p>
+<h2 class="case-h" id="cs-h-sipiwiyiniwak">Winning sipiwiyiniwak on a recount</h2>
+<p class="client">Thu Parmar, City Council candidate, Ward sipiwiyiniwak · 2025 Edmonton municipal election</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Vote share</dt><dd>30%</dd></div><div><dt>Behind on first count</dt><dd>6 votes</dd></div></dl>
+<p class="src">Source: City of Edmonton results</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>A crowded ward race. The first count on election night showed Parmar six votes behind.</dd>
+<dt>What we did</dt><dd>We led the strategy and messaging, built the brand and digital campaign, managed signs and print, and ran the war room and voter contact through election day and the recount.</dd>
+<dt class="res">Result</dt><dd class="res">After the recount, Parmar won the ward with 30% of the vote.</dd>
+<dt>More campaigns</dt><dd><a href="#whitemud">Dr. Raj Sherman's winning 2023 United Conservative Party nomination for <span class="nw">Edmonton-Whitemud</span></a>. Campaign director for <a href="#jaffer">Rahim Jaffer's “For All of Edmonton” mayoral campaign</a>, 2025.</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-parmar" class="press rv" data-exclude="" data-require="parmar|sipiwiyiniwak" data-since="2026-01-06" data-topic="parmar"><div class="press-top"><h3 class="press-h" id="cs-h-news-parmar">In the news</h3><p class="press-note">11 stories on the recount and the win.</p></div><p class="grp">The recount · October 20 to 25, 2025</p><ul class="pgrid"><li><a class="pc" href="https://edmontonjournal.com/news/local-news/edmonton-election-2025-live-updates" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Live blog · Oct 20, 2025</span><span class="pc-t">Edmonton Election 2025: Recount in Ward sipiwiyiniwak | Edmonton Elections finds unconfirmed ballots</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/edmonton-elections-calls-recount-in-ward-sipiwiyiniwak" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Oct 22, 2025</span><span class="pc-t">'Going into overtime': Parmar wins after Edmonton Elections calls recount in Ward sipiwiyiniwak</span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/2025/10/22/preliminary-recount-called-ward-sipiwiyiniwak/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Oct 22, 2025</span><span class="pc-t">Ward sipiwiyiniwak race flips following Edmonton Elections recount</span></a></li><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/edmonton-elections-metis-pihesiwin-and-ipiihkoohkanipiaohtsi-9.6949080" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Oct 22, 2025</span><span class="pc-t">Ward councillor race flips after Edmonton Elections recount</span></a></li><li><a class="pc" href="https://globalnews.ca/news/11489586/edmonton-elections-sipiwiyiniwak-recount-2025/" rel="noopener" target="_blank"><span class="pc-m">Global News · Online · Oct 22, 2025</span><span class="pc-t">Edmonton election recount leads to dramatic winner change in sipiwiyiniwak</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/recount-ordered-in-tight-ward-sipiwiyiniwak-race/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Oct 23, 2025</span><span class="pc-t">Thu Parmar wins in Ward sipiwiyiniwak after recount caused by ‘human error’: Edmonton Elections</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/video/2025/10/23/thu-parmar-wins-in-ward-sipiwiyiniwak/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Video · Oct 23, 2025</span><span class="pc-t">Thu Parmar wins in Ward sipiwiyiniwak</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/city-counting-municipal-election-ballots-apparently-missed-in-3-wards/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Oct 23, 2025</span><span class="pc-t">City counting municipal election ballots apparently missed in 3 wards</span></a></li><li><a class="pc" href="https://globalnews.ca/news/11492129/edmonton-election-sipiwiyiniwak-vote-discrepency/" rel="noopener" target="_blank"><span class="pc-m">Global News · Online · Oct 23, 2025</span><span class="pc-t">From 6 to 600 ballots: What went wrong with the count in sipiwiyiniwak?</span></a></li><li><a class="pc" href="https://globalnews.ca/news/11493666/edmonton-city-council-new-members/" rel="noopener" target="_blank"><span class="pc-m">Global News · Online · Oct 25, 2025</span><span class="pc-t">Meet the 4 rookies joining Edmonton city council as final vote numbers released</span></a></li></ul><p class="grp">After the win</p><ul class="pgrid"><li><a class="pc" href="https://globalnews.ca/video/11599733/civic-matters-chatting-with-first-time-councillor-thu-parmar" rel="noopener" target="_blank"><span class="pc-m">Global News · Video · Jan 5</span><span class="pc-t">Civic Matters: Chatting with <span class="nw">first-time</span> councillor Thu Parmar</span></a></li></ul><div class="live" hidden=""><p class="grp">Latest coverage <span class="auto">updated automatically</span></p><ul aria-live="polite" class="pgrid live-list"></ul></div></section>
+<p class="svc"><a class="link" href="/political-campaigns">Political campaign management <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-whitemud" class="band case" id="whitemud">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">11</span>
+<p class="cue">Campaign · 2023 <span class="tag">Nomination win</span></p>
+<h2 class="case-h" id="cs-h-whitemud">Winning the Edmonton-Whitemud nomination</h2>
+<p class="client">Dr. Raj Sherman, nomination candidate · 2023 United Conservative Party nomination, <span class="nw">Edmonton-Whitemud</span></p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Share of the nomination vote</dt><dd>78%</dd></div><div><dt>Candidates on the ballot</dt><dd>3</dd></div><div><dt>Weeks, announcement to vote</dt><dd>5</dd></div></dl>
+<p class="src">Source: published results</p>
+</div>
+<dl class="beats rv">
+<dt>Challenge</dt><dd>A former Liberal leader seeking a United Conservative nomination, five weeks from his announcement on January 19, 2023 to the members' vote on February 23.</dd>
+<dt>What we did</dt><dd>We led the race strategy and messaging, ran the membership sign-up drive, built the candidate brand, digital and print, and wrote the nomination speech and ran turnout on vote day.</dd>
+<dt class="res">Result</dt><dd class="res">Dr. Sherman won the nomination on February 23, 2023 with 322 of 413 votes (78%), ahead of two other candidates (published results on <a href="https://en.wikipedia.org/wiki/Raj_Sherman" rel="noopener" target="_blank">Wikipedia</a>).</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-whitemud" class="press rv" data-exclude="" data-nolive="1" data-since="2099-01-01" data-topic="whitemud"><div class="press-top"><h3 class="press-h" id="cs-h-news-whitemud">In the news</h3><p class="press-note">5 stories from the announcement to the nomination vote.</p></div><p class="grp">The announcement · January 2023</p><ul class="pgrid"><li><a class="pc" href="https://daveberta.ca/2023/01/raj-sherman-running-for-ucp-nomination-in-edmonton-whitemud-aupes-heisted-running-for-ndp-nomination-in-innisfail-sylvan-lake/" rel="noopener" target="_blank"><span class="pc-m">daveberta.ca · Online · Jan 16, 2023</span><span class="pc-t">He’s back, again! Former Liberal leader and aspiring UCP leadership candidate Raj Sherman running for UCP nomination in Edmonton-Whitemud</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/former-alta-liberal-leader-ucp-leadership-hopeful-raj-sherman-now-seeking-nomination-in-edmonton/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Jan 19, 2023</span><span class="pc-t">Former Alta. Liberal leader, UCP leadership hopeful Raj Sherman now seeking nomination in Edmonton</span></a></li></ul><p class="grp">The vote · February 23 to 24, 2023</p><ul class="pgrid"><li><a class="pc" href="https://daveberta.ca/2023/02/nomination-updates-raj-sherman-tries-for-another-political-comeback-this-time-in-edmonton-whitemud/" rel="noopener" target="_blank"><span class="pc-m">daveberta.ca · Online · Feb 23, 2023</span><span class="pc-t">Nomination updates: Raj Sherman trying for a political comeback at tonight’s UCP nomination vote in Edmonton-Whitemud</span></a></li><li><a class="pc" href="https://daveberta.ca/2023/02/hes-back-again-raj-sherman-wins-the-ucp-nomination-vote-in-edmonton-whitemud/" rel="noopener" target="_blank"><span class="pc-m">daveberta.ca · Online · Feb 24, 2023</span><span class="pc-t">He’s back, again! Raj Sherman wins the UCP nomination vote in Edmonton-Whitemud</span></a></li><li><a class="pc" href="https://www.westernstandard.news/alberta/sherman-wins-the-ucp-nomination-vote-in-edmonton-whitemud/article_7540b820-b487-11ed-8640-dbca43625d4f.html" rel="noopener" target="_blank"><span class="pc-m">Western Standard · Online · Feb 24, 2023</span><span class="pc-t">Sherman wins the UCP nomination vote in Edmonton-Whitemud</span></a></li></ul></section>
+<p class="svc"><a class="link" href="/services#campaigns">Candidate Nomination Package and campaign prices <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-jaffer" class="band case bone" id="jaffer">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">12</span>
+<p class="cue">Campaign · 2025 <span class="tag">Earned media</span></p>
+<h2 class="case-h" id="cs-h-jaffer">Directing a mayoral campaign</h2>
+<p class="client">Rahim Jaffer, “For All of Edmonton” · 2025 Edmonton mayoral election</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Stories in the news, our count</dt><dd>15</dd></div><div><dt>Candidates in the race</dt><dd>13</dd></div><div><dt>Weeks, launch to vote</dt><dd>17</dd></div></dl>
+<p class="src">Vote result: City of Edmonton official results</p>
+</div>
+<dl class="beats rv">
+<dt>Role</dt><dd>Campaign director.</dd>
+<dt>Challenge</dt><dd>A crowded race for mayor, with 13 candidates on the ballot.</dd>
+<dt>What we did</dt><dd>We directed the campaign from its launch on June 25, 2025, to election day on October 20. Its platform drew coverage on free evening and weekend parking downtown, policing and crime, bike lanes, bail reform and city spending.</dd>
+<dt class="res">Result</dt><dd class="res">Jaffer finished fifth of 13 with 8,980 votes (4.34%), according to the City of Edmonton's official results. The campaign earned 15 stories across CBC, CTV, Global, CityNews, the Edmonton Journal, the National Post, Juno News and Edify Edmonton (our count).</dd>
+</dl>
+</div>
+<section aria-labelledby="cs-h-news-jaffer" class="press rv" data-exclude="" data-nolive="1" data-since="2099-01-01" data-topic="jaffer"><div class="press-top"><h3 class="press-h" id="cs-h-news-jaffer">In the news</h3><p class="press-note">15 stories from launch to the final weeks of the campaign.</p></div><p class="grp">The launch · June 2025</p><ul class="pgrid"><li><a class="pc" href="https://www.cbc.ca/news/canada/edmonton/former-conservative-mp-rahim-jaffer-running-for-mayor-after-years-out-of-the-public-eye-1.7571067" rel="noopener" target="_blank"><span class="pc-m">CBC News Edmonton · Online · Jun 25, 2025</span><span class="pc-t">Former conservative MP Rahim Jaffer running for mayor, after years out of the public eye</span></a></li><li><a class="pc" href="https://www.ctvnews.ca/edmonton/article/former-edmonton-mp-jaffer-expected-to-run-for-mayor-in-falls-election/" rel="noopener" target="_blank"><span class="pc-m">CTV News Edmonton · Online · Jun 25, 2025</span><span class="pc-t">Former Edmonton MP Jaffer running for mayor in fall’s election</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/local-news/rahim-jaffer-comeback-edmonton-mayor" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Jun 25, 2025</span><span class="pc-t">Former MP Rahim Jaffer returns to politics with bid to be Edmonton's mayor</span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/video/2025/06/26/former-edmonton-mp-rahim-jaffer-enters-race-for-mayor/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Video · Jun 26, 2025</span><span class="pc-t">Former Edmonton MP Rahim Jaffer enters race for Mayor</span></a></li><li><a class="pc" href="https://www.junonews.com/p/jaffer-attempts-political-comeback" rel="noopener" target="_blank"><span class="pc-m">Juno News · Online · Jun 27, 2025</span><span class="pc-t">Jaffer attempts political comeback, launches mayoral campaign</span></a></li></ul><p class="grp">Platform and debates · July to September</p><ul class="pgrid"><li><a class="pc" href="https://edmonton.citynews.ca/2025/07/01/free-parking-plan-edmonton/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Jul 1, 2025</span><span class="pc-t">Free parking plan aims to revive Edmonton’s core</span></a></li><li><a class="pc" href="https://www.junonews.com/p/jaffer-vows-to-axe-bike-lanes-if" rel="noopener" target="_blank"><span class="pc-m">Juno News · Online · Jul 26, 2025</span><span class="pc-t">Jaffer vows to axe bike lanes if elected mayor</span></a></li><li><a class="pc" href="https://edmonton.citynews.ca/2025/08/26/edmonton-mayoral-candidate-jaffer-crime-policing/" rel="noopener" target="_blank"><span class="pc-m">CityNews Edmonton · Online · Aug 26, 2025</span><span class="pc-t">‘Something has to change’: Edmonton mayoral candidate Jaffer promises to increase policing, reduce crime</span></a></li><li><a class="pc" href="https://globalnews.ca/video/11389967/caterina-mohammed-and-jaffer-make-their-pitches-as-edmonton-mayor-race-heats-up" rel="noopener" target="_blank"><span class="pc-m">Global News · Video · Sep 2, 2025</span><span class="pc-t">Jaffer, Mohammad and Caterina make their pitch for Edmonton mayor as race heats up</span></a></li><li><a class="pc" href="https://edmontonjournal.com/news/local-news/chamber-mayor-debate" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · Print · Sep 3, 2025</span><span class="pc-t">Five frontrunners — Cartmell, Jaffer, Knack, Mohammad, Walters — get spots in Edmonton Chamber's mayoral debate</span></a></li><li><a class="pc" href="https://nationalpost.com/news/canada/edmonton-mayoral-hopeful-rahim-jaffer-bail-reform" rel="noopener" target="_blank"><span class="pc-m">National Post · Print · Sep 3, 2025</span><span class="pc-t">'Been on both sides': Edmonton mayoral hopeful Jaffer wants cities to press Ottawa on bail reform</span></a></li><li><a class="pc" href="https://edmontonjournal.com/opinion/columnists/rahim-jaffer-ready-to-reign-in-spending-and-protect-core-services" rel="noopener" target="_blank"><span class="pc-m">Edmonton Journal · <span class="nw">Op-ed</span> by the candidate · Sep 16, 2025</span><span class="pc-t">Rahim Jaffer: Ready to reign in spending and protect core services</span></a></li></ul><p class="grp">The final weeks · October</p><ul class="pgrid"><li><a class="pc" href="https://edifyedmonton.com/people/profiles/lead-us-out-of-this-mess/" rel="noopener" target="_blank"><span class="pc-m">Edify Edmonton · Magazine · Oct 1, 2025</span><span class="pc-t">Interviews with the 2025 Mayoral Candidates</span></a></li><li><a class="pc" href="https://globalnews.ca/video/11470611/rahim-jaffer-aiming-to-become-edmontons-mayor" rel="noopener" target="_blank"><span class="pc-m">Global News · Video · Oct 7, 2025</span><span class="pc-t">Former MP Rahim Jaffer aiming to become Edmonton’s mayor</span></a></li><li><a class="pc" href="https://globalnews.ca/video/11470612/edmonton-mayoral-candidate-rahim-jaffer-interview" rel="noopener" target="_blank"><span class="pc-m">Global News · Video · Oct 8, 2025</span><span class="pc-t">Edmonton mayoral candidate Rahim Jaffer interview</span></a></li></ul></section>
+<p class="svc"><a class="link" href="/political-campaigns">Political campaign management <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<article aria-labelledby="cs-h-vote-to-stay" class="band case" id="vote-to-stay">
+<div class="wrap">
+<header class="case-head rv">
+<span aria-hidden="true" class="chap-no num">13</span>
+<p class="cue">Campaign content · 2026 <span class="tag">Shot Oct 16</span></p>
+<h2 class="case-h" id="cs-h-vote-to-stay"><span class="nw">Get-out-the-vote</span> content from Red Deer</h2>
+<p class="client"><a href="https://votetostay.ca/" rel="noopener" target="_blank">Vote to Stay</a> · <a href="https://share.google/zViGUZROndF6iJ71m" rel="noopener" target="_blank">Red Hart Brewing, Red Deer</a> · October 16, 2026</p>
+</header>
+<div class="case-grid">
+<div class="side rv">
+<dl class="figs"><div><dt>Days before the vote</dt><dd>3</dd></div><div><dt>Photos on this page</dt><dd>6</dd></div></dl>
+<figure class="vid"><div class="vid-frame"><button aria-label="Vote to Stay at Red Hart Brewing. Plays from X" class="vid-play" data-src="https://platform.twitter.com/embed/Tweet.html?id=2111263634940997684&amp;theme=light&amp;dnt=true" data-title="Vote to Stay at Red Hart Brewing, video" type="button"><span aria-hidden="true" class="vid-ico"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="vid-label">Vote to Stay at Red Hart Brewing</span><span class="src">Plays from X</span></button></div>
+<figcaption class="src"><span>Video: Churchill Strategy</span> <a href="https://x.com/VotetoStayAB/status/2111263634940997684">Watch on X</a></figcaption></figure>
+</div>
+<dl class="beats rv">
+<dt>Role</dt><dd>Photo and video.</dd>
+<dt>Challenge</dt><dd>The campaign needed fresh photos and video from a supporter event in Red Deer for its get-out-the-vote push, three days before the October 19 vote.</dd>
+<dt class="res">What we did</dt><dd class="res">We shot photos and video at the event at Red Hart Brewing on October 16, 2026, for Vote to Stay's get-out-the-vote content. The campaign posted the video on X.</dd>
+</dl>
+</div>
+<figure class="reel rv">
+<ul aria-label="Vote to Stay at Red Hart Brewing photos, scroll for more" tabindex="0">
+<li><img alt="Supporters and the guest pose for a group photo in front of the Red Hart Brewing tap wall" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/dd6a0070-9166-45da-83cd-1f50e8f4e73b/IMG_2212.JPG?format=1000w" width="1500"/></li>
+<li><img alt="A guest smiles while greeting supporters at the bar" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/589cb1c2-085c-4e15-84d3-44c6f60b1c86/IMG_2209.JPG?format=1000w" width="1500"/></li>
+<li><img alt="Supporters in red hold up hockey jerseys and Canadian flags" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1e4881ab-3583-4fe4-847d-c72839a3ec73/IMG_2208.JPG?format=1000w" width="1500"/></li>
+<li><img alt="The guest at the bar with supporters filling the brewery behind" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/d45149fd-3dd4-4b8d-a966-fa5b0865e795/IMG_2211.JPG?format=1000w" width="1500"/></li>
+<li><img alt="The guest moves through the crowd under the Red Hart Brewing sign" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/a895bd3c-8428-4b86-b45b-e0f511592a18/IMG_2210.JPG?format=1000w" width="1500"/></li>
+<li><img alt="Supporters raise their glasses with the guest" decoding="async" height="1000" loading="lazy" src="https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/ed995c09-85a8-452d-b401-fa9d1a433e51/IMG_2213.JPG?format=1000w" width="1500"/></li>
+</ul>
+<figcaption class="src"><span>Photos: Churchill Strategy</span><span aria-hidden="true">Scroll for more →</span></figcaption>
+</figure>
+<p class="svc"><a class="link" href="/rallies">Announcement and rally production, from $2,700 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+</div>
+</article>
+<section aria-label="Before Churchill" class="band bone">
+<div class="wrap">
+<article aria-labelledby="cs-h-before" class="before rv" id="before">
+<div>
+<p class="cue">Before Churchill · Staff experience</p>
+<h2 class="h2" id="cs-h-before">Government and party experience</h2>
+<p class="client">Winston Pon's record as a staffer, before founding Churchill Strategy. Not Churchill client work.</p>
+</div>
+<ul>
+<li>Director of Digital for Premier Jason Kenney</li>
+<li>As UCP staff: the 2019 election war room (63 of 87 seats, 54.9%, defeating the incumbent government) and the visual and operations team for two in-person AGMs of 1,600 delegates each (2019, 2021)</li>
+<li>As a Government of Alberta staffer: advance work on four international missions (2019 to 2022): Korea, Washington DC twice, and the USA and Maritime Canada</li>
+</ul>
+</article>
+</div>
+</section>
+<section aria-labelledby="csx-h-after" class="band tint" id="csx-next">
+<div class="wrap">
+<div class="rv">
+<p class="cue">After the event</p>
+<h2 class="h2" id="csx-h-after">One conference sets up the next.</h2>
+</div>
+<ol class="tl rv">
+<li><b>Event day</b><span>One producer runs the room from doors to strike.</span></li>
+<li><b>Wrap-up</b><span>A board-ready report on what happened and what it cost.</span></li>
+<li><b>Date hold</b><span>A 2028 date-hold plan, so next year's venue is held early.</span></li>
+<li><b>Next season</b><span>You start from last year's run of show.</span></li>
+</ol>
+<p class="note">The wrap-up report and the 2028 date-hold plan come with The 2027 Conference Desk.</p>
+</div>
+</section>
+<section aria-labelledby="cs-h-steps" class="band trail">
+<div class="wrap">
+<div class="rv">
+<p class="cue">How it works</p>
+<h2 class="h2" id="cs-h-steps">From first call to run of show.</h2>
+</div>
+<ol class="steps rv">
+<li><h3>Book a 20-minute call</h3><p>We talk through your date, your goal and your budget range. No prep needed.</p></li>
+<li><h3>Get a proposal in 2 business days</h3><p>A package, a published starting price and a start date. Nothing billed by the hour.</p></li>
+<li><h3>Get your plan in 30 days</h3><p>On the Desk, your full run of show and vendor plan arrives within 30 days of the start date, or your next monthly fee is waived (<a href="/terms#guarantees">full terms</a>).</p></li>
+</ol>
+<div class="actions after">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-steps">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="/countdown">Or get the free countdown first</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="cs-h-close" class="band plum close cs-close trail">
+<div class="wrap">
+<p class="cue"><b>Next</b> Your case</p>
+<h2 id="cs-h-close">Want your event in the next case study?</h2>
+<p class="lede">Tell us the date and the rough size. On a 20-minute call we'll show you how we'd run it and what it would cost.</p>
+<div class="actions">
+<a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-close">Plan your event in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span class="fine" style="color:rgba(243,239,231,.78)">Proposal in 2 business days.</span>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="sbar" data-sx-bar="" inert=""><p><b>The 2027 Conference Desk</b> from $6,000/month plus a one-time $9,900 set-up. Book by December 18 for a January start.</p><a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=work&amp;utm_content=work-sticky">Plan your event in 20 minutes</a></div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById("csx-work"); if(!root||root.dataset.on) return; root.dataset.on=1; root.classList.add("js");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches, IO="IntersectionObserver" in window;
+  /* video: swap the play button for the embed on click */
+  root.addEventListener("click",function(e){ var b=e.target.closest(".vid-play"); if(!b) return; var f=document.createElement("iframe"); f.src=b.getAttribute("data-src")+"&autoplay=1"; f.title=b.getAttribute("data-title"); f.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"; f.allowFullscreen=true; b.replaceWith(f); f.focus(); });
+  /* press: show three stories, the rest behind a toggle */
+  [].forEach.call(root.querySelectorAll(".press"),function(sec){
+    var lis=[].slice.call(sec.querySelectorAll(".pgrid:not(.live-list) > li")); if(lis.length<=3) return;
+    lis.slice(3).forEach(function(li){ li.classList.add("is-extra"); });
+    var grids=[].slice.call(sec.querySelectorAll(".pgrid:not(.live-list)"));
+    grids.forEach(function(g){ if(!g.querySelector("li:not(.is-extra)")){ g.classList.add("is-extra"); var c=g.previousElementSibling; if(c&&c.classList.contains("grp")) c.classList.add("is-extra"); } });
+    var d=sec.querySelector("details"); if(d) d.classList.add("is-extra");
+    var b=document.createElement("button"); b.type="button"; b.className="ptoggle"; b.setAttribute("aria-expanded","false"); b.textContent="Show all "+lis.length+" stories";
+    b.addEventListener("click",function(){ var shut=sec.classList.toggle("is-collapsed"); b.setAttribute("aria-expanded",String(!shut)); b.textContent=shut?"Show all "+lis.length+" stories":"Show fewer stories"; });
+    sec.classList.add("is-collapsed"); sec.insertBefore(b,sec.querySelector(".live"));
+  });
+  /* sticky booking bar: moved to body so Squarespace transforms cannot trap position:fixed */
+  var bar=root.querySelector("[data-sx-bar]");
+  if(bar&&IO){ var host=document.createElement("div"); host.className="csx-work"; host.style.cssText="height:0;background:none;overflow:visible"; document.body.appendChild(host); host.appendChild(bar);
+    var hero=root.querySelector(".hero"),close=root.querySelector(".close"),hIn=true,cIn=false;
+    var set=function(){ var on=!hIn&&!cIn; bar.classList.toggle("is-on",on); bar.inert=!on; bar.setAttribute("aria-hidden",on?"false":"true"); };
+    var bo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===hero) hIn=e.isIntersecting; else cIn=e.isIntersecting; }); set(); }); bo.observe(hero); bo.observe(close); }
+  /* the motion moment: each case rises in, its chapter number lifts and its figures count up */
+  function count(dd){ var m=dd.textContent.trim().match(/^(\d[\d,]*(\.\d+)?)([+%]?)$/); if(!m) return; var raw=m[1],n=parseFloat(raw.replace(/,/g,"")); if(n<10||(raw.indexOf(",")<0&&n>=1900&&n<=2100)) return;
+    var dec=m[2]?m[2].length-1:0,comma=raw.indexOf(",")>-1,post=m[3],t0=null,fin=dd.textContent;
+    requestAnimationFrame(function step(t){ if(t0===null) t0=t; var p=Math.min((t-t0)/900,1),v=n*(1-Math.pow(1-p,3)); dd.textContent=p<1?(comma?v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec))+post:fin; if(p<1) requestAnimationFrame(step); }); }
+  if(IO&&!reduce){
+    var vh=innerHeight;
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target; el.classList.remove("pre"); io.unobserve(el); if(el.classList.contains("side")) [].forEach.call(el.querySelectorAll(".figs dd"),count); }); },{rootMargin:"0px 0px -8% 0px"});
+    [].forEach.call(root.querySelectorAll(".rv,.case"),function(el){ if(el.getBoundingClientRect().top>vh){ el.classList.add("pre"); io.observe(el); } });
+    /* rail and case index follow the section in view */
+    var links=[].slice.call(root.querySelectorAll(".rail a")),ix=[].slice.call(root.querySelectorAll(".ix a"));
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var id="#"+e.target.id;
+      if(e.target.dataset.part){ ix.forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")===id); }); id=e.target.dataset.part; }
+      links.forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")===id); }); }); },{rootMargin:"-45% 0px -50% 0px"});
+    var part="#csx-index"; [].forEach.call(root.querySelectorAll("#csx-index,.part,.case,#before,#csx-next,.trail"),function(s){ if(s.id&&!s.classList.contains("case")) part="#"+s.id; else s.dataset.part=part; so.observe(s); });
+  }
+  /* live coverage feed: paste the Apps Script /exec URL between the quotes. Empty = no live sections. */
+  var FEED="";
+  if(FEED&&window.fetch){
+    var norm=function(t){ return String(t||"").toLowerCase().replace(/[‘’']/g,"'").replace(/[^a-z0-9一-鿿]+/g," ").trim(); };
+    var esc=function(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }, M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+    [].forEach.call(root.querySelectorAll(".press[data-topic]:not([data-nolive])"),function(sec){
+      var box=sec.querySelector(".live"),list=sec.querySelector(".live-list"); if(!box||!list) return;
+      var seen={}; [].forEach.call(sec.querySelectorAll(".pc-t"),function(t){ seen[norm(t.textContent)]=1; });
+      var since=new Date(sec.getAttribute("data-since")+"T00:00:00-06:00"),ex=sec.getAttribute("data-exclude")?new RegExp(sec.getAttribute("data-exclude"),"i"):null,rq=sec.getAttribute("data-require")?new RegExp(sec.getAttribute("data-require"),"i"):null;
+      fetch(FEED+(FEED.indexOf("?")<0?"?":"&")+"topic="+encodeURIComponent(sec.getAttribute("data-topic"))).then(function(r){ return r.json(); }).then(function(data){
+        var rows=(data.items||[]).map(function(i){ var t=i.title||"",s=i.source||""; if(s&&t.slice(-(s.length+3))===" - "+s) t=t.slice(0,-(s.length+3)); return {t:t,s:s,l:i.link,d:new Date(i.date)}; })
+          .filter(function(i){ return i.t&&i.l&&!seen[norm(i.t)]&&i.d>=since&&!/\/opinion\//i.test(i.l)&&!(ex&&ex.test(i.t))&&(!rq||rq.test(i.t)); }).sort(function(a,b){ return b.d-a.d; }).slice(0,6);
+        if(!rows.length) return;
+        list.innerHTML=rows.map(function(i){ return '<li><a class="pc" href="'+esc(i.l)+'" target="_blank" rel="noopener"><span class="pc-m">'+esc(i.s)+' · '+M[i.d.getMonth()]+' '+i.d.getDate()+'</span><span class="pc-t">'+esc(i.t)+'</span></a></li>'; }).join("");
+        box.hidden=false; }).catch(function(){});
+    });
+  }
+})();
+</script>
+ Oct 25, 2026: spacing pass + creative layer (built in; safe alongside the sitewide versions) 
+<style data-cs-spacing="" id="cs-spacing">/* Churchill spacing pass (Oct. 25, 2026). Sitewide: closes empty gaps without touching page content. */
+/* 1. Squarespace sections that hold an award page: no extra section padding, no leftover grid height */
+.page-section:has([data-award]){padding-bottom:0!important;min-height:0!important}
+.page-section:has([data-award]) .content-wrapper{padding-bottom:0!important}
+.fluid-engine:has([data-award]){grid-template-rows:auto!important;row-gap:0!important}
+.fluid-engine:has([data-award]) > .fe-block{grid-area:1 / 1 / 2 / -1!important;height:auto!important;align-self:start}
+.fluid-engine:has([data-award]) > .fe-block:not(:has([data-award])){display:none!important} /* empty or old blocks stacked under the page */
+/* 2. Award bands: tighter rhythm (was up to 160px a side) */
+.csx .band{padding-block:clamp(56px,6.5vw,104px)!important}
+.csx .band.hero,.csx .band:first-child{padding-top:clamp(40px,5vw,80px)!important}
+/* 3. Trackers and hub: chapter dividers and section gaps */
+#etk .wrap{gap:clamp(48px,5.5vw,80px)!important}
+#etk .cs-chap,#etkhub .cs-chap{min-height:0!important;padding:clamp(56px,6.5vw,104px) 0!important}
+#etk .hero,#etkhub .intro{padding-bottom:clamp(24px,3vw,48px)!important}
+/* 4. Tracker Weekly: long province names and the "endorsements" heading no longer break mid-word */
+.csx-tracker-weekly .chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))!important}
+.csx-tracker-weekly .how-h{font-size:clamp(34px,3.6vw,56px)!important;overflow-wrap:normal!important;hyphens:none!important}
+/* 5. Big section headings fit their column (no "conference-s" breaks) */
+@media (min-width:900px){.csx .h2{font-size:min(5.2vw,76px)!important}}
+@media (max-width:600px){.csx .tix-name{font-size:22px!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}}
+</style>
+<style data-cs-creative="" id="cs-creative">
+:root{--cl-brass:#B08D57;--cl-deep:#7A5F35;--cl-ink:#15171C;--cl-ease:cubic-bezier(.2,.7,.2,1)}
+/* 1. Scroll progress: a brass run-sheet line along the top */
+#cl-progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--cl-brass);z-index:2147483000;pointer-events:none}
+/* 2. Brass cursor dot (fine pointers only; native cursor stays) */
+#cl-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cl-brass);pointer-events:none;z-index:2147483001;opacity:0;transition:width .25s var(--cl-ease),height .25s var(--cl-ease),margin .25s var(--cl-ease),opacity .3s,background-color .25s;mix-blend-mode:normal}
+#cl-dot.on{opacity:.9}
+#cl-dot.big{width:36px;height:36px;margin:-18px 0 0 -18px;background:rgba(176,141,87,.22);box-shadow:inset 0 0 0 1px var(--cl-brass)}
+/* 3. Run-sheet ruler motif on each band's top edge */
+.cl-ruler{position:absolute;left:50%;top:0;width:min(100% - 40px,1240px);transform:translateX(-50%);height:14px;pointer-events:none;color:currentColor;opacity:.22;z-index:0}
+.cl-ruler svg{display:block;width:100%;height:100%}
+.cl-ruler line{stroke:currentColor;stroke-width:1}
+.cl-in .cl-ruler,.cl-ruler.cl-static{animation:cl-draw 1.1s var(--cl-ease) both}
+@keyframes cl-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* 4. Ballot-check watermark on dark closing bands */
+.cl-check{position:absolute;right:clamp(16px,4vw,64px);bottom:clamp(16px,4vw,56px);width:clamp(90px,14vw,200px);height:auto;pointer-events:none;opacity:.12;z-index:0;color:var(--cl-brass)}
+.cl-check path{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160}
+.cl-in .cl-check path{animation:cl-tick 1.2s .2s var(--cl-ease) forwards}
+@keyframes cl-tick{to{stroke-dashoffset:0}}
+.csx .band>*:not(.cl-ruler):not(.cl-check):not(.cl-seal):not(.cl-mark){position:relative;z-index:1}
+/* 5. Paper grain on coloured bands */
+.csx .band.ink,.csx .band.plum,.csx .band.tint,.csx .band.bone,.csx [class*="band t-"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 6. Cue tags: a brass rule draws out from each numbered cue */
+.csx .cue,.csx .kicker{position:relative}
+.cl-cue-rule{display:inline-block;width:0;height:1px;background:currentColor;vertical-align:middle;margin-left:10px;opacity:.6;transition:width .9s .15s var(--cl-ease)}
+.cl-in .cl-cue-rule{width:clamp(24px,5vw,56px)}
+/* 7. Photo treatments: soft duotone at rest, colour on hover, a frame-wipe reveal */
+.cl-photo{transition:filter .6s var(--cl-ease),transform .9s var(--cl-ease),clip-path 1.1s var(--cl-ease)}
+@media (hover:hover) and (pointer:fine){
+  .cl-photo{filter:grayscale(.35) sepia(.12) contrast(1.02)}
+  .cl-photo:hover{filter:none;transform:scale(1.025)}
+}
+.cl-photo.cl-pre{clip-path:inset(6% 6% 6% 6% round 18px)}
+.cl-photo.cl-shown{clip-path:inset(0 0 0 0 round 0)}
+figcaption.cl-cap{transition:opacity .8s .3s,transform .8s .3s var(--cl-ease)}
+figcaption.cl-cap.cl-pre{opacity:0;transform:translateY(6px)}
+/* 8. Interactive moments */
+.cl-tilt{transition:transform .5s var(--cl-ease);transform-style:preserve-3d;will-change:transform}
+.cl-mag{transition:transform .35s var(--cl-ease)}
+.cl-spot>*{transition:opacity .3s}
+.cl-spot:hover>*:not(:hover){opacity:.45}
+.cl-stamp{position:absolute;width:22px;height:22px;right:-30px;top:50%;margin-top:-11px;color:var(--cl-brass);pointer-events:none;opacity:0;transition:opacity .25s}
+.cl-stamp path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s var(--cl-ease)}
+.cl-row:hover .cl-stamp,.cl-row:focus-within .cl-stamp{opacity:1}
+.cl-row:hover .cl-stamp path,.cl-row:focus-within .cl-stamp path{stroke-dashoffset:0}
+/* 9. Badges: rotating seal in each page hero */
+.cl-seal{position:absolute;width:clamp(96px,9vw,132px);aspect-ratio:1;right:clamp(12px,3vw,40px);top:clamp(8px,2vw,28px);z-index:2;pointer-events:none;color:var(--cl-ink)}
+.cl-seal svg{width:100%;height:100%;overflow:visible}
+.cl-seal .ring{animation:cl-spin 28s linear infinite;transform-origin:50% 50%}
+.cl-seal text{font:500 8.6px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;fill:currentColor}
+.cl-seal circle{fill:#FBF9F4;stroke:currentColor;stroke-width:.8}
+.cl-seal path{fill:none;stroke:var(--cl-brass);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cl-spin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.cl-seal{width:78px;top:6px;right:8px}}@media (max-width:420px){.cl-seal{display:none}}
+/* 10. Layers: a stack of run sheets behind the hero instrument card, and the Mark as a deep background layer */
+.cl-stack{box-shadow:12px 12px 0 -1px #EADFC9,24px 24px 0 -2px #DDD5E6,0 30px 60px -30px rgba(21,23,28,.45)!important}
+@media (max-width:700px){.cl-stack{box-shadow:8px 8px 0 -1px #EADFC9,16px 16px 0 -2px #DDD5E6!important}}
+.cl-mark{position:absolute;left:-6vw;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translate3d(0,calc(-50% + var(--cl-py,0px)),0);pointer-events:none;z-index:0;opacity:.055;color:var(--cl-ink)}
+.cl-mark svg{width:100%;height:100%}
+.cl-mark .c{fill:none;stroke:currentColor;stroke-width:22}
+.cl-mark .k{fill:none;stroke:var(--cl-brass);stroke-width:18;opacity:1.6}
+.band.ink .cl-mark,.band.plum .cl-mark{color:#F3EFE7}
+/* trackers: ruler on chapter dividers */
+#etk .cs-chap,#etkhub .cs-chap{position:relative}
+@media (prefers-reduced-motion:reduce){
+  #cl-dot,#cl-progress{display:none}
+  .cl-ruler,.cl-check path,.cl-cue-rule,.cl-photo,figcaption.cl-cap{animation:none!important;transition:none!important;clip-path:none!important;stroke-dashoffset:0!important}
+  .cl-cue-rule{width:clamp(24px,5vw,56px)}
+  .cl-photo.cl-pre,figcaption.cl-cap.cl-pre{opacity:1;transform:none}
+  .cl-tilt,.cl-mag{transform:none!important}
+  .cl-seal .ring{animation:none}
+  .cl-mark{transform:translate3d(0,-50%,0)!important}
+}
+@media print{#cl-dot,#cl-progress,.cl-ruler,.cl-check,.cl-seal,.cl-mark{display:none}}
+</style>
+<script>
+(function(){
+  if(window.__clCreative) return; window.__clCreative=1;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var NS='http://www.w3.org/2000/svg';
+  function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
+  function ruler(){
+    var w=1240,s='<svg viewBox="0 0 '+w+' 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+    for(var x=0;x<=w;x+=20){var h=(x%200===0)?14:(x%100===0)?9:5;s+='<line x1="'+(x+.5)+'" y1="0" x2="'+(x+.5)+'" y2="'+h+'"/>'}
+    return s+'</svg>';
+  }
+  var CHECK='<svg class="cl-check" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M12 54 L44 84 L108 14"/></svg>';
+  var STAMP='<svg class="cl-stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13 L10 19 L20 6"/></svg>';
+  // Footer rescue: a few pages render with an empty Squarespace footer. Borrow the sitewide footer from /about (no scripts copied).
+  ready(function(){
+    var fs=document.getElementById('footer-sections');
+    if(!fs||fs.querySelector('.cs-foot')||!window.fetch||!window.DOMParser) return;
+    fetch('/about',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      if(!h||fs.querySelector('.cs-foot')) return;
+      var d=new DOMParser().parseFromString(h,'text/html'),src=d.getElementById('footer-sections');
+      if(!src||!src.querySelector('.cs-foot')) return;
+      src.querySelectorAll('script,noscript').forEach(function(x){x.remove()});
+      fs.innerHTML=src.innerHTML;
+      fs.querySelectorAll('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
+      fs.querySelectorAll('img[data-src]').forEach(function(i){if(!i.getAttribute('src'))i.setAttribute('src',i.getAttribute('data-src'))});
+    }).catch(function(){});
+  });
+  ready(function(){
+    var pages=document.querySelectorAll('[data-award], #etk, #etkhub');
+    if(!pages.length) return;
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cl-in');e.target.querySelectorAll('.cl-pre').forEach(function(p){p.classList.remove('cl-pre');p.classList.add('cl-shown')});io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'}):null;
+    function watch(el){if(io&&!reduce)io.observe(el);else el.classList.add('cl-in')}
+    pages.forEach(function(root){
+      // bands and tracker chapters: ruler + (on dark closers) check
+      root.querySelectorAll('.band, .cs-chap').forEach(function(b,i){
+        if(b.querySelector(':scope > .cl-ruler')) return;
+        if(i>0){var r=document.createElement('span');r.className='cl-ruler';r.setAttribute('aria-hidden','true');r.innerHTML=ruler();b.insertBefore(r,b.firstChild)}
+        if(/\b(close|fin)\b/.test(b.className)){b.insertAdjacentHTML('beforeend',CHECK)}
+        watch(b);
+      });
+      // cue tags: brass rule
+      root.querySelectorAll('.cue, .kicker').forEach(function(c){
+        if(c.querySelector('.cl-cue-rule')||c.closest('.cl-cue-done')) return;
+        var s=document.createElement('span');s.className='cl-cue-rule';s.setAttribute('aria-hidden','true');c.appendChild(s);c.classList.add('cl-cue-done');
+        if(!c.closest('.band, .cs-chap')) watch(c);
+      });
+      // photos (not logos or icons)
+      if(!root.matches('#etk, #etkhub')) root.querySelectorAll('img').forEach(function(im){
+        var w=+im.getAttribute('width')||0;
+        if(w&&w<600) return;
+        if(im.closest('a[class*="logo"], [class*="logo"], .rail, .cl-photo-skip')) return;
+        im.classList.add('cl-photo');
+        if(!reduce){im.classList.add('cl-pre');var fig=im.closest('figure');if(fig){var cap=fig.querySelector('figcaption');if(cap){cap.classList.add('cl-cap','cl-pre')}}}
+        var host=im.closest('figure')||im.parentElement;watch(host);
+      });
+      // badge: rotating seal + the Mark layer in the hero (award pages only)
+      if(!root.matches('#etk, #etkhub')){
+        var hb=root.querySelector('.band.hero')||root.querySelector('.band');
+        if(hb&&!hb.querySelector('.cl-seal')){
+          var T='Won before the doors open \u00b7 Edmonton, Alberta \u00b7 ';
+          hb.insertAdjacentHTML('beforeend','<span class="cl-seal" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><path id="cl-arc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="57"/><g class="ring"><text><textPath href="#cl-arc">'+T+'</textPath></text></g><path d="M44 61 L55 72 L78 47"/></svg></span>');
+          hb.insertAdjacentHTML('afterbegin','<span class="cl-mark" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><path class="c" d="M153.6 55 A70 70 0 1 0 153.6 145"/><path class="k" d="M80 102 L104 124 L180 52"/></svg></span>');
+          var mk=hb.querySelector('.cl-mark');
+          if(!reduce&&mk){var raf=0;addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=hb.getBoundingClientRect();if(r.bottom>0)mk.style.setProperty('--cl-py',(-r.top*0.18).toFixed(1)+'px')})},{passive:true})}
+        }
+      }
+      if(reduce) return;
+      // hero instrument card: gentle 3D tilt
+      if(fine){
+        var hero=root.querySelector('.band.hero, .hero');
+        if(hero){
+          var cards=[].filter.call(hero.querySelectorAll('div,aside,section,ol,figure'),function(el){
+            var cs=getComputedStyle(el),r=el.getBoundingClientRect();
+            return r.width>260&&r.height>200&&r.width<innerWidth*0.6&&parseFloat(cs.borderTopLeftRadius)>=12&&/rgb\(21, 23, 28\)|rgb\(251, 249, 244\)|rgb\(255, 255, 255\)/.test(cs.backgroundColor)&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!el.closest('.cl-tilt');
+          });
+          var card=cards.sort(function(a,b){return b.getBoundingClientRect().height-a.getBoundingClientRect().height})[0];
+          if(card&&/rgb\(21, 23, 28\)/.test(getComputedStyle(card).backgroundColor)){
+            card.classList.add('cl-tilt','cl-stack');
+            card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*5).toFixed(2)+'deg) rotateX('+(-y*5).toFixed(2)+'deg)'});
+            card.addEventListener('pointerleave',function(){card.style.transform=''});
+          }
+        }
+        // magnetic primary buttons
+        root.querySelectorAll('.btn').forEach(function(b){
+          b.classList.add('cl-mag');
+          b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px'});
+          b.addEventListener('pointerleave',function(){b.style.translate=''});
+        });
+        // stat strips: spotlight the one under the pointer
+        root.querySelectorAll('.strip, .stats, .figs, .nums, .ledger').forEach(function(s){if(s.children.length>=3)s.classList.add('cl-spot')});
+        // index rows: a brass check draws on hover
+        root.querySelectorAll('.index li, .cases li, .case-index li, ol.rows li, .list li').forEach(function(li){
+          if(li.querySelector('.cl-stamp')||getComputedStyle(li).display==='inline') return;
+          if(getComputedStyle(li).position==='static') li.style.position='relative';
+          li.classList.add('cl-row');li.insertAdjacentHTML('beforeend',STAMP);
+        });
+      }
+    });
+    if(reduce) return;
+    // scroll progress
+    var bar=document.createElement('div');bar.id='cl-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+    var tick=false;function prog(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
+    // cursor dot
+    if(fine){
+      var dot=document.createElement('div');dot.id='cl-dot';dot.setAttribute('aria-hidden','true');document.body.appendChild(dot);
+      var tx=0,ty=0,cx=0,cy=0,run=false;
+      function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;dot.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(loop);else run=false}
+      addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;dot.classList.add('on');var t=e.target;dot.classList.toggle('big',!!(t.closest&&t.closest('a,button,summary,[role=button],input,select,textarea,label')));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+      document.addEventListener('pointerleave',function(){dot.classList.remove('on')});
+    }
+  });
+})();
+</script>

@@ -1,0 +1,779 @@
+<!-- printing-promotional-items: code blocks as served on Dec 12, 2026, before the template rebuild (rendered copy, for reference or rollback) -->
+
+ Churchill Strategy&nbsp;&middot; /printing-promotional-items (Oct 31, 2026). One Squarespace code block, scoped to .csx-printing. 
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+.csx-printing{--ink:#15171C;--bone:#F3EFE7;--paper:#FBF9F4;--brass:#B08D57;--brass-deep:#7A5F35;--tint:#EADFC9;--plum:#3D2A4E;--plum-tint:#DDD5E6;--stone:#8A8478;--muted:#5E594F;--rule:rgba(21,23,28,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;color:var(--ink);background:var(--paper);font:400 18px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.csx-printing *{box-sizing:border-box}
+.csx-printing img{display:block;max-width:100%;height:auto}
+.csx-printing a{color:inherit}
+.csx-printing ul,.csx-printing ol,.csx-printing dl,.csx-printing dd,.csx-printing figure{margin:0;padding:0}
+.csx-printing .band{position:relative;box-shadow:0 0 0 100vmax var(--bg,var(--paper));clip-path:inset(0 -100vmax);background:var(--bg,var(--paper));padding-block:clamp(80px,11vw,160px)}
+.csx-printing .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.csx-printing .t-ink{--bg:var(--ink);color:var(--bone)} .csx-printing .t-bone{--bg:var(--bone)} .csx-printing .t-plum{--bg:var(--plum);color:var(--bone)} .csx-printing .t-tint{--bg:var(--tint)} .csx-printing .t-ptint{--bg:var(--plum-tint)}
+.csx-printing h1,.csx-printing h2,.csx-printing h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance;color:inherit}
+.csx-printing p{margin:0;text-wrap:pretty}
+.csx-printing .cue{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 28px;font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-printing .t-ink .cue{color:var(--brass)} .csx-printing .t-plum .cue{color:var(--plum-tint)} .csx-printing .t-ptint .cue{color:var(--plum)}
+.csx-printing .cue b{font-weight:500;padding:6px 8px;border:1px solid currentColor;border-radius:4px}
+.csx-printing .h2{font-size:clamp(40px,6.4vw,96px);line-height:.96;max-width:15ch}
+.csx-printing .h2.sm{font-size:clamp(36px,4.8vw,72px);line-height:1}
+.csx-printing .h2 em{font-style:normal;font-weight:400;font-variation-settings:"opsz" 144;color:var(--brass-deep)}
+.csx-printing .t-ink .h2 em{color:var(--brass)} .csx-printing .t-plum .h2 em{color:var(--plum-tint)}
+.csx-printing .lede{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:52ch;color:var(--muted)}
+.csx-printing .t-ink .lede,.csx-printing .t-plum .lede{color:rgba(243,239,231,.8)}
+.csx-printing .num{font-variant-numeric:tabular-nums lining-nums}
+.csx-printing .src{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csx-printing .t-ink .src,.csx-printing .t-plum .src{color:rgba(243,239,231,.62)}
+.csx-printing .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bone);font:600 17px/1.1 var(--text);text-decoration:none;transition:transform .25s var(--ease),color .3s}
+.csx-printing .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--plum);transform:translateY(101%);transition:transform .45s var(--ease)}
+.csx-printing .btn:hover::before{transform:none}
+.csx-printing .btn:active{transform:scale(.98)}
+.csx-printing .btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.csx-printing .btn:hover svg{transform:translateX(4px)}
+.csx-printing .btn.light{background:var(--bone);color:var(--ink)} .csx-printing .btn.light::before{background:var(--brass)}
+.csx-printing .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .csx-printing .btn.line:hover{color:var(--bone)}
+.csx-printing .link{display:inline-flex;align-items:center;gap:10px;min-height:28px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease)}
+.csx-printing .link:hover{background-size:0 1px;background-position:100% 100%}
+.csx-printing p a:not(.btn):not(.link){text-underline-offset:3px;text-decoration-thickness:1px}
+.csx-printing a:focus-visible,.csx-printing button:focus-visible,.csx-printing summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+.csx-printing .rail{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:4px;list-style:none;margin:0;padding:0;mix-blend-mode:difference;color:#F3EFE7}
+.csx-printing .rail a{display:flex;align-items:center;gap:10px;min-height:26px;text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
+.csx-printing .rail a::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.csx-printing .rail a span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--ease)}
+.csx-printing .rail a.on,.csx-printing .rail a:hover,.csx-printing .rail a:focus-visible{opacity:1} .csx-printing .rail a.on::before{width:34px}
+.csx-printing .rail:hover a span,.csx-printing .rail a.on span,.csx-printing .rail a:focus-visible span{opacity:1;transform:none}
+@media (max-width:1180px){.csx-printing .rail{display:none}}
+.csx-printing .hero{padding-block:clamp(56px,7vw,110px) clamp(64px,8vw,120px)}
+.csx-printing .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(36px,5vw,80px);align-items:start;margin-top:clamp(28px,3.4vw,52px)}
+.csx-printing .kicker{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:clamp(24px,3vw,40px);font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-printing .kicker i{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px rgba(176,141,87,.2)}
+.csx-printing h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;letter-spacing:-.035em;max-width:16ch}
+.csx-printing h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.csx-printing h1 .ln>span{display:block;animation:csx-printing-rise 1s var(--ease) both}
+.csx-printing h1 .ln:nth-child(2)>span{animation-delay:.08s} .csx-printing h1 .ln:nth-child(3)>span{animation-delay:.16s}
+.csx-printing h1 em{font-style:normal;color:var(--brass-deep);font-weight:400;font-variation-settings:"opsz" 144}
+@keyframes csx-printing-rise{from{transform:translateY(102%)}}
+@keyframes csx-printing-card{from{transform:translateY(28px) rotate(-1.2deg)}}
+.csx-printing .hero-copy{display:grid;gap:28px;max-width:560px}
+.csx-printing .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.csx-printing .fine{font-size:15px;color:var(--muted)}
+.csx-printing .t-ink .fine,.csx-printing .t-plum .fine{color:rgba(243,239,231,.75)}
+.csx-printing .photo{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#2a2c31}
+.csx-printing .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.csx-printing .photo.in img{transform:none}
+.csx-printing .photo figcaption{position:absolute;left:14px;bottom:12px;right:14px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#F3EFE7;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.csx-printing .figs{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:28px 32px;border-top:1px solid var(--rule);padding-top:28px}
+.csx-printing .t-ink .figs,.csx-printing .t-plum .figs{border-top-color:rgba(243,239,231,.2)}
+.csx-printing .figs div{display:grid;gap:6px;align-content:start}
+.csx-printing .figs b{font:800 clamp(36px,4vw,60px)/1 var(--display);letter-spacing:-.02em}
+.csx-printing .figs span{font-size:15px;color:var(--muted)}
+.csx-printing .t-ink .figs span,.csx-printing .t-plum .figs span{color:rgba(243,239,231,.78)}
+.csx-printing .gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.csx-printing .gallery .photo{aspect-ratio:4/5}
+.csx-printing .gallery .photo:first-child{aspect-ratio:auto}
+.csx-printing .gallery .photo:first-child img{position:absolute;inset:0}
+.csx-printing blockquote{margin:0;display:grid;gap:20px;align-content:start}
+.csx-printing blockquote p{font:400 clamp(26px,2.6vw,38px)/1.18 var(--display);letter-spacing:-.015em;font-variation-settings:"opsz" 144}
+.csx-printing blockquote p::before{content:"\201C";display:block;font:800 80px/.6 var(--display);color:var(--brass-deep);margin-bottom:18px}
+.csx-printing cite{font-style:normal;font-size:15px;color:var(--muted)}
+.csx-printing cite b{display:block;color:var(--ink);font-weight:600}
+.csx-printing .voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.csx-printing .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);margin-top:clamp(36px,4vw,56px)}
+.csx-printing .tools a{display:grid;gap:10px;align-content:start;padding:24px 22px 28px 0;text-decoration:none;border-bottom:1px solid var(--rule);transition:padding .4s var(--ease)}
+.csx-printing .tools a+a{padding-left:22px;border-left:1px solid var(--rule)}
+.csx-printing .tools a:hover{padding-top:16px}
+.csx-printing .tools small{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-printing .tools b{font:800 clamp(22px,1.9vw,26px)/1.12 var(--display);letter-spacing:-.015em}
+.csx-printing .tools span{font-size:15px;color:var(--muted)}
+.csx-printing .tools em{font-style:normal;font-weight:600;font-size:15px;margin-top:6px}
+.csx-printing .tools a:hover em{color:var(--brass-deep)}
+.csx-printing .fin h2{font-size:clamp(46px,8vw,128px);line-height:.92;max-width:13ch}
+.csx-printing .fin .actions{margin-top:clamp(32px,4vw,56px)}
+.csx-printing .call{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(243,239,231,.2)}
+.csx-printing .call div{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start}
+.csx-printing .call div+div{padding-left:22px;border-left:1px solid rgba(243,239,231,.2)}
+.csx-printing .call b{font:500 12px/1.2 var(--mono);letter-spacing:.1em;color:var(--plum-tint)}
+.csx-printing .call span{font-size:17px}
+.csx-printing .call a{display:inline-flex;align-items:center;min-height:28px}
+.csx-printing .sig{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(48px,6vw,80px);padding-top:22px;border-top:1px solid rgba(243,239,231,.2);font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,231,.7)}
+.csx-printing .faq{border-top:1px solid var(--rule)}
+.csx-printing .faq details{border-bottom:1px solid var(--rule)}
+.csx-printing .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:800 clamp(21px,1.9vw,27px)/1.2 var(--display);letter-spacing:-.015em;transition:color .3s}
+.csx-printing .faq summary:hover{color:var(--brass-deep)}
+.csx-printing .faq summary::-webkit-details-marker{display:none}
+.csx-printing .faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform .35s var(--ease)}
+.csx-printing .faq details[open] summary::after{transform:rotate(45deg)}
+.csx-printing .faq details p{padding:0 0 26px;max-width:62ch;color:var(--muted)}
+.csx-printing .sbar{box-sizing:border-box;position:fixed;left:50%;bottom:16px;z-index:999;width:min(760px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:var(--bone);border-radius:999px;padding:8px 8px 8px 24px;font:400 15px/1.35 var(--text);box-shadow:0 18px 40px -12px rgba(21,23,28,.45);transform:translate(-50%,150%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.csx-printing .sbar.is-on{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--ease)}
+.csx-printing .sbar p{margin:0}
+.csx-printing .sbar .btn{min-height:48px;padding:0 22px;font-size:16px;flex:none}
+.csx-printing.csx-printing-host{height:0;background:none;overflow:visible}
+.csx-printing .rv{transition:transform 1s var(--ease),opacity 1s ease}
+.csx-printing.js .rv.pre{transform:translateY(32px);opacity:.001}
+@media (max-width:1000px){.csx-printing .sbar{left:12px;width:min(760px,calc(100% - 100px));transform:translateY(150%)}.csx-printing .sbar.is-on{transform:none}}
+@media (max-width:980px){
+  .csx-printing .hero-grid,.csx-printing .voices{grid-template-columns:minmax(0,1fr)}
+  .csx-printing .figs{--c:2!important}
+  .csx-printing .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .csx-printing .tools a:nth-child(3){padding-left:0;border-left:0}
+  .csx-printing .gallery{grid-template-columns:1fr 1fr} .csx-printing .gallery .photo:first-child{grid-column:1/-1;aspect-ratio:16/9}
+}
+@media (max-width:600px){
+  .csx-printing{font-size:17px}
+  .csx-printing .tools{grid-template-columns:minmax(0,1fr)}
+  .csx-printing .tools a,.csx-printing .tools a+a{padding-left:0;border-left:0}
+  .csx-printing .call{grid-template-columns:minmax(0,1fr)}
+  .csx-printing .call div+div{padding-left:0;border-left:0;border-top:1px solid rgba(243,239,231,.2);margin-top:18px}
+  .csx-printing .btn{width:100%;justify-content:center}
+  .csx-printing .sbar{bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:6px}
+  .csx-printing .sbar p{display:none}
+  .csx-printing .sbar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.csx-printing *,.csx-printing *::before,.csx-printing *::after{animation:none!important;transition:none!important}.csx-printing.js .rv.pre{transform:none;opacity:1}.csx-printing .photo img{transform:none}}
+
+/* AGM: the hero instrument is the night's run sheet. On load the clock sweeps from 6:00 and stops at 6:45, room ready. */
+.csx-printing .sheet{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,2.4vw,32px);display:grid;gap:20px;box-shadow:0 40px 80px -40px rgba(21,23,28,.6);animation:csx-printing-card 1.1s .15s var(--ease) both}
+.csx-printing .sheet-top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.csx-printing .face{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.csx-printing .face svg{width:128px;height:128px}
+.csx-printing .face .rim{fill:none;stroke:rgba(243,239,231,.18);stroke-width:2}
+.csx-printing .face .tk{stroke:rgba(243,239,231,.4);stroke-width:2;stroke-linecap:round}
+.csx-printing .face .tk.q{stroke:var(--brass);stroke-width:3}
+.csx-printing .face .hand{stroke:var(--bone);stroke-linecap:round;transform-origin:60px 60px;transition:transform .7s var(--ease)}
+.csx-printing .face .hand.m{stroke:var(--brass);stroke-width:3}
+.csx-printing .face .hand.h{stroke-width:5}
+.csx-printing .face .hub{fill:var(--brass)}
+.csx-printing .face .arc{fill:none;stroke:rgba(176,141,87,.35);stroke-width:10;transition:stroke-dashoffset .7s var(--ease)}
+.csx-printing .face b{display:block;font:800 clamp(64px,6.6vw,100px)/.85 var(--display);letter-spacing:-.04em}
+.csx-printing .face span{display:block;margin-top:10px;font-size:15px;color:rgba(243,239,231,.8);max-width:22ch}
+.csx-printing .night{list-style:none;display:grid}
+.csx-printing .night li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:baseline;padding:11px 10px;border-top:1px solid rgba(243,239,231,.12);font-size:15px;transition:background .4s,box-shadow .4s,opacity .4s}
+.csx-printing .night time{font:500 13px/1 var(--mono);color:var(--brass)}
+.csx-printing .night li.done{opacity:.5}
+.csx-printing .night li.now{background:linear-gradient(90deg,rgba(176,141,87,.2),transparent);box-shadow:inset 3px 0 0 var(--brass);font-weight:600}
+.csx-printing .sheet .ex{font-size:13px;color:rgba(243,239,231,.62)}
+.csx-printing .promise{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:end}
+.csx-printing .cal{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-top:8px}
+.csx-printing .cal i{aspect-ratio:1/1.4;border-radius:5px;background:rgba(243,239,231,.1)}
+.csx-printing .cal i.r{background:var(--brass)} .csx-printing .cal i.a{background:var(--bone)}
+.csx-printing .cal-lab{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,239,231,.7)}
+.csx-printing .cal-lab b{font-weight:500;color:var(--brass)}
+.csx-printing .promise .lede a{color:var(--bone)}
+.csx-printing .stops{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(44px,5vw,72px);position:relative}
+.csx-printing .stops::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,1));transition:transform 1.4s var(--ease)}
+.csx-printing .stops.pre-line{--p:0}
+.csx-printing .stops li{position:relative;display:grid;gap:12px;align-content:start;padding:44px 32px 0 0}
+.csx-printing .stops li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--brass)}
+.csx-printing .stops .d{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-printing .stops h3{font-size:clamp(28px,2.8vw,40px);line-height:1.04}
+.csx-printing .stops p{color:var(--muted);max-width:34ch}
+.csx-printing .stops .k{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
+.csx-printing .credit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,96px);align-items:end}
+.csx-printing .credit .ways{display:grid;gap:4px;border-top:1px solid var(--rule)}
+.csx-printing .credit .ways a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--rule);text-decoration:none;font:800 clamp(21px,1.8vw,26px)/1.1 var(--display);transition:padding .35s var(--ease),color .3s}
+.csx-printing .credit .ways a:hover{padding-left:10px;color:var(--plum)}
+.csx-printing .credit .ways svg{width:20px;height:20px;flex:none}
+.csx-printing .faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+@media (max-width:980px){
+  .csx-printing .promise,.csx-printing .credit,.csx-printing .faq-grid{grid-template-columns:minmax(0,1fr)}
+  .csx-printing .stops{grid-template-columns:minmax(0,1fr);gap:40px}
+  .csx-printing .stops::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top;transform:scaleY(var(--p,1))}
+  .csx-printing .stops li{padding:0 0 0 44px}
+}
+@media (max-width:600px){.csx-printing .face svg{width:96px;height:96px}.csx-printing .face{gap:14px}}
+
+
+/* Printing: package cards and site mockups */
+.csx-printing .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(44px,5vw,72px)}
+.csx-printing .pk article{display:grid;gap:14px;align-content:start;padding:clamp(24px,2.4vw,34px);border-radius:22px;background:var(--bone);border:1px solid var(--rule)}
+.csx-printing .pk article:nth-child(2){background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.csx-printing .pk-top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep)}
+.csx-printing .pk article:nth-child(2) .pk-top{color:var(--brass-light,#D9C29A)}
+.csx-printing .pk h3{font-size:clamp(28px,2.6vw,38px);line-height:1.04}
+.csx-printing .pk-price{font:800 clamp(24px,2vw,30px)/1.1 var(--display);letter-spacing:-.012em}
+.csx-printing .pk .tbd{font-weight:800;background:var(--tint);color:var(--ink);padding:0 .2em;border-radius:4px}
+.csx-printing .pk article p:not([class]){color:var(--muted);font-size:16px}
+.csx-printing .pk article:nth-child(2) p:not([class]){color:rgba(243,239,231,.8)}
+.csx-printing .pk ul{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--rule)}
+.csx-printing .pk article:nth-child(2) ul,.csx-printing .pk article:nth-child(2) li{border-color:rgba(243,239,231,.18)}
+.csx-printing .pk li{padding:10px 0 10px 22px;border-bottom:1px solid var(--rule);font-size:16px;position:relative}
+.csx-printing .pk li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:2px;background:var(--brass)}
+.csx-printing .pk-basis{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.csx-printing .pk article:nth-child(2) .pk-basis{color:rgba(243,239,231,.62)}
+.csx-printing .faq .tbd{font-weight:600;background:var(--tint);color:var(--ink);padding:0 .2em;border-radius:4px}
+.csx-printing .sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(36px,4vw,56px)}
+.csx-printing .sites figure{display:grid;gap:12px}
+.csx-printing .sites img{width:100%;border-radius:24px}
+.csx-printing .sites figcaption{font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--muted)}
+@media (max-width:980px){.csx-printing .pk,.csx-printing .sites{grid-template-columns:minmax(0,1fr)}}
+
+/* wrap fixes (Oct 24, 2026) */
+.csx h1,.csx h2,.csx h3,.csx .h2,.csx blockquote p,.csx a b,.csx li b{text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.csx p,.csx li,.csx dd,.csx td,.csx small{text-wrap:pretty}
+.csx .kicker:has(> i){display:block!important;text-wrap:balance}
+.csx .kicker:has(> i)>i{display:inline-block;vertical-align:1px;margin-right:12px}
+.csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{text-wrap:balance}
+.csx .rule h2 .u{display:inline}
+@media (max-width:600px){
+  .csx .kicker,.csx .cue,.csx .src,.csx label,.csx [class*=eyebrow],.csx [class*=label]{letter-spacing:.06em!important}
+  .csx h1{line-height:1!important}
+  .csx .h2,.csx h2{line-height:1.02!important}
+}
+</style>
+<style>
+.csx-printing .pk.pk4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.csx-printing .pk.pk4 h3{font-size:clamp(26px,2.1vw,32px)}
+@media (max-width:1180px){.csx-printing .pk.pk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.csx-printing .pk.pk4{grid-template-columns:minmax(0,1fr)}}
+.csx-printing .prw h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:.16em;text-decoration-thickness:2px}
+</style>
+<div class="csx csx-printing" data-award="1" id="csx-printing">
+<ol aria-label="On this page" class="rail">
+<li><a href="#csx-printing-doors"><span>Doors</span></a></li>
+<li><a href="#csx-printing-packages"><span>What we print</span></a></li>
+<li><a href="#csx-printing-work"><span>Work</span></a></li>
+<li><a href="#csx-printing-included"><span>Process</span></a></li>
+<li><a href="#csx-printing-faq"><span>Questions</span></a></li>
+<li><a href="#csx-printing-book"><span>Book</span></a></li>
+</ol>
+<section aria-labelledby="h1" class="band hero" id="csx-printing-doors">
+<div class="wrap">
+<h1 id="h1"><span class="kicker"><i aria-hidden="true"></i>Event printing and promotional items in Edmonton · Quoted by job</span><span class="ln"><span>Print that shows up</span></span><span class="ln"><span><em>before the doors open.</em></span></span></h1>
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="lede">Programs, badges, signs, banners, lawn signs, door hangers and branded items, designed and produced by the team that plans your event or campaign. We manage the print shop so the boxes arrive on time and on brand.</p>
+<div class="actions">
+<a class="btn" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=printing&amp;utm_content=printing-top">Plan your print order in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="#csx-printing-packages">See what we print</a>
+</div>
+<p class="fine">Every print job is quoted on quantity, stock, finish and deadline. Send us the list and the date, and you get a written quote within 2 business days. Order 10 business days before your event for standard turnaround. If a print error is ours, we reprint it free.</p>
+</div>
+<aside aria-label="A print job, in order" class="sheet">
+<p class="sheet-top"><span>A print job, in order</span><span>Quoted</span></p>
+<ol class="night"><li class="done"><time>01</time><span>List, quantities and date</span></li><li class="done"><time>02</time><span>Design and proof</span></li><li class="now"><time>03</time><span>Press check and production</span></li><li class=""><time>04</time><span>Delivered to the room</span></li></ol>
+</aside>
+</div>
+</div>
+</section>
+<section aria-labelledby="h-pk" class="band" id="csx-printing-packages">
+<div class="wrap">
+<div class="rv">
+<p class="cue">What we print</p>
+<h2 class="h2" id="h-pk">Four kinds of print. <em>One team managing it.</em></h2>
+</div>
+<div class="pk pk4">
+<article class="rv">
+<p class="pk-top"><span>01</span><span>For the room</span></p>
+<h3>Event print</h3>
+<p>For a conference, gala, festival or town hall that needs people to find their seat, their session and their sponsor.</p>
+<ul><li>Programs and agendas</li><li>Name badges and lanyards</li><li>Wayfinding and stage signs</li><li>Pull-up and step-and-repeat banners</li><li>Table cards, menus and tickets</li></ul>
+<p class="pk-basis">Built from the 2026 International Chinatown Conference</p>
+</article>
+<article class="rv">
+<p class="pk-top"><span>02</span><span>To take home</span></p>
+<h3>Promotional items</h3>
+<p>For giveaways, volunteer kits and sponsor gifts that carry your name after the event ends.</p>
+<ul><li>Shirts, hats and volunteer wear</li><li>Tote bags and lanyards</li><li>Buttons, stickers and pins</li><li>Pens, notebooks and drinkware</li><li>Sponsor and speaker gifts</li></ul>
+<p class="pk-basis">Matched to your brand, your crowd and your budget</p>
+</article>
+<article class="rv">
+<p class="pk-top"><span>03</span><span>For the doors</span></p>
+<h3>Campaign print</h3>
+<p>For a candidate, nomination race or advocacy campaign that needs to be seen on lawns and remembered at the door.</p>
+<ul><li>Lawn signs and large signs</li><li>Door hangers and palm cards</li><li>Mailers and leaflets</li><li>Posters and window signs</li><li>Volunteer and canvass kits</li></ul>
+<p class="pk-basis">Built from campaign signs and print we produced and managed</p>
+</article>
+<article class="rv">
+<p class="pk-top"><span>04</span><span>For every day</span></p>
+<h3>Business print</h3>
+<p>For an organization that wants its cards, letterhead and brochures to match its website and its brand.</p>
+<ul><li>Business cards</li><li>Letterhead and envelopes</li><li>Brochures and rack cards</li><li>Presentation folders</li><li>Stickers, labels and packaging</li></ul>
+<p class="pk-basis">Designed in your brand, or in a new one from Creative Services</p>
+</article>
+</div>
+<p class="fine rv" style="margin-top:28px">Quoted on quantity, stock, finish and deadline. Design is included when we are already running your event or campaign, and quoted separately when you only need print. Shipping and installation are listed on the quote.</p>
+</div>
+</section>
+<section aria-labelledby="h-wk" class="band t-bone" id="csx-printing-work">
+<div class="wrap">
+<div class="rv">
+<p class="cue">Recent work</p>
+<h2 class="h2 sm" id="h-wk">Print we have produced and managed.</h2>
+</div>
+<ol class="stops prw">
+<li class="rv"><span class="d">Event · 2026</span><h3><a href="/work#conference">International Chinatown Conference</a></h3><p>The program, the badges and the signage for the room.</p></li>
+<li class="rv"><span class="d">Event · 2026</span><h3><a href="/work#lion-dance">Edmonton Dragon Festival</a></h3><p>The signs that told the crowd where to go.</p></li>
+<li class="rv"><span class="d">Campaign</span><h3><a href="/work#griesbach">Griesbach</a> and <a href="/work#sipiwiyiniwak">sipiwiyiniwak</a></h3><p>Campaign signs and print, produced and managed from proof to lawn.</p></li>
+</ol>
+<p class="fine rv" style="margin-top:28px">Winston Pon trained in digital graphics communication and in commercial print production and operations, so files leave us press-ready.</p>
+</div>
+</section>
+<section aria-labelledby="h-in" class="band" id="csx-printing-included">
+<div class="wrap">
+<div class="rv">
+<p class="cue">What you get</p>
+<h2 class="h2" id="h-in">A price fast, no surprises, boxes on time.</h2>
+</div>
+<ol class="stops" id="csx-printing-stops">
+<li class="rv"><span class="d">01 · First</span><h3>A price in 2 business days</h3><p>Your list, quantities and in-hand date, priced in writing within 2 business days.</p></li>
+<li class="rv"><span class="d">02 · Next</span><h3>No surprises at press</h3><p>Designed in your brand, set up press-ready, and signed off by you before anything prints.</p></li>
+<li class="rv"><span class="d">03 · Delivery</span><h3>Boxes in the room on time</h3><p>Production managed with the print shop and delivered to your office, venue or campaign office.</p></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="ch2" class="band t-tint" id="csx-printing-credit">
+<div class="wrap credit">
+<div class="rv">
+<p class="cue">Running a campaign?</p>
+<h2 class="h2" id="ch2">Nomination print, <em>already bundled.</em></h2>
+<p class="lede" style="margin-top:28px">The Candidate Nomination Printing Package covers the literature cards, business cards, buttons, pull-up banner and get-out-the-vote cards a nomination race needs, with printing included in its price.</p>
+</div>
+<div class="ways rv">
+<a href="/services#candidate-nomination-printing-package">See the package <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="/creative-services">Creative services <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</section>
+<section aria-labelledby="pr-h-faq" class="band" id="csx-printing-faq">
+<div class="wrap faq-grid">
+<div class="rv">
+<p class="cue">Questions</p>
+<h2 class="h2 sm" id="pr-h-faq">Before you order.</h2>
+</div>
+<div class="faq rv">
+<details><summary>Is there a guarantee?</summary><p>Yes. If a printed piece doesn’t match the proof you signed off, or has an error we introduced after sign-off, we reprint it at no charge. <a href="/terms#guarantees">Full terms</a>.</p></details>
+<details><summary>What does it cost?</summary><p>Every job is quoted, because price depends on quantity, stock, finish and deadline. Send us the list and the in-hand date and you get a written quote within 2 business days.</p></details>
+<details><summary>How much lead time do you need?</summary><p>It depends on the item. Promotional items usually need the most time. Tell us your in-hand date first, and the quote will say what fits and what to order now.</p></details>
+<details><summary>Can you print files we already have?</summary><p>Yes. We check them for press before they go out, and flag anything that will not print well.</p></details>
+<details><summary>Do you design it too?</summary><p>Yes. Design is included when we are already running your event or campaign. For print on its own, design is quoted with the job. A new identity is part of <a href="/creative-services">Creative Services</a>.</p></details>
+<details><summary>We are running for a nomination. Where do we start?</summary><p>Start with the <a href="/services#candidate-nomination-printing-package">Candidate Nomination Printing Package</a> on the rate card. It bundles the cards, buttons and banner a nomination race needs. Lawn signs are quoted with the job.</p></details>
+<details><summary>Can you run the event as well as the print?</summary><p>Yes. See <a href="/conference-desk">The 2027 Conference Desk</a> for the full event, or <a href="/creative-services">Creative Services</a> for the identity, program and signage.</p></details>
+</div>
+</div>
+</section>
+<section aria-labelledby="h-close" class="band t-plum fin" id="csx-printing-book">
+<div class="wrap">
+<p class="cue">Doors open</p>
+<h2 id="h-close">What needs to be in hand, and by when?</h2>
+<p class="lede" style="margin-top:28px">20 minutes on your list, your quantities and your date. A written quote follows within 2 business days.</p>
+<div class="actions">
+<a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=printing&amp;utm_content=printing-close">Plan your print order in 20 minutes <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="link" href="#csx-printing-packages">See what we print</a>
+</div>
+<p class="sig"><span>Printing and Promotional Items</span><span>Won before the doors open.</span></p>
+</div>
+</section>
+<div aria-hidden="true" class="sbar cs-sx-bar" data-sx-bar="" inert=""><p><b>Printing</b>: event, campaign and business print, and promotional items.</p><a class="btn light" href="https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=printing&amp;utm_content=printing-sticky">Plan your print order in 20 minutes</a></div>
+</div>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><symbol id="cs-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></symbol></svg>
+<script>
+(function(){
+  var root=document.getElementById("csx-printing"); if(!root||root.dataset.on) return; root.dataset.on=1; root.classList.add("js");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $=function(s,el){ return (el||root).querySelector(s); }, $$=function(s,el){ return [].slice.call((el||root).querySelectorAll(s)); };
+  var io=null;
+  /* below-the-fold blocks rise in once; everything above the fold is visible at rest */
+  if("IntersectionObserver" in window && !reduce){
+    var vh=innerHeight;
+    io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("pre"); e.target.classList.add("in"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -8% 0px"});
+    $$(".rv,.photo,[data-in]").forEach(function(el){ if(el.getBoundingClientRect().top>vh){ if(el.classList.contains("rv")) el.classList.add("pre"); io.observe(el); } else el.classList.add("in"); });
+    var links=$$(".rail a");
+    var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id); }); } }); },{rootMargin:"-45% 0px -50% 0px"});
+    links.forEach(function(a){ var t=document.getElementById(a.getAttribute("href").slice(1)); if(t) so.observe(t); });
+  } else { $$(".photo,[data-in]").forEach(function(el){ el.classList.add("in"); }); }
+  /* sticky booking bar: moved to <body> so Squarespace block transforms cannot trap position:fixed; shown between hero and close */
+  var bar=$("[data-sx-bar]");
+  if(bar && "IntersectionObserver" in window){
+    var host=document.createElement("div"); host.className="csx csx-printing csx-printing-host"; document.body.appendChild(host); host.appendChild(bar);
+    var hero=$(".hero"), fin=$(".fin"), heroIn=true, finIn=false;
+    var set=function(){ var on=!heroIn&&!finIn; bar.classList.toggle("is-on",on); bar.inert=!on; bar.setAttribute("aria-hidden",on?"false":"true"); };
+    var bo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===hero) heroIn=e.isIntersecting; else finIn=e.isIntersecting; }); set(); });
+    if(hero) bo.observe(hero); if(fin) bo.observe(fin); set();
+  }
+  /* the night: the clock sweeps 6:00, 6:30, 6:45 and rests on room ready */
+  var T=[["6:00",0,180,"room set, sign-in table"],["6:30",180,195,"AV checked, timings printed"],["6:45",270,202.5,"the room is ready, so you can greet members"]];
+  var rows=$$("#csx-printing-night li"),t=$("#csx-printing-t"),tl=$("#csx-printing-tl"),mh=$("#csx-printing-mh"),hh=$("#csx-printing-hh"),arc=$("#csx-printing-arc");
+  function at(i){ var s=T[i]; t.textContent=s[0]; tl.textContent=s[3]; mh.style.transform="rotate("+s[1]+"deg)"; hh.style.transform="rotate("+s[2]+"deg)"; arc.style.strokeDashoffset=(276.5*(1-s[1]/360)).toFixed(1);
+    rows.forEach(function(r,j){ r.className=j<i?"done":(j===i?"now":""); }); }
+  if(!reduce&&t&&rows.length){ at(0); setTimeout(function(){ at(1); },900); setTimeout(function(){ at(2); },1700); }
+  /* the three stops: the line draws across when it comes into view */
+  var st=$("#csx-printing-stops");
+  if(st && io){ if(st.getBoundingClientRect().top>innerHeight){ st.classList.add("pre-line"); var lo=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ st.classList.remove("pre-line"); lo.disconnect(); } },{rootMargin:"0px 0px -15% 0px"}); lo.observe(st); } }
+})();
+</script>
+ Oct 25, 2026: spacing pass + creative layer (built in; safe alongside the sitewide versions) 
+<style data-cs-spacing="" id="cs-spacing">/* Churchill spacing pass (Oct. 25, 2026). Sitewide: closes empty gaps without touching page content. */
+/* 1. Squarespace sections that hold an award page: no extra section padding, no leftover grid height */
+.page-section:has([data-award]){padding-bottom:0!important;min-height:0!important}
+.page-section:has([data-award]) .content-wrapper{padding-bottom:0!important}
+.fluid-engine:has([data-award]){grid-template-rows:auto!important;row-gap:0!important}
+.fluid-engine:has([data-award]) > .fe-block{grid-area:1 / 1 / 2 / -1!important;height:auto!important;align-self:start}
+.fluid-engine:has([data-award]) > .fe-block:not(:has([data-award])){display:none!important} /* empty or old blocks stacked under the page */
+/* 2. Award bands: tighter rhythm (was up to 160px a side) */
+.csx .band{padding-block:clamp(56px,6.5vw,104px)!important}
+.csx .band.hero,.csx .band:first-child{padding-top:clamp(40px,5vw,80px)!important}
+/* 3. Trackers and hub: chapter dividers and section gaps */
+#etk .wrap{gap:clamp(48px,5.5vw,80px)!important}
+#etk .cs-chap,#etkhub .cs-chap{min-height:0!important;padding:clamp(56px,6.5vw,104px) 0!important}
+#etk .hero,#etkhub .intro{padding-bottom:clamp(24px,3vw,48px)!important}
+/* 4. Tracker Weekly: long province names and the "endorsements" heading no longer break mid-word */
+.csx-tracker-weekly .chips{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))!important}
+.csx-tracker-weekly .how-h{font-size:clamp(34px,3.6vw,56px)!important;overflow-wrap:normal!important;hyphens:none!important}
+/* 5. Big section headings fit their column (no "conference-s" breaks) */
+@media (min-width:900px){.csx .h2{font-size:min(5.2vw,76px)!important}}
+@media (max-width:600px){.csx .tix-name{font-size:22px!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}}
+</style>
+<style data-cs-creative="" id="cs-creative">
+:root{--cl-brass:#B08D57;--cl-deep:#7A5F35;--cl-ink:#15171C;--cl-ease:cubic-bezier(.2,.7,.2,1)}
+/* 1. Scroll progress: a brass run-sheet line along the top */
+#cl-progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--cl-brass);z-index:2147483000;pointer-events:none}
+/* 2. Brass cursor dot (fine pointers only; native cursor stays) */
+#cl-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cl-brass);pointer-events:none;z-index:2147483001;opacity:0;transition:width .25s var(--cl-ease),height .25s var(--cl-ease),margin .25s var(--cl-ease),opacity .3s,background-color .25s;mix-blend-mode:normal}
+#cl-dot.on{opacity:.9}
+#cl-dot.big{width:36px;height:36px;margin:-18px 0 0 -18px;background:rgba(176,141,87,.22);box-shadow:inset 0 0 0 1px var(--cl-brass)}
+/* 3. Run-sheet ruler motif on each band's top edge */
+.cl-ruler{position:absolute;left:50%;top:0;width:min(100% - 40px,1240px);transform:translateX(-50%);height:14px;pointer-events:none;color:currentColor;opacity:.22;z-index:0}
+.cl-ruler svg{display:block;width:100%;height:100%}
+.cl-ruler line{stroke:currentColor;stroke-width:1}
+.cl-in .cl-ruler,.cl-ruler.cl-static{animation:cl-draw 1.1s var(--cl-ease) both}
+@keyframes cl-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* 4. Ballot-check watermark on dark closing bands */
+.cl-check{position:absolute;right:clamp(16px,4vw,64px);bottom:clamp(16px,4vw,56px);width:clamp(90px,14vw,200px);height:auto;pointer-events:none;opacity:.12;z-index:0;color:var(--cl-brass)}
+.cl-check path{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160}
+.cl-in .cl-check path{animation:cl-tick 1.2s .2s var(--cl-ease) forwards}
+@keyframes cl-tick{to{stroke-dashoffset:0}}
+.csx .band>*:not(.cl-ruler):not(.cl-check):not(.cl-seal):not(.cl-mark){position:relative;z-index:1}
+/* 5. Paper grain on coloured bands */
+.csx .band.ink,.csx .band.plum,.csx .band.tint,.csx .band.bone,.csx [class*="band t-"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 6. Cue tags: a brass rule draws out from each numbered cue */
+.csx .cue,.csx .kicker{position:relative}
+.cl-cue-rule{display:inline-block;width:0;height:1px;background:currentColor;vertical-align:middle;margin-left:10px;opacity:.6;transition:width .9s .15s var(--cl-ease)}
+.cl-in .cl-cue-rule{width:clamp(24px,5vw,56px)}
+/* 7. Photo treatments: soft duotone at rest, colour on hover, a frame-wipe reveal */
+.cl-photo{transition:filter .6s var(--cl-ease),transform .9s var(--cl-ease),clip-path 1.1s var(--cl-ease)}
+@media (hover:hover) and (pointer:fine){
+  .cl-photo{filter:grayscale(.35) sepia(.12) contrast(1.02)}
+  .cl-photo:hover{filter:none;transform:scale(1.025)}
+}
+.cl-photo.cl-pre{clip-path:inset(6% 6% 6% 6% round 18px)}
+.cl-photo.cl-shown{clip-path:inset(0 0 0 0 round 0)}
+figcaption.cl-cap{transition:opacity .8s .3s,transform .8s .3s var(--cl-ease)}
+figcaption.cl-cap.cl-pre{opacity:0;transform:translateY(6px)}
+/* 8. Interactive moments */
+.cl-tilt{transition:transform .5s var(--cl-ease);transform-style:preserve-3d;will-change:transform}
+.cl-mag{transition:transform .35s var(--cl-ease)}
+.cl-spot>*{transition:opacity .3s}
+.cl-spot:hover>*:not(:hover){opacity:.45}
+.cl-stamp{position:absolute;width:22px;height:22px;right:-30px;top:50%;margin-top:-11px;color:var(--cl-brass);pointer-events:none;opacity:0;transition:opacity .25s}
+.cl-stamp path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s var(--cl-ease)}
+.cl-row:hover .cl-stamp,.cl-row:focus-within .cl-stamp{opacity:1}
+.cl-row:hover .cl-stamp path,.cl-row:focus-within .cl-stamp path{stroke-dashoffset:0}
+/* 9. Badges: rotating seal in each page hero */
+.cl-seal{position:absolute;width:clamp(96px,9vw,132px);aspect-ratio:1;right:clamp(12px,3vw,40px);top:clamp(8px,2vw,28px);z-index:2;pointer-events:none;color:var(--cl-ink)}
+.cl-seal svg{width:100%;height:100%;overflow:visible}
+.cl-seal .ring{animation:cl-spin 28s linear infinite;transform-origin:50% 50%}
+.cl-seal text{font:500 8.6px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;fill:currentColor}
+.cl-seal circle{fill:#FBF9F4;stroke:currentColor;stroke-width:.8}
+.cl-seal path{fill:none;stroke:var(--cl-brass);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cl-spin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.cl-seal{width:78px;top:6px;right:8px}}@media (max-width:420px){.cl-seal{display:none}}
+/* 10. Layers: a stack of run sheets behind the hero instrument card, and the Mark as a deep background layer */
+.cl-stack{box-shadow:12px 12px 0 -1px #EADFC9,24px 24px 0 -2px #DDD5E6,0 30px 60px -30px rgba(21,23,28,.45)!important}
+@media (max-width:700px){.cl-stack{box-shadow:8px 8px 0 -1px #EADFC9,16px 16px 0 -2px #DDD5E6!important}}
+.cl-mark{position:absolute;left:-6vw;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translate3d(0,calc(-50% + var(--cl-py,0px)),0);pointer-events:none;z-index:0;opacity:.055;color:var(--cl-ink)}
+.cl-mark svg{width:100%;height:100%}
+.cl-mark .c{fill:none;stroke:currentColor;stroke-width:22}
+.cl-mark .k{fill:none;stroke:var(--cl-brass);stroke-width:18;opacity:1.6}
+.band.ink .cl-mark,.band.plum .cl-mark{color:#F3EFE7}
+/* trackers: ruler on chapter dividers */
+#etk .cs-chap,#etkhub .cs-chap{position:relative}
+@media (prefers-reduced-motion:reduce){
+  #cl-dot,#cl-progress{display:none}
+  .cl-ruler,.cl-check path,.cl-cue-rule,.cl-photo,figcaption.cl-cap{animation:none!important;transition:none!important;clip-path:none!important;stroke-dashoffset:0!important}
+  .cl-cue-rule{width:clamp(24px,5vw,56px)}
+  .cl-photo.cl-pre,figcaption.cl-cap.cl-pre{opacity:1;transform:none}
+  .cl-tilt,.cl-mag{transform:none!important}
+  .cl-seal .ring{animation:none}
+  .cl-mark{transform:translate3d(0,-50%,0)!important}
+}
+@media print{#cl-dot,#cl-progress,.cl-ruler,.cl-check,.cl-seal,.cl-mark{display:none}}
+</style>
+<script>
+(function(){
+  if(window.__clCreative) return; window.__clCreative=1;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var NS='http://www.w3.org/2000/svg';
+  function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
+  function ruler(){
+    var w=1240,s='<svg viewBox="0 0 '+w+' 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+    for(var x=0;x<=w;x+=20){var h=(x%200===0)?14:(x%100===0)?9:5;s+='<line x1="'+(x+.5)+'" y1="0" x2="'+(x+.5)+'" y2="'+h+'"/>'}
+    return s+'</svg>';
+  }
+  var CHECK='<svg class="cl-check" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M12 54 L44 84 L108 14"/></svg>';
+  var STAMP='<svg class="cl-stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13 L10 19 L20 6"/></svg>';
+  // Footer rescue: a few pages render with an empty Squarespace footer. Borrow the sitewide footer from /about (no scripts copied).
+  ready(function(){
+    var fs=document.getElementById('footer-sections');
+    if(!fs||fs.querySelector('.cs-foot')||!window.fetch||!window.DOMParser) return;
+    fetch('/about',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      if(!h||fs.querySelector('.cs-foot')) return;
+      var d=new DOMParser().parseFromString(h,'text/html'),src=d.getElementById('footer-sections');
+      if(!src||!src.querySelector('.cs-foot')) return;
+      src.querySelectorAll('script,noscript').forEach(function(x){x.remove()});
+      fs.innerHTML=src.innerHTML;
+      fs.querySelectorAll('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
+      fs.querySelectorAll('img[data-src]').forEach(function(i){if(!i.getAttribute('src'))i.setAttribute('src',i.getAttribute('data-src'))});
+    }).catch(function(){});
+  });
+  ready(function(){
+    var pages=document.querySelectorAll('[data-award], #etk, #etkhub');
+    if(!pages.length) return;
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cl-in');e.target.querySelectorAll('.cl-pre').forEach(function(p){p.classList.remove('cl-pre');p.classList.add('cl-shown')});io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'}):null;
+    function watch(el){if(io&&!reduce)io.observe(el);else el.classList.add('cl-in')}
+    pages.forEach(function(root){
+      // bands and tracker chapters: ruler + (on dark closers) check
+      root.querySelectorAll('.band, .cs-chap').forEach(function(b,i){
+        if(b.querySelector(':scope > .cl-ruler')) return;
+        if(i>0){var r=document.createElement('span');r.className='cl-ruler';r.setAttribute('aria-hidden','true');r.innerHTML=ruler();b.insertBefore(r,b.firstChild)}
+        if(/\b(close|fin)\b/.test(b.className)){b.insertAdjacentHTML('beforeend',CHECK)}
+        watch(b);
+      });
+      // cue tags: brass rule
+      root.querySelectorAll('.cue, .kicker').forEach(function(c){
+        if(c.querySelector('.cl-cue-rule')||c.closest('.cl-cue-done')) return;
+        var s=document.createElement('span');s.className='cl-cue-rule';s.setAttribute('aria-hidden','true');c.appendChild(s);c.classList.add('cl-cue-done');
+        if(!c.closest('.band, .cs-chap')) watch(c);
+      });
+      // photos (not logos or icons)
+      if(!root.matches('#etk, #etkhub')) root.querySelectorAll('img').forEach(function(im){
+        var w=+im.getAttribute('width')||0;
+        if(w&&w<600) return;
+        if(im.closest('a[class*="logo"], [class*="logo"], .rail, .cl-photo-skip')) return;
+        im.classList.add('cl-photo');
+        if(!reduce){im.classList.add('cl-pre');var fig=im.closest('figure');if(fig){var cap=fig.querySelector('figcaption');if(cap){cap.classList.add('cl-cap','cl-pre')}}}
+        var host=im.closest('figure')||im.parentElement;watch(host);
+      });
+      // badge: rotating seal + the Mark layer in the hero (award pages only)
+      if(!root.matches('#etk, #etkhub')){
+        var hb=root.querySelector('.band.hero')||root.querySelector('.band');
+        if(hb&&!hb.querySelector('.cl-seal')){
+          var T='Won before the doors open \u00b7 Edmonton, Alberta \u00b7 ';
+          hb.insertAdjacentHTML('beforeend','<span class="cl-seal" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><defs><path id="cl-arc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="57"/><g class="ring"><text><textPath href="#cl-arc">'+T+'</textPath></text></g><path d="M44 61 L55 72 L78 47"/></svg></span>');
+          hb.insertAdjacentHTML('afterbegin','<span class="cl-mark" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><path class="c" d="M153.6 55 A70 70 0 1 0 153.6 145"/><path class="k" d="M80 102 L104 124 L180 52"/></svg></span>');
+          var mk=hb.querySelector('.cl-mark');
+          if(!reduce&&mk){var raf=0;addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=hb.getBoundingClientRect();if(r.bottom>0)mk.style.setProperty('--cl-py',(-r.top*0.18).toFixed(1)+'px')})},{passive:true})}
+        }
+      }
+      if(reduce) return;
+      // hero instrument card: gentle 3D tilt
+      if(fine){
+        var hero=root.querySelector('.band.hero, .hero');
+        if(hero){
+          var cards=[].filter.call(hero.querySelectorAll('div,aside,section,ol,figure'),function(el){
+            var cs=getComputedStyle(el),r=el.getBoundingClientRect();
+            return r.width>260&&r.height>200&&r.width<innerWidth*0.6&&parseFloat(cs.borderTopLeftRadius)>=12&&/rgb\(21, 23, 28\)|rgb\(251, 249, 244\)|rgb\(255, 255, 255\)/.test(cs.backgroundColor)&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!el.closest('.cl-tilt');
+          });
+          var card=cards.sort(function(a,b){return b.getBoundingClientRect().height-a.getBoundingClientRect().height})[0];
+          if(card&&/rgb\(21, 23, 28\)/.test(getComputedStyle(card).backgroundColor)){
+            card.classList.add('cl-tilt','cl-stack');
+            card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*5).toFixed(2)+'deg) rotateX('+(-y*5).toFixed(2)+'deg)'});
+            card.addEventListener('pointerleave',function(){card.style.transform=''});
+          }
+        }
+        // magnetic primary buttons
+        root.querySelectorAll('.btn').forEach(function(b){
+          b.classList.add('cl-mag');
+          b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px'});
+          b.addEventListener('pointerleave',function(){b.style.translate=''});
+        });
+        // stat strips: spotlight the one under the pointer
+        root.querySelectorAll('.strip, .stats, .figs, .nums, .ledger').forEach(function(s){if(s.children.length>=3)s.classList.add('cl-spot')});
+        // index rows: a brass check draws on hover
+        root.querySelectorAll('.index li, .cases li, .case-index li, ol.rows li, .list li').forEach(function(li){
+          if(li.querySelector('.cl-stamp')||getComputedStyle(li).display==='inline') return;
+          if(getComputedStyle(li).position==='static') li.style.position='relative';
+          li.classList.add('cl-row');li.insertAdjacentHTML('beforeend',STAMP);
+        });
+      }
+    });
+    if(reduce) return;
+    // scroll progress
+    var bar=document.createElement('div');bar.id='cl-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+    var tick=false;function prog(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
+    // cursor dot
+    if(fine){
+      var dot=document.createElement('div');dot.id='cl-dot';dot.setAttribute('aria-hidden','true');document.body.appendChild(dot);
+      var tx=0,ty=0,cx=0,cy=0,run=false;
+      function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;dot.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(loop);else run=false}
+      addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;dot.classList.add('on');var t=e.target;dot.classList.toggle('big',!!(t.closest&&t.closest('a,button,summary,[role=button],input,select,textarea,label')));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+      document.addEventListener('pointerleave',function(){dot.classList.remove('on')});
+    }
+  });
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Printing and Promotional Items","serviceType":"Print management and promotional products","url":"https://www.churchillstrategy.ca/printing-promotional-items","provider":{"@id":"https://www.churchillstrategy.ca/#business"},"areaServed":["Edmonton","Alberta","Saskatchewan","Canada"],"description":"Event print, promotional items, campaign print and business print in Edmonton, designed and production-managed by Churchill Strategy. Every job is quoted on quantity, stock, finish and deadline.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Printing and Promotional Items","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Event print"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Promotional items"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Campaign print"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business print"}}]}}</script>
+
+<!-- next block -->
+
+ Churchill Strategy · sitewide infographics and motion (Oct 24, 2026).
+     Paste at the END of the sitewide footer code block (after the existing content).
+     - Adds one full-colour infographic band to Home, Services, Work, About and /agm. Every number is the one already on the site, with its source.
+     - Scroll-in animation for sections, count-up for big numbers, growing bars. Off for visitors who ask for reduced motion.
+     - Brand colours only (Ink, Bone, Brass, Brass tint, Aubergine). No party colours. 
+<style id="ig-css">
+.ig{--ig-b:#15171C;--ig-f:#F3EFE7;--ig-a:#B08D57;--ig-m:rgba(243,239,231,.72);--ig-r:rgba(243,239,231,.18);box-shadow:0 0 0 100vmax var(--ig-b);clip-path:inset(0 -100vmax);background:var(--ig-b);color:var(--ig-f);padding:clamp(72px,9vw,120px) 0;font-family:"Archivo",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+.ig--tint{--ig-b:#EADFC9;--ig-f:#15171C;--ig-a:#7A5F35;--ig-m:#5E594F;--ig-r:rgba(21,23,28,.16)}
+.ig--bone{--ig-b:#F3EFE7;--ig-f:#15171C;--ig-a:#7A5F35;--ig-m:#5E594F;--ig-r:rgba(21,23,28,.14)}
+.ig--plum{--ig-b:#3D2A4E;--ig-f:#F3EFE7;--ig-a:#D9C29A;--ig-m:rgba(243,239,231,.75);--ig-r:rgba(243,239,231,.2)}
+.ig *{box-sizing:border-box}
+.ig__in{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.ig .ig__eye{margin:0 0 14px!important;font:600 13px/1.3 "Archivo",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ig-a)}
+.ig .ig__h{margin:0 0 clamp(32px,4vw,52px)!important;padding:0!important;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;color:var(--ig-f);max-width:20ch;text-wrap:balance}
+.ig__note{margin:28px 0 0;font-size:14px;color:var(--ig-m);max-width:70ch}
+.ig__note a{color:inherit;text-underline-offset:3px}
+.ig a{color:inherit}
+/* timeline */
+.ig-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;position:relative}
+.ig-tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--ig-r)}
+.ig-tl::after{content:"";position:absolute;left:0;top:11px;height:2px;width:var(--p,100%);background:var(--ig-a);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.ig-tl li{position:relative;padding:40px 18px 0 0}
+.ig-tl li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ig-b);border:3px solid var(--ig-a)}
+.ig-tl b{display:block;font:600 13px/1.3 "Archivo",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ig-a);margin-bottom:8px}
+.ig-tl span{display:block;font-size:17px;line-height:1.4}
+.ig-tl small{display:block;margin-top:6px;font-size:14px;color:var(--ig-m)}
+/* ladder */
+.ig-lad{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ig-lad li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.ig-lad .ig-lab{font-size:17px}
+.ig-lad .ig-lab b{display:block;font-weight:600}
+.ig-lad .ig-lab small{font-size:14px;color:var(--ig-m)}
+.ig-lad .ig-pr{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);white-space:nowrap;text-align:right}
+.ig-lad .ig-pr small{display:block;white-space:normal;font:500 12px/1.3 "Archivo",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ig-m)}
+.ig-lad .ig-track{grid-column:1/-1;height:14px;background:var(--ig-r);border-radius:7px;overflow:hidden}
+.ig-bar{display:block;height:100%;width:var(--w);background:var(--ig-a);border-radius:7px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+/* tiles */
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--ig-r);border:1px solid var(--ig-r)}
+.ig-tile{background:var(--ig-b);overflow:hidden;padding:26px 24px 24px;display:grid;gap:10px;align-content:start;min-width:0}
+.ig .ig-tile h3{margin:0!important;font:600 13px/1.35 "Archivo",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ig-a)}
+.ig-big{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(40px,4.6vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ig-tile p{margin:0;font-size:16px;line-height:1.45}
+.ig-tile small{font-size:13px;color:var(--ig-m)}
+.ig-row{display:flex;align-items:center;gap:16px;min-width:0}
+.ig-row > div{min-width:0}
+.ig-row .ig-big{font-size:clamp(34px,3.4vw,44px)}
+.ig-donut{width:84px;height:84px;flex:none;transform:rotate(-90deg)}
+.ig-donut circle{fill:none;stroke-width:12}
+.ig-donut .t{stroke:var(--ig-r)}
+.ig-donut .v{stroke:var(--ig-a);stroke-linecap:butt;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}
+.ig-seats{position:relative;height:16px;background:var(--ig-r);border-radius:3px;overflow:visible}
+.ig-seats .ig-bar{border-radius:3px}
+.ig-seats i{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ig-f)}
+.ig-mini{display:flex;flex-wrap:wrap;gap:14px 26px}
+.ig-mini div{min-width:110px}
+.ig-mini b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:30px;line-height:1.05}
+.ig-mini span{font-size:14px;color:var(--ig-m)}
+/* year list */
+.ig-yrs{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--ig-r)}
+.ig-yrs li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--ig-r)}
+.ig-yrs b{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--ig-a)}
+.ig-yrs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ig-yrs ul li{display:block;padding:0 0 0 18px;border:0;position:relative;font-size:17px}
+.ig-yrs ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--ig-a)}
+.ig-yrs small{color:var(--ig-m);font-size:14px}
+@media (max-width:760px){
+  .ig-tl{grid-template-columns:minmax(0,1fr)}
+  .ig-tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .ig-tl::after{left:7px;top:0;width:2px;height:var(--p,100%);transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
+  .ig-tl li{padding:0 0 26px 36px}
+  .ig-tl li::before{top:2px}
+  .ig-yrs li{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ig-lad .ig-lab{font-size:16px}
+  .ig-lad .ig-pr{font-size:20px}
+  .ig-lad .ig-pr small{max-width:15ch;margin-left:auto}
+  .ig-mini div{min-width:calc(50% - 14px)}
+}
+/* motion: only after the script confirms it can run */
+.mo-ok .mo{opacity:0;transition:opacity .8s ease}
+.mo-ok .mo.mo-in{opacity:1}
+.mo-ok .ig:not(.mo-in) .ig-bar{width:0!important}
+.mo-ok .ig:not(.mo-in) .ig-tl{--p:0%}
+@media (prefers-reduced-motion:reduce){.mo-ok .mo{opacity:1!important;transform:none!important;transition:none!important}.ig-bar,.ig-donut .v,.ig-tl::after{transition:none!important}}
+</style>
+<script>
+(function(){
+  if(window.__csMotion) return; window.__csMotion=1;
+  var P=(window.IG_PATH||location.pathname.replace(/\/+$/,"")||"/").toLowerCase();
+  function donut(pct){ var r=36,c=2*Math.PI*r; return '<svg class="ig-donut" viewBox="0 0 84 84" aria-hidden="true"><circle class="t" cx="42" cy="42" r="'+r+'"/><circle class="v" cx="42" cy="42" r="'+r+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-pct/100)).toFixed(1)+'" data-off="'+(c*(1-pct/100)).toFixed(1)+'" data-c="'+c.toFixed(1)+'"/></svg>'; }
+  function band(kind,eye,h,body,note,label){ return '<section class="ig ig--'+kind+' mo" aria-label="'+label+'"><div class="ig__in"><p class="ig__eye">'+eye+'</p><h2 class="ig__h">'+h+'</h2>'+body+(note?'<p class="ig__note">'+note+'</p>':'')+'</div></section>'; }
+  var IG={
+    home: function(){ return band("tint","The 2027 Conference Desk, step by step","Your season, from booking to the board report.",
+      '<ol class="ig-tl" style="--n:5">'+
+      '<li><b>By December 18</b><span>Book the Desk to hold a January start.</span><small>Three spring conferences a season</small></li>'+
+      '<li><b>January</b><span>We start once you confirm your date, budget range and decision-maker.</span></li>'+
+      '<li><b>First 30 days</b><span>Your full run of show and vendor plan, plus a sponsor deck and tier sheet.</span><small>Late plan? The next monthly fee is waived</small></li>'+
+      '<li><b>Spring</b><span>Your conference, with one producer you can call.</span></li>'+
+      '<li><b>After</b><span>A board-ready wrap-up report and a 2028 date-hold plan.</span></li></ol>',
+      'From $6,000/month on a 6-month term, plus a one-time $9,900 set-up. Guarantee terms: <a href="/terms#guarantees">churchillstrategy.ca/terms</a>.',"How the Conference Desk works, step by step"); },
+    services: function(){
+      var rows=[["One event day","Event Day Support","$1,900","first day",1],["One public meeting","Town Hall and Public Meeting Production","$2,700","from",2],["One AGM","AGM Production","$3,700","from",2.5],["One gala","Gala and Fundraising Dinner Production","$7,800","from",3],["One conference season","The 2027 Conference Desk","$6,000","from, per month · 6 months",4.5],["Your whole year","Event Partner Retainer","$4,000","from, per month · 12 months",6]];
+      return band("ink","Pick the size that fits","One day, one event, or the whole year.",
+      '<ul class="ig-lad">'+rows.map(function(r){ return '<li><span class="ig-lab"><b>'+r[0]+'</b><small>'+r[1]+'</small></span><span class="ig-pr">'+r[2]+'<small>'+r[3]+'</small></span><span class="ig-track"><span class="ig-bar" style="--w:'+(r[4]/6*100).toFixed(0)+'%"></span></span></li>'; }).join("")+'</ul>',
+      'Bar length shows how much of your year we cover, not the price. Starting prices in CAD before GST; venue, catering and AV are paid by you directly.',"Packages by size"); },
+    work: function(){ return band("ink","Results at a glance","What the work added up to.",
+      '<div class="ig-grid">'+
+      '<div class="ig-tile"><h3>International Chinatown Conference 2026</h3><div class="ig-mini"><div><b class="ig-n">350+</b><span>attendees</span></div><div><b class="ig-n">70+</b><span>speakers</span></div><div><b class="ig-n">18</b><span>universities</span></div><div><b class="ig-n">54</b><span>hosts, funders, sponsors and partners</span></div></div><small>Source: the Chinatown Transformation Collaborative\'s recap</small></div>'+
+      '<div class="ig-tile"><h3>Edmonton Dragon Festival 2026</h3><span class="ig-big ig-n">8,500+</span><p>visitors over three days</p><small>By our count</small></div>'+
+      '<div class="ig-tile"><h3>Edmonton Griesbach, 2025 federal</h3><div class="ig-row">'+donut(45.5)+'<div><span class="ig-big ig-n">45.5%</span><p>22,256 votes; seat flipped by a 5,539-vote margin</p></div></div><small>Elections Canada results</small></div>'+
+      '<div class="ig-tile"><h3>Edmonton-Whitemud UCP nomination, 2023</h3><div class="ig-row">'+donut(78)+'<div><span class="ig-big ig-n">78%</span><p>322 of 413 votes, three candidates</p></div></div><small>Results as published</small></div>'+
+      '<div class="ig-tile"><h3>Ward sipiwiyiniwak, 2025 municipal</h3><div class="ig-row">'+donut(30)+'<div><span class="ig-big ig-n">30%</span><p>won after a recount</p></div></div><small>City of Edmonton results</small></div>'+
+      '<div class="ig-tile"><h3>Saskatchewan election, 2024</h3><span class="ig-big ig-n">34 of 61</span><div class="ig-seats" role="img" aria-label="34 of 61 seats; 31 for a majority"><span class="ig-bar" style="--w:55.7%"></span><i style="left:50.8%"></i></div><p>The Saskatchewan Party\'s result, a fifth straight majority. Our role: digital strategist on every campaign announcement.</p><small>Line marks 31 seats, a majority</small></div>'+
+      '</div>',"","Results at a glance"); },
+    about: function(){ return band("tint","Since 2022","Events and campaigns, year by year.",
+      '<ol class="ig-yrs">'+
+      '<li><b>2022</b><ul><li>Churchill Strategy opens in Edmonton.</li></ul></li>'+
+      '<li><b>2023</b><ul><li>Media team at the Conservative Party of Canada policy convention, 2,500+ delegates.</li><li>Dr. Raj Sherman wins the Edmonton-Whitemud UCP nomination.</li></ul></li>'+
+      '<li><b>2024</b><ul><li>Digital strategist on every Saskatchewan Party campaign announcement and the Saskatoon rally.</li><li>The Chinatown Transformation Collaborative\'s online engagement and volunteer sign-ups more than double. <small>(Client\'s Clutch review)</small></li></ul></li>'+
+      '<li><b>2025</b><ul><li>Edmonton Griesbach flipped by a 5,539-vote margin.</li><li>Ward sipiwiyiniwak won after a recount.</li><li>Campaign director, Rahim Jaffer\'s mayoral campaign.</li></ul></li>'+
+      '<li><b>2026</b><ul><li>International Chinatown Conference: five days, two venues, 350+ attendees. <small>(the Chinatown Transformation Collaborative\'s recap)</small></li><li>Edmonton Dragon Festival: 8,500+ visitors over three days. <small>(By our count)</small></li><li>The Dragon Food Tour we curated wins the Chinatown Transformation Collaborative a 2026 Edmonton Tourism Award.</li></ul></li>'+
+      '</ol>',"","Churchill Strategy since 2022"); },
+    agm: function(){ return band("plum","Your AGM, start to finish","Three dates you can plan around.",
+      '<ol class="ig-tl" style="--n:3">'+
+      '<li><b>Within 5 business days of signing</b><span>A member-notice email and an agenda template.</span></li>'+
+      '<li><b>14 days before</b><span>Your full run of show and floor plan.</span><small>Late? $500 off the invoice</small></li>'+
+      '<li><b>On the day</b><span>Registration and sign-in, AV and a producer in the room. You run the vote.</span></li></ol>',
+      'From $3,700 per AGM, travel extra outside Edmonton. Run-of-show promise terms: <a href="/terms#guarantees">churchillstrategy.ca/terms</a>.',"How AGM Production works"); }
+  };
+  var where={"/":["home","#packages","after"],"/home":["home","#packages","after"],"/services":["services","#packages","after"],"/work":["work",'section[aria-labelledby="cs-h-steps"]',"before"],"/about":["about",'section[aria-label="Recent work, by the numbers"]',"after"],"/agm":["agm",'section[aria-labelledby="h-close"]',"before"]}[P];
+  if(where&&!document.querySelector(".ig")){
+    var at=document.querySelector(where[1])||document.querySelector(".cs-close");
+    if(at){ var tmp=document.createElement("div"); tmp.innerHTML=IG[where[0]](); var el=tmp.firstChild; at.parentNode.insertBefore(el, where[2]=="after"&&at.querySelector?at.nextSibling:at); }
+  }
+  // Motion
+  if(!("IntersectionObserver" in window)) return;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("mo-ok");
+  var targets=[].slice.call(document.querySelectorAll(".cs-pg > section, .cs-pg section.cs-sx, .cs-pg section.cs-sec, .cs-pg section.cs-chap, #etk .sec, #etk .cs-chap, #etkhub .card, .ig, .sqs-block-code section.sec, .sqs-block-code section.ch, .sqs-block-code section.bone, .sqs-block-code section.cs-sx, .sqs-block-code section.close"));
+  var vh=window.innerHeight||800;
+  targets.forEach(function(t){ var r=t.getBoundingClientRect(); if(r.top>vh*0.9) t.classList.add("mo"); else t.classList.add("mo-in"); });
+  function parse(s){ var m=String(s).match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/); if(!m) return null; var num=+m[2].replace(/,/g,""); return {pre:m[1],n:num,dec:(m[2].split(".")[1]||"").length,comma:m[2].indexOf(",")>=0,post:m[3]}; }
+  function fmt(v,p){ var s=v.toFixed(p.dec); if(p.comma) s=(+s).toLocaleString("en-CA",{minimumFractionDigits:p.dec,maximumFractionDigits:p.dec}); return p.pre+s+p.post; }
+  function count(el){ if(reduce||el.dataset.done) return; var txt=el.textContent.trim(), p=parse(txt); if(!p||p.n<2) return; el.dataset.done=1; el.setAttribute("aria-label",txt); var t0=null,d=1100;
+    function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/d), e=1-Math.pow(1-k,3); el.textContent=fmt(p.n*e,p); if(k<1) requestAnimationFrame(step); else el.textContent=txt; }
+    requestAnimationFrame(step); }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var t=e.target; t.classList.add("mo-in"); io.unobserve(t);
+      [].forEach.call(t.querySelectorAll(".cs-sx-stats dd, .ig-n, .cs-fig dd"),count);
+      [].forEach.call(t.querySelectorAll(".ig-donut .v"),function(c){ if(reduce) return; var off=c.getAttribute("data-off"); c.style.strokeDashoffset=c.getAttribute("data-c"); requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.strokeDashoffset=off; }); }); });
+    }); },{rootMargin:"0px 0px -10% 0px",threshold:0.08});
+  targets.forEach(function(t){ io.observe(t); });
+  // Stat bands already on screen at load still count up once
+  [].forEach.call(document.querySelectorAll(".cs-sx-stats"),function(s){ var r=s.getBoundingClientRect(); if(r.top<vh&&r.bottom>0) [].forEach.call(s.querySelectorAll("dd"),count); });
+})();
+</script>
