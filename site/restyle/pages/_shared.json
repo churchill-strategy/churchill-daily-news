@@ -171,5 +171,48 @@
    "label": "Read the reviews on Clutch",
    "href": "https://clutch.co/profile/churchill-strategy"
   }
+ },
+ "races": {
+  "type": "tiles",
+  "bg": "dk",
+  "eyebrow": "Races we have run",
+  "h2": "Flipped a federal seat. *Won a council ward on a recount.*",
+  "items": [
+   {
+    "k": "2025 federal",
+    "n": "5,539",
+    "h": "Vote margin, Edmonton Griesbach",
+    "p": "Flipping the seat for Kerry Diotte: 22,256 votes (45.5%), Elections Canada"
+   },
+   {
+    "k": "2025 municipal",
+    "n": "30%",
+    "h": "Ward sipiwiyiniwak",
+    "p": "Thu Parmar's winning share, after a recount"
+   },
+   {
+    "k": "2023 UCP nomination",
+    "n": "Won",
+    "h": "Edmonton-Whitemud",
+    "p": "Dr. Raj Sherman won the nomination"
+   },
+   {
+    "k": "2024 provincial",
+    "n": "Every",
+    "h": "Saskatchewan Party announcement",
+    "p": "Digital Strategist for every announcement and the Saskatoon rally, plus the war room"
+   }
+  ],
+  "credit": "On Diotte and Parmar we were strategy lead: brand and digital, print, war room and GOTV."
+ },
+ "compliance": {
+  "type": "split",
+  "bg": "sd",
+  "eyebrow": "Compliance",
+  "number": false,
+  "h2": "Authorized, *and on your lists only.*",
+  "body": [
+   "Campaign ads carry the authorization statements Elections Alberta, Elections Saskatchewan or Elections Canada require, approved by your official agent or chief financial officer. Calling programs follow CRTC rules and, in federal elections, Voter Contact Registry requirements. Your campaign stays responsible for its own lists. We never offer, sell or supply voter data."
+  ]
  }
 }
