@@ -1,0 +1,22 @@
+{"page": "Partners",
+ "cover": {"eyebrow": "For agencies and public affairs firms",
+  "h1": "Your clients' events, *produced under your lead.*",
+  "lead": "A client event can pull your team off the account for weeks. Agencies and government relations firms bring us in to produce their clients' announcements, receptions, town halls, AGMs and conferences. You keep the client and the strategy.",
+  "cta": {"label": "Talk about a partnership"}, "link": {"label": "See the work", "href": "/work"},
+  "fine": "Proposal in 2 business days. Your client stays yours, in writing: we never pitch them other work ([terms](/terms#guarantees)).",
+  "sheet": {"label": "Partner sheet", "big": "3", "title": "ways to work together", "items": [["01", "Refer the client: we contract"], ["02", "Bring us in: you contract"], ["03", "Courtesy referral: referrals back"], ["·", "Suppliers bill the client"]]}},
+ "sections": [
+  {"type": "split", "eyebrow": "The rule we keep", "h2": "You keep the client. *We never pitch them.*",
+   "statement": "Not for any other work, including government relations and marketing. And on campaigns, one side of a race at a time."},
+  {"type": "cards", "bg": "sd", "eyebrow": "Three ways to work together", "h2": "Pick the one *that fits the client.*",
+   "items": [
+    {"k": "We contract · Your fee 10%, first 12 months", "h": "Refer the client", "p": "You introduce us. We contract and run the event at our published prices, and keep you in the loop. We pay you 10% of the fees we collect in the client's first 12 months."},
+    {"k": "You contract · Partner rate, in writing", "h": "Bring us in", "p": "You contract your client. We produce under your lead, as your production team, at a partner rate below our published prices, confirmed in writing."},
+    {"k": "No fee either way", "h": "Courtesy referral", "p": "When a client needs work outside our packages, we send it to you."}]},
+  {"type": "split", "eyebrow": "What we produce for partners", "h2": "Announcements, receptions, town halls, *AGMs and conferences.*",
+   "statement": "From venue hold to strike, with a name next to every job.",
+   "body": ["Suppliers bill the client directly, and the plan guarantee goes to whoever holds the contract. [Guarantee terms](/terms#guarantees)"],
+   "link": {"label": "Free for your client's next announcement: the run-of-show template", "href": "/announcement-template"}},
+  {"use": "proof"},
+  {"type": "close", "eyebrow": "Your client, your lead", "h2": "Have a client event *coming up?*", "lead": "20 minutes on the client, the date and the goal. Your client stays yours, in writing.",
+   "cta": {"label": "Plan your client's event in 20 minutes"}, "link": {"label": "See the work", "href": "/work"}}]}
