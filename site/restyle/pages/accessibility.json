@@ -1,0 +1,110 @@
+{
+ "page": "Accessibility",
+ "cover": {
+  "eyebrow": "Accessibility · Updated November 8, 2026",
+  "h1": "Accessibility statement",
+  "lead": "How we work to make this website usable for everyone, the standard we aim for, the gaps we know about, and how to get anything here in another format.",
+  "link": {
+   "label": "Jump to the contents",
+   "href": "#contents"
+  }
+ },
+ "sections": [
+  {
+   "type": "table",
+   "id": "contents",
+   "eyebrow": "Contents · 5 sections",
+   "number": false,
+   "h2": "Contents.",
+   "head": [
+    "Section"
+   ],
+   "rows": [
+    [
+     "[01 · Our standard](#our-standard)"
+    ],
+    [
+     "[02 · What we have done](#what-we-have-done)"
+    ],
+    [
+     "[03 · Known gaps](#known-gaps)"
+    ],
+    [
+     "[04 · Other formats](#other-formats)"
+    ],
+    [
+     "[05 · Tell us about a problem](#contact)"
+    ]
+   ]
+  },
+  {
+   "type": "raw",
+   "id": "our-standard",
+   "bg": "pp",
+   "eyebrow": "§ 01",
+   "number": false,
+   "h2": "Our standard",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>We want everyone to be able to read this website, follow our election and city trackers, and book a call with us, including people who use a screen reader, keyboard navigation, screen magnification or high-contrast settings.</p><p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA, the standard published by the World Wide Web Consortium. We consider the site partly conformant: we check it ourselves, and it has not had an independent accessibility audit.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "what-we-have-done",
+   "bg": "sd",
+   "eyebrow": "§ 02",
+   "number": false,
+   "h2": "What we have done",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<ul><li>Text contrast: on November 8, 2026 we checked every page in our sitemap, on desktop and on phone screens, with an automated WCAG checker, and fixed every piece of text that fell below Level AA.</li><li>Images: every image has a text description, or is marked as decorative so screen readers skip it.</li><li>Structure: each page has one main heading, with section headings under it, so you can move through a page by heading.</li><li>Motion: scroll animations switch off when your device is set to reduce motion.</li><li>Policies: this page, our privacy policy and our terms can be printed or saved as a PDF.</li></ul><p>We check the site again when we add or change pages.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "known-gaps",
+   "bg": "pp",
+   "eyebrow": "§ 03",
+   "number": false,
+   "h2": "Known gaps",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<ul><li>Charts and maps on our election and city trackers are visual. Some figures also appear in tables, but not all.</li><li>Live tracker data loads a moment after the page opens, so a screen reader may read the page before every figure appears.</li><li>Downloadable templates and documents may not meet the standard yet.</li><li>Some parts come from services we use but do not control, including Squarespace forms and sign-up boxes and Calendly booking. Their accessibility depends on those providers.</li></ul><p>If any of these gets in your way, ask us for the information in another format.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "other-formats",
+   "bg": "sd",
+   "eyebrow": "§ 04",
+   "number": false,
+   "h2": "Other formats",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>We can send any page, tracker figure or document as plain text in an email, go through it with you by phone, or book your 20-minute call by email or phone instead of through the online booking page. Tell us what works for you.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "contact",
+   "bg": "pp",
+   "eyebrow": "§ 05",
+   "number": false,
+   "h2": "Tell us about a problem",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>If something on this site does not work for you, email Winston Pon at <a href=\"mailto:winston.pon@churchillstrategy.ca\">winston.pon@churchillstrategy.ca</a> or call <a href=\"tel:+17807082807\">780-708-2807</a>. It helps to include the page address and what happened. We read every message and will reply by email or phone, whichever you prefer.</p>"
+  },
+  {
+   "type": "close",
+   "eyebrow": "Questions",
+   "h2": "Questions? *Ask Winston.*",
+   "lead": "winston.pon@churchillstrategy.ca · 780-708-2807",
+   "cta": {
+    "label": "Email Winston",
+    "href": "mailto:winston.pon@churchillstrategy.ca"
+   },
+   "link": {
+    "label": "Call 780-708-2807",
+    "href": "tel:+17807082807"
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "page": "Privacy",
+ "cover": {
+  "eyebrow": "Privacy · Updated October 23, 2026",
+  "h1": "Privacy policy",
+  "lead": "How Churchill Strategy collects, uses and protects personal information, in line with Alberta’s Personal Information Protection Act.",
+  "link": {
+   "label": "Jump to the contents",
+   "href": "#contents"
+  }
+ },
+ "sections": [
+  {
+   "type": "table",
+   "id": "contents",
+   "eyebrow": "Contents · 9 sections",
+   "number": false,
+   "h2": "Contents.",
+   "head": [
+    "Section"
+   ],
+   "rows": [
+    [
+     "[01 · What we collect](#what-we-collect)"
+    ],
+    [
+     "[02 · How we use it](#how-we-use-it)"
+    ],
+    [
+     "[03 · Who we share it with](#who-we-share-it-with)"
+    ],
+    [
+     "[04 · Client lists and voter data](#client-lists-and-voter-data)"
+    ],
+    [
+     "[05 · Cookies and third-party services](#cookies-and-third-party-services)"
+    ],
+    [
+     "[06 · How long we keep it](#how-long-we-keep-it)"
+    ],
+    [
+     "[07 · How we protect it](#how-we-protect-it)"
+    ],
+    [
+     "[08 · Your choices](#your-choices)"
+    ],
+    [
+     "[09 · Contact](#contact)"
+    ]
+   ]
+  },
+  {
+   "type": "raw",
+   "id": "what-we-collect",
+   "bg": "pp",
+   "eyebrow": "§ 01",
+   "number": false,
+   "h2": "What we collect",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<ul><li>What you send us through the contact form, email or phone: your name, email, phone number, organization and message.</li><li>What you enter when you book a call through Calendly.</li><li>What you enter when you sign up for the Spring 2027 Conference Countdown: your name and email, and any other details the form asks for, such as your organization or event date. The same applies to the 2027 Campaign Readiness Checklist: your name, email and, if you choose, your campaign or organization.</li><li>Basic website analytics from Squarespace, such as pages visited and the type of device, which do not identify you by name. If you accept analytics cookies, we may also use Google Analytics and the Meta pixel to measure visits and the results of our ads.</li><li>For clients: the information needed to deliver the work, such as delegate, speaker, volunteer or member contact lists you share with us.</li></ul>"
+  },
+  {
+   "type": "raw",
+   "id": "how-we-use-it",
+   "bg": "sd",
+   "eyebrow": "§ 02",
+   "number": false,
+   "h2": "How we use it",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<ul><li>To reply to you and schedule calls.</li><li>To deliver the services you hire us for, invoice you and keep required business records.</li><li>To improve the website.</li></ul><p>If you sign up for the countdown, we email you the countdown and a short series of planning emails. If you ask for the readiness checklist and tick the consent box, we may send occasional emails about campaign events. Both lists are run in line with Canada’s Anti-Spam Legislation. Every email has an unsubscribe link, and you can opt out at any time. We do not add you to any other mailing list unless you ask us to.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "who-we-share-it-with",
+   "bg": "pp",
+   "eyebrow": "§ 03",
+   "number": false,
+   "h2": "Who we share it with",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>We do not sell or rent personal information. We share it only with service providers who help us run the business, such as our website host (Squarespace), scheduling tool (Calendly), email provider and customer relationship tool (HubSpot), and with contractors working on your project who are bound to keep it confidential. Some of these providers store data outside Canada, including in the United States, where it may be subject to local law. We also disclose information when the law requires it.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "client-lists-and-voter-data",
+   "bg": "sd",
+   "eyebrow": "§ 04",
+   "number": false,
+   "h2": "Client lists and voter data",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>Lists our clients share with us, such as delegate or member lists, belong to the client. We use them only to deliver that client’s work and delete or return them when the work ends. We never sell or supply voter data to anyone. The Voter Data Management System we offer is a tool for a campaign’s own lists, which the campaign is responsible for obtaining and using lawfully.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "cookies-and-third-party-services",
+   "bg": "pp",
+   "eyebrow": "§ 05",
+   "number": false,
+   "h2": "Cookies and third-party services",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>Squarespace, our website host, sets cookies needed to run the site and to count visits. Our pages load typefaces from Google Fonts (Archivo, Fraunces, Inter and IBM Plex Mono) and Adobe Fonts, and icons from Font Awesome, which shares your IP address with Google, Adobe and Fonticons. The election trackers read their figures from public Google Sheets, which also shares your IP address with Google. Our pages load Google AdSense, which may use cookies to show and measure ads; you can manage ad personalization at adssettings.google.com. The Dragon Festival video loads from Facebook only after you press play, the Vote to Stay video on our Work page loads from X, and booking a call takes you to Calendly. Google Analytics and the Meta pixel load only after you accept analytics cookies. Each of these services has its own privacy policy. You can change your choice at any time through the cookie banner on this site, or block and delete cookies in your browser settings.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "how-long-we-keep-it",
+   "bg": "sd",
+   "eyebrow": "§ 06",
+   "number": false,
+   "h2": "How long we keep it",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>We keep countdown sign-ups until you unsubscribe, then remove you from the list. We keep enquiries for up to two years, and client records for as long as tax and business law requires, usually seven years. After that we delete them.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "how-we-protect-it",
+   "bg": "pp",
+   "eyebrow": "§ 07",
+   "number": false,
+   "h2": "How we protect it",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>We use password-protected accounts with two-step verification, limit access to the people working on your project, and use reputable providers with their own security safeguards.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "your-choices",
+   "bg": "sd",
+   "eyebrow": "§ 08",
+   "number": false,
+   "h2": "Your choices",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>You can ask to see the personal information we hold about you, ask us to correct it, or withdraw consent to its use, subject to legal limits. Email us and we will reply within 30 days. If you are not satisfied, you can contact the Office of the Information and Privacy Commissioner of Alberta.</p>"
+  },
+  {
+   "type": "raw",
+   "id": "contact",
+   "bg": "pp",
+   "eyebrow": "§ 09",
+   "number": false,
+   "h2": "Contact",
+   "cls": "prose legal",
+   "narrow": true,
+   "html": "<p>Winston Pon, Principal and privacy contact<br/><a href=\"mailto:winston.pon@churchillstrategy.ca\">winston.pon@<wbr>churchillstrategy.ca</wbr></a> · <a href=\"tel:+17807082807\">780-708-2807</a><br/>Churchill Strategy, Edmonton, Alberta</p>"
+  },
+  {
+   "type": "close",
+   "eyebrow": "Questions",
+   "h2": "Questions? *Ask Winston.*",
+   "lead": "winston.pon@churchillstrategy.ca · 780-708-2807",
+   "cta": {
+    "label": "Email Winston",
+    "href": "mailto:winston.pon@churchillstrategy.ca"
+   },
+   "link": {
+    "label": "Call 780-708-2807",
+    "href": "tel:+17807082807"
+   }
+  }
+ ]
+}

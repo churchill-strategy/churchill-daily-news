@@ -142,7 +142,8 @@ def section(sec, n, slug, i):
         inner += f'<div class="w press-wrap">{press}</div>' if press else ""
     elif kind == "raw":  # forms, embeds and live widgets, kept as they are
         rh = (ROOT / "pages" / "raw" / sec["file"]).read_text() if sec.get("file") else sec["html"]
-        inner = f'<div class="w">{top}<div class="raw" style="margin-top:32px">{rh}</div></div>'
+        wrap = f'<div class="w{" nar" if sec.get("narrow") else ""}">' if True else ""
+        inner = f'{wrap}{top}<div class="{sec.get("cls", "raw")}" style="margin-top:32px">{rh}</div></div>'
     elif kind == "close":
         tl = "".join(f'<div><span class="mono">{t(x["k"])}</span>{t(x["p"])}</div>' for x in sec.get("timeline", []))
         inner = f'<div class="w">{ey}{h2}{lead}{row(sec, slug, "close")}' + (f'<div class="tl">{tl}</div>' if tl else "") + "</div>"
