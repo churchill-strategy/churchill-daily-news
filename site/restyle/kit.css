@@ -161,3 +161,6 @@ html body .fluid-engine:has(.cst){display:flex!important;flex-direction:column}
 html body .fluid-engine:has(.cst) > .fe-block{width:100%}
 html body .fluid-engine:has(.cst) > .fe-block:has(.cst){order:-1}
 html body .fluid-engine:has(.cst) > .fe-block:not(:has(.sqs-block-code)){max-width:760px;margin:0 auto 72px;padding:0 24px;box-sizing:border-box}
+/* Dec 13: no section padding above or below a rebuilt page (some pages had 84px set in the editor, which showed as a white strip under the header) */
+html body section.page-section:has(.cst) > .content-wrapper{padding-top:0!important;padding-bottom:0!important}
+.cst .g2>*{min-width:0}
