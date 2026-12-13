@@ -1,0 +1,9 @@
+<div class="calendly-inline-widget" data-url="https://calendly.com/churchillstrategy/20-minute-call?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=000000&amp;utm_source=churchillstrategy.ca&amp;utm_medium=website&amp;utm_campaign=contact&amp;utm_content=contact-embed" style="min-width:280px;height:700px;"></div>
+<script>
+/* Nov 10 2026: the booking calendar is large, so it loads only when the visitor scrolls near it (or arrives on #book). */
+(function(){var w=document.querySelector('.calendly-inline-widget');if(!w)return;var done=0;function load(){if(done)return;done=1;var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s)}
+if(location.hash==='#book'||!('IntersectionObserver' in window)){load();return}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'700px 0px'}).observe(w);
+addEventListener('hashchange',function(){if(location.hash==='#book')load()});
+})();
+</script>

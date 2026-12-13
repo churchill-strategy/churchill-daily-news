@@ -1,0 +1,23 @@
+{"page": "Join the bench",
+ "cover": {"eyebrow": "Join the bench",
+  "h1": "Work our events *and campaigns.*",
+  "lead": "Churchill Strategy is one principal and a bench of freelancers, brought in as each job needs it: from a one-night town hall to a five-day international conference. If you're good at one of the jobs below, we'd like to meet you before the spring.",
+  "cta": {"label": "Apply to join", "href": "#apply"}, "link": {"label": "See the work", "href": "/work"}},
+ "sections": [
+  {"type": "cards", "eyebrow": "Who we call", "h2": "The jobs *on the bench.*",
+   "items": [
+    {"k": "Event day", "h": "Producers and stage managers", "p": "Run a room from the run of show: cues, speakers, timing and the crew."},
+    {"k": "Event day", "h": "AV and technical crew", "p": "Sound, projection, lighting and streaming for conferences, AGMs and galas."},
+    {"k": "Event day", "h": "Registration and volunteer leads", "p": "Sign-in, badges, volunteer briefings and the front door."},
+    {"k": "Creative", "h": "Photographers and videographers", "p": "Event coverage, speaker portraits and short clips for social."},
+    {"k": "Creative", "h": "Designers", "p": "Event identity, signage, programs, sponsor decks and social graphics."},
+    {"k": "Creative", "h": "Writers and social media", "p": "Speaker bios, member emails, media releases and live posting."},
+    {"k": "Campaigns", "h": "Field organizers", "p": "Canvass, phones and get-out-the-vote. Tell us if you'd rather work events only."}]},
+  {"type": "steps", "bg": "sd", "eyebrow": "How it works", "h2": "From a note *to a job.*",
+   "items": [
+    {"h": "Send a short note", "p": "Your role, where you're based, when you're free in spring 2027, and a link to your work or a résumé."},
+    {"h": "We'll talk when a job fits", "p": "A 20-minute call about the event, the date and what we need from you."},
+    {"h": "Every job starts in writing", "p": "The scope, the date and the fee before you start, and the run of show before event day."}]},
+  {"type": "split", "id": "apply", "bg": "pl", "eyebrow": "Doors open", "number": false, "h2": "Tell us what *you do best.*",
+   "statement": "Fill in the form below and Winston will read it. We reply when a job fits.",
+   "link": {"label": "Prefer email? Write with \"Join the bench\" in the subject", "href": "mailto:winston.pon@churchillstrategy.ca?subject=Join%20the%20bench"}}]}

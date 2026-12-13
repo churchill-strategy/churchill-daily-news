@@ -141,3 +141,17 @@
 .cst .press-wrap details{margin-top:16px}
 .cst .press-wrap .press{padding:0!important;margin:0!important;background:none!important;border:0!important;width:auto!important;max-width:none!important}
 .cst .press-wrap .press-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.cst .press-all .ngrp{margin-top:48px}.cst .press-all .ngrp:first-child{margin-top:0}
+.cst .press-all h3 span{--cs-done:1;font:400 12px var(--M)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:10px}
+.cst .press-all .note{margin-top:8px;font-size:15px}
+.cst .press-all ul.news{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.cst .press-all ul.news li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rd);font-size:16px;line-height:1.35}
+.cst .press-all ul.news li::before{display:none!important}
+.cst .press-all ul.news small{--cs-done:1;font:400 12px/1.4 var(--M)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cst .press-all ul.news a{color:inherit;text-decoration:none}
+.cst .press-all ul.news li:hover{border-color:var(--gold)}
+.cst .press-all details{margin-top:12px}
+.cst dl.facts{display:grid;grid-template-columns:200px 1fr;margin-top:32px;border-top:1px solid var(--ink)}
+.cst dl.facts dt,.cst dl.facts dd{padding:14px 0;border-bottom:1px solid var(--rule)}
+.cst dl.facts dt{--cs-done:1;font:400 12px/1.6 var(--M)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:600px){.cst dl.facts{grid-template-columns:1fr}.cst dl.facts dt{border-bottom:0;padding-bottom:0}}
