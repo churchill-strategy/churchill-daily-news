@@ -214,5 +214,56 @@
   "body": [
    "Campaign ads carry the authorization statements Elections Alberta, Elections Saskatchewan or Elections Canada require, approved by your official agent or chief financial officer. Calling programs follow CRTC rules and, in federal elections, Voter Contact Registry requirements. Your campaign stays responsible for its own lists. We never offer, sell or supply voter data."
   ]
+ },
+ "guides": {
+  "type": "cards",
+  "bg": "sd",
+  "eyebrow": "More planning guides",
+  "number": false,
+  "h2": "Keep *planning.*",
+  "items": [
+   {
+    "k": "Associations",
+    "h": "How to run an AGM in Alberta",
+    "p": "Notice, quorum, agenda and voting.",
+    "href": "/agm-guide-alberta",
+    "more": "Read the guide"
+   },
+   {
+    "k": "Venues",
+    "h": "Edmonton conference venues",
+    "p": "By room size and budget.",
+    "href": "/edmonton-conference-venues",
+    "more": "Read the guide"
+   },
+   {
+    "k": "Sponsors",
+    "h": "How to build a sponsor package",
+    "p": "Tiers, prices and the deck.",
+    "href": "/sponsor-package-guide",
+    "more": "Read the guide"
+   },
+   {
+    "k": "Budgets",
+    "h": "How to budget a conference",
+    "p": "Lines, venue charges and timing.",
+    "href": "/conference-budget-guide",
+    "more": "Read the guide"
+   },
+   {
+    "k": "Galas",
+    "h": "Gala run of show",
+    "p": "Minute by minute, with a free template.",
+    "href": "/gala-run-of-show",
+    "more": "Read the guide"
+   },
+   {
+    "k": "Public meetings",
+    "h": "How to run a town hall",
+    "p": "Format, room, sound and the moderator.",
+    "href": "/town-hall-guide",
+    "more": "Read the guide"
+   }
+  ]
  }
 }
