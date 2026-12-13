@@ -1,0 +1,26 @@
+/* cs-skin-css (Dec 13): brings newsletter issues to the template look without touching their wording.
+   Monday / Big Cities / Municipal Insights = .csx-ins ; Before the Doors = article.btd */
+html body:has(.csx-ins, article.btd) :is(.cl-mark, .cl-seal, .cl-stamp){display:none!important}
+/* layout: template column, left aligned */
+html body .csx-ins{--display:"Archivo","Helvetica Neue",Arial,sans-serif}
+html body .csx-ins .wrap{max-width:1200px;margin:0 auto;padding-inline:max(24px,4vw)}
+html body .csx-ins .wrap > *{max-width:760px}
+html body .csx-ins .wrap.wide > *{max-width:none}
+/* hero: dark cover like the template */
+html body .csx-ins > .band:first-child{--bg:#15171C;color:#F3EFE7;padding-block:clamp(72px,10vw,140px)}
+html body .csx-ins > .band:first-child h1{color:#F3EFE7;font-family:var(--display);font-weight:600;letter-spacing:-.02em;max-width:18ch}
+html body .csx-ins > .band:first-child .lede{color:rgba(243,239,231,.82)}
+html body .csx-ins > .band:first-child :is(.cue, .meta, .meta span){color:#B08D57}
+/* section banners (images of the heading) give way to the real heading in template type */
+html body .csx-ins .band > .wrap > img:first-child{display:none!important}
+html body .csx-ins .band > .wrap > :is(p.cue, h2)[style]{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
+html body .csx-ins .band > .wrap > h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.02em}
+/* cards and boxes square, hairline like the template */
+html body .csx-ins :is(.card, figure, .box){border-radius:0!important;box-shadow:none!important;border:1px solid rgba(21,23,28,.14)}
+html body .csx-ins .band.ink :is(.card, figure, .box){border-color:rgba(243,239,231,.18)}
+/* Before the Doors: the issue title becomes a dark cover */
+html body:has(article.btd) .blog-item-top-wrapper{background:#15171C;box-shadow:0 0 0 100vmax #15171C;clip-path:inset(0 -100vmax);padding-block:clamp(56px,8vw,112px);margin-bottom:48px}
+html body:has(article.btd) .blog-item-top-wrapper :is(h1, .entry-title){color:#F3EFE7!important;font-weight:600;letter-spacing:-.02em}
+html body:has(article.btd) .blog-item-top-wrapper :is(a, span, time, .blog-meta-item){color:#B08D57!important}
+html body article.btd :is(.due, .btd-fig, .btd-hero){border-radius:0!important}
+html body article.btd .btd-fig{border-color:rgba(21,23,28,.14)}
