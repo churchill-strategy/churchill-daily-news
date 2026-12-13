@@ -1,0 +1,28 @@
+{"page": "Rallies",
+ "cover": {"eyebrow": "Announcement and rally production in Alberta · From $2,700",
+  "h1": "Your announcement, *staged for the cameras.*",
+  "lead": "One producer handles the site, staging, visuals, media riser, run of show and advance. Winston was Digital Strategist for every announcement of the Saskatchewan Party's 2024 campaign, and for its Saskatoon rally.",
+  "cta": {"label": "Plan your announcement in 20 minutes"}, "link": {"label": "See every package", "href": "/services#political-events"},
+  "fine": "From $2,700 per event, plus travel. Campaign Events Desk from $10,000 a month plus a one-time $1,500 set-up. Proposal in 2 business days.",
+  "sheet": {"label": "Announcement day, in order", "big": "04", "title": "cues on the run of show", "items": [["01", "Advance and site walk"], ["02", "Staging, riser and visuals"], ["03", "Media arrive"], ["04", "Live on air"]]}},
+ "sections": [
+  {"type": "band", "n": "14 days", "text": "**Run-of-show promise.** Your run of show 14 days before the event, or $500 off the invoice. [Full terms](/terms#guarantees)"},
+  {"type": "steps", "eyebrow": "What you get", "h2": "A settled site. A set for the cameras. *A start on time.*",
+   "items": [
+    {"h": "Before the day: the site settled", "p": "The site and the advance, settled before the day."},
+    {"h": "Before the day: a set built for cameras", "p": "Staging, visuals and a media riser, set to the run of show."},
+    {"h": "On the day: a start on time", "p": "The run of show, from arrivals to the last camera."}],
+   "link": {"label": "Free: the announcement run-of-show template", "href": "/announcement-template"}},
+  {"use": "proof"},
+  {"type": "split", "bg": "sd", "eyebrow": "A full campaign of events", "h2": "The Campaign Events Desk.",
+   "statement": "Every announcement and rally for a campaign or writ period, from $10,000 a month plus a one-time $1,500 set-up.",
+   "link": {"label": "See the political packages", "href": "/services#political-events"}},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "What does it include?", "a": "Site, staging, visuals, media riser, run of show and advance for one announcement or rally."},
+    {"q": "What does it cost?", "a": "From $2,700 per event, plus travel."},
+    {"q": "Who have you worked with?", "a": "Conservative parties in Alberta, Saskatchewan and federally. See our [case studies](/work)."},
+    {"q": "Is there something free to start with?", "a": "Yes. The [announcement run-of-show template](/announcement-template): seven days out to the clips after, with a timed day-of table."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "On air", "h2": "When is your *next announcement?*", "lead": "20 minutes on the site, the date and the media. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your announcement in 20 minutes"}, "link": {"label": "See every package", "href": "/services#political-events"}}]}

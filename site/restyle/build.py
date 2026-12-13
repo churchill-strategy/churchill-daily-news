@@ -15,9 +15,12 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 BANNED = ["—", "– ", " - "]  # em dash, spaced en dash, spaced hyphen
 
 
+SLUG = ""
+
+
 def t(s):
     """Inline text: escape, then allow **bold**, *em* and [label](href)."""
-    s = html.escape(s or "", quote=False)
+    s = html.escape((s or "").replace("{slug}", SLUG), quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
     return re.sub(r"\[(.+?)\]\((.+?)\)", lambda m: f'<a href="{html.escape(m[2])}">{m[1]}</a>', s)
@@ -159,6 +162,12 @@ def cover(c, slug):
     cap = f'<p class="mono cap">{t(c["credit"])}</p>' if c.get("credit") else ""
     fine = f'<p class="sm mut" style="margin-top:28px;max-width:56ch">{t(c["fine"])}</p>' if c.get("fine") else ""
     aside = f'<aside class="sheet">{c["aside_html"]}</aside>' if c.get("aside_html") else (card(c["card"], slug, "hero-card") if c.get("card") else "")
+    if c.get("sheet"):  # run-of-show card: {"label", "title", "items": [[time, line], ...], "note"}
+        sh = c["sheet"]
+        rows = "".join(f'<li><span>{t(a)}</span>{t(b)}<span></span></li>' for a, b in sh["items"])
+        aside = (f'<aside class="sheet" aria-label="{html.escape(sh.get("title", ""))}"><p class="mono" style="color:var(--gold)">{t(sh["label"])}</p>'
+                 f'<div class="wk"><b>{t(sh["big"])}</b><span>{t(sh.get("title", ""))}</span></div><ol>{rows}</ol>'
+                 + (f'<p class="sm mut" style="margin-top:14px">{t(sh["note"])}</p>' if sh.get("note") else "") + "</aside>")
     left = f'<div>{eyebrow(0, c["eyebrow"])}{head(c["h1"], "h1", f"cst-{slug}-h1")}<p class="lead" style="margin-top:28px">{t(c["lead"])}</p>{row(c, slug, "hero")}{fine}</div>'
     grid = f'<div class="w g2">{left}{aside}</div>' if aside else f'<div class="w">{left}</div>'
     tail = f'<div class="w">{stats}{cap}</div>' if stats or cap else ""
@@ -166,9 +175,13 @@ def cover(c, slug):
 
 
 def build(slug):
+    global SLUG
+    SLUG = slug
     o = json.loads((ROOT / "pages" / f"{slug}.json").read_text(encoding="utf-8"))
     n, parts = 0, [cover(o["cover"], slug)]
-    for i, s in enumerate(o.get("sections", []), 1):
+    shared = json.loads((ROOT / "pages" / "_shared.json").read_text(encoding="utf-8"))
+    secs = [dict(shared[s["use"]], **{k: v for k, v in s.items() if k != "use"}) if "use" in s else s for s in o.get("sections", [])]
+    for i, s in enumerate(secs, 1):
         if s.get("eyebrow") and s.get("number", True) and s["type"] not in ("band", "close", "raw"):
             n += 1
         parts.append(section(s, n, slug, i))
@@ -183,6 +196,6 @@ def build(slug):
 
 
 if __name__ == "__main__":
-    slugs = sys.argv[1:] or sorted(p.stem for p in (ROOT / "pages").glob("*.json"))
+    slugs = sys.argv[1:] or sorted(p.stem for p in (ROOT / "pages").glob("*.json") if not p.stem.startswith("_"))
     for s in slugs:
         print(s, build(s))

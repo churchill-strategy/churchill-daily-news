@@ -1,0 +1,26 @@
+{"page": "AGM",
+ "cover": {"eyebrow": "AGM planning and production in Alberta · From $3,700",
+  "h1": "Your AGM, with the room *ready at 6:45.*",
+  "lead": "An AGM runs on a clock: notice to members, quorum and a room waiting on the agenda. One producer runs the run of show and floor plan, agenda timing, sign-in and AV, and is on site on the day. You run the vote.",
+  "cta": {"label": "Plan your AGM in 20 minutes"}, "link": {"label": "See every package", "href": "/services#events"},
+  "fine": "From $3,700 per AGM, paid on signing, plus travel outside Edmonton. Proposal in 2 business days. Book by December 18 to hold a January start.",
+  "sheet": {"label": "AGM night, to the minute", "big": "6:45", "title": "the room is ready, so you can greet members", "items": [["6:00", "Room set, sign-in table"], ["6:30", "AV checked, timings printed"], ["6:45", "Room ready, you at the door"], ["7:00", "Call to order"]], "note": "If sign-in holds your call to order more than 15 minutes, $500 comes off."}},
+ "sections": [
+  {"type": "band", "n": "14 days", "text": "**Run-of-show promise.** Your run of show 14 days before the AGM, or $500 off the invoice. The clock starts when you confirm the date, venue and agenda in writing. [Full terms](/terms#guarantees)"},
+  {"type": "steps", "eyebrow": "What you get", "h2": "Members told. A plan agreed. *A meeting on time.*",
+   "items": [
+    {"h": "Within 5 business days of signing: members notified", "p": "A member-notice email and an agenda template."},
+    {"h": "14 days before: a plan your board signed off", "p": "Run of show and floor plan, agenda timing and AV, agreed with you before the day. Late? $500 off."},
+    {"h": "On the day: a meeting that starts on time", "p": "Registration, sign-in and a producer on site. You run the vote and the governance."}]},
+  {"use": "proof"},
+  {"use": "credit", "lead": "Sign The 2027 Conference Desk or the Event Partner Retainer by December 18, 2026 and we credit your AGM Production fee in full."},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "Is there an on-time guarantee?", "a": "Yes. If registration and sign-in hold your call to order more than 15 minutes past your agenda's start time, $500 comes off. It applies when you send the final member list by the date in your run of show. [Full terms](/terms#guarantees)"},
+    {"q": "Do you run the vote?", "a": "No. You run the vote and the governance. We run the room, the timing and the sign-in."},
+    {"q": "What does it cost?", "a": "From $3,700 per AGM, paid on signing, plus travel outside Edmonton."},
+    {"q": "What if the run of show is late?", "a": "You get it at least 14 days before the AGM, or the fee drops by $500. The 14 days count once you confirm the date, venue and agenda in writing."},
+    {"q": "Is there a free guide?", "a": "Yes: the [Alberta AGM guide](/agm-guide-alberta)."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "Call to order", "h2": "Has your board set the *2027 AGM date?*", "lead": "20 minutes on the date, the venue and the room. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your AGM in 20 minutes"}, "link": {"label": "See every package", "href": "/services#events"}}]}

@@ -1,0 +1,33 @@
+{"page": "Printing",
+ "cover": {"eyebrow": "Event printing and promotional items in Edmonton · Quoted by job",
+  "h1": "Print that shows up *before the doors open.*",
+  "lead": "Programs, badges, signs, banners, lawn signs, door hangers and branded items, designed and produced by the team that plans your event or campaign. We manage the print shop so the boxes arrive on time and on brand.",
+  "cta": {"label": "Plan your print order in 20 minutes"}, "link": {"label": "See what we print", "href": "#print"},
+  "fine": "Every job is quoted on quantity, stock, finish and deadline: a written quote within 2 business days. Order 10 business days before your event for standard turnaround.",
+  "sheet": {"label": "A print job, in order", "big": "2 days", "title": "to a written quote", "items": [["01", "List, quantities and date"], ["02", "Design and proof"], ["03", "Press check and production"], ["04", "Delivered to the room"]]}},
+ "sections": [
+  {"type": "band", "n": "Free", "text": "**Reprint guarantee.** If a printed piece doesn't match the proof you signed off, or has an error we introduced after sign-off, we reprint it at no charge. [Full terms](/terms#guarantees)"},
+  {"type": "cards", "id": "print", "cols": 2, "eyebrow": "What we print", "h2": "Four kinds of print. *One team managing it.*",
+   "items": [
+    {"k": "01 · For the room", "h": "Event print", "list": ["Programs and agendas", "Name badges and lanyards", "Wayfinding and stage signs", "Pull-up and step-and-repeat banners", "Table cards, menus and tickets"]},
+    {"k": "02 · To take home", "h": "Promotional items", "list": ["Shirts, hats and volunteer wear", "Tote bags and lanyards", "Buttons, stickers and pins", "Pens, notebooks and drinkware", "Sponsor and speaker gifts"]},
+    {"k": "03 · For the doors", "h": "Campaign print", "list": ["Lawn signs and large signs", "Door hangers and palm cards", "Mailers and leaflets", "Posters and window signs", "Volunteer and canvass kits"]},
+    {"k": "04 · For every day", "h": "Business print", "list": ["Business cards", "Letterhead and envelopes", "Brochures and rack cards", "Presentation folders", "Stickers, labels and packaging"]}],
+   "note": ""},
+  {"type": "split", "bg": "sd", "eyebrow": "Recent work", "h2": "Print we have *produced and managed.*",
+   "list": ["2026 International Chinatown Conference: the program, the badges and the signage for the room", "2026 Edmonton Dragon Festival: the signs that told the crowd where to go", "Griesbach and sipiwiyiniwak: campaign signs and print, from proof to lawn"],
+   "body": ["Winston Pon trained in digital graphics communication and in commercial print production and operations, so files leave us press-ready."]},
+  {"type": "steps", "eyebrow": "What you get", "h2": "A price fast. No surprises. *Boxes on time.*",
+   "items": [
+    {"h": "A price in 2 business days", "p": "Your list, quantities and in-hand date, priced in writing."},
+    {"h": "No surprises at press", "p": "Designed in your brand, set up press-ready and signed off by you before anything prints."},
+    {"h": "Boxes in the room on time", "p": "Delivered to your office, venue or campaign office."}]},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you order.",
+   "items": [
+    {"q": "How much lead time do you need?", "a": "It depends on the item; promotional items usually need the most. Tell us your in-hand date and the quote will say what fits."},
+    {"q": "Can you print files we already have?", "a": "Yes. We check them for press and flag anything that will not print well."},
+    {"q": "Do you design it too?", "a": "Design is included when we are already running your event or campaign; for print on its own it is quoted with the job. A new identity is part of [Creative Services](/creative-services)."},
+    {"q": "We are running for a nomination. Where do we start?", "a": "The [Candidate Nomination Printing Package](/services#candidate-nomination-printing-package) bundles the cards, buttons and banner a race needs. Lawn signs are quoted with the job."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "Doors open", "h2": "What needs to be in hand, *and by when?*", "lead": "20 minutes on your list, your quantities and your date. A written quote follows within 2 business days.",
+   "cta": {"label": "Plan your print order in 20 minutes"}, "link": {"label": "See what we print", "href": "#print"}}]}

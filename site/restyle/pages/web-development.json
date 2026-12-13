@@ -1,0 +1,36 @@
+{"page": "Web development",
+ "cover": {"eyebrow": "Website design and development in Edmonton · From $2,700",
+  "h1": "Your website, built *for the people who use it.*",
+  "lead": "Event, organization and visitor websites, planned, designed and built by the team that runs your events and marketing. In more than one language when your community needs it.",
+  "cta": {"label": "Plan your website in 20 minutes"}, "link": {"label": "See the packages", "href": "#packages"},
+  "fine": "A fixed fee set by scope, never billed by the hour. Proposal in 2 business days.",
+  "sheet": {"label": "A website, in order", "big": "3", "title": "languages on ctcyeg.ca", "items": [["01", "Sitemap and content"], ["02", "Design in your brand"], ["03", "Build and test"], ["04", "Launch and handover"]]}},
+ "sections": [
+  {"type": "band", "n": "$500/wk", "text": "**Launch-date guarantee.** Your site goes live on the launch date in your proposal, or $500 comes off for each full week it's late, up to 25% of the fee. Late content or approvals on your side move the date day for day. [Full terms](/terms#guarantees)"},
+  {"type": "cards", "id": "packages", "eyebrow": "Packages", "h2": "Three sites we have built. *One for you.*",
+   "items": [
+    {"k": "01 · Like the International Chinatown Conference site", "h": "Event website", "price": "$2,700", "unit": "from · NGO rate $2,430", "p": "For a conference, summit or festival with a date, a program and a crowd to register.", "list": ["Event website or platform setup", "Program, speakers and sessions", "Registration and ticket links", "Sponsor and partner wall", "Updates through event day"]},
+    {"k": "02 · Like ctcyeg.ca", "h": "Organization website", "price": "$7,900", "unit": "from · NGO rate $7,110", "p": "For a non-profit, association or society that needs members, donors and volunteers to find it.", "list": ["Up to three languages", "Donate and volunteer sign-up", "News, events and programs", "Board and about pages", "Training so your team can update it"]},
+    {"k": "03 · Like explorechinatownyeg.com", "h": "Visitor website", "price": "$9,900", "unit": "from · NGO rate $8,910", "p": "For a district, main street or attraction that wants visitors to come, eat, shop and book.", "list": ["Eat, shop and see directories", "Events calendar", "Tour or experience booking", "Maps and getting here", "Social and newsletter sign-up"]}],
+   "link": {"label": "Updates after launch are part of Marketing Full", "href": "/digital-marketing"}},
+  {"type": "tiles", "bg": "sd", "eyebrow": "Recent work", "h2": "Two sites *for Chinatown.*",
+   "items": [
+    {"photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/29acc35d-db0b-49ef-a956-d7d42bdf1ec5/IMG_2687.JPG?format=1500w", "alt": "ctcyeg.ca shown on a laptop and phone"},
+    {"k": "2024", "n": "2x+", "h": "Engagement and volunteer sign-ups", "p": "For the Chinatown Transformation Collaborative, after we ran the website, social and event planning (client's Clutch review)"},
+    {"photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/06b772d0-d4c9-4a03-acb0-722fec87f847/IMG_2688.JPG?format=1500w", "alt": "explorechinatownyeg.com shown on a laptop and phone"},
+    {"k": "ctcyeg.ca", "n": "3", "h": "Languages", "p": "English, Chinese and Vietnamese"},
+    {"k": "Clutch", "n": "5.0", "h": "Client rating", "p": "From 2 verified reviews"}]},
+  {"type": "steps", "eyebrow": "What you get", "h2": "A site agreed, tested *and yours to run.*",
+   "items": [
+    {"h": "No surprises at design", "p": "Sitemap, content and languages, agreed before design starts."},
+    {"h": "A site that works on every screen", "p": "Designed in your brand, built and tested on phone and desktop."},
+    {"h": "A team that can run it", "p": "Domain, forms and analytics connected, and your team trained to update it."}]},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "Can the site be in more than one language?", "a": "Yes. ctcyeg.ca runs in English, Chinese and Vietnamese. Translation is supplied by your team or quoted separately."},
+    {"q": "Can our team update it after launch?", "a": "Yes. Every package ends with a handover and training."},
+    {"q": "Who keeps it current if we don't have the staff?", "a": "Website updates and landing pages are part of [Marketing Full](/digital-marketing), from $5,000 a month plus a $700 set-up."},
+    {"q": "What do clients say?", "a": "\"I was impressed with their promptness and creativity in handling our needs.\" Joanna Wong, Director, Chinatown Transformation Collaborative Society of Edmonton, on [Clutch](https://clutch.co/profile/churchill-strategy)."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "Doors open", "h2": "Who is *your website for?*", "lead": "20 minutes on your audience, your content and your launch date. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your website in 20 minutes"}, "link": {"label": "See the packages", "href": "#packages"}}]}

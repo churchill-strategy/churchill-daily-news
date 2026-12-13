@@ -1,0 +1,36 @@
+{
+  "page": "Gala",
+  "cover": {
+    "eyebrow": "Gala and fundraiser planning in Edmonton · From $7,800",
+    "h1": "Your gala, with every sponsor *thanked on cue.*",
+    "lead": "One night to raise the money and thank the people who gave it. One producer runs your gala or fundraising dinner, and every sponsor is thanked from the stage in the order you approve.",
+    "cta": {"label": "Plan your gala in 20 minutes"},
+    "link": {"label": "See every package", "href": "/services#events"},
+    "fine": "From $7,800 per gala. You sign and pay vendors directly. Proposal in 2 business days. Book by December 18 to hold a January start.",
+    "sheet": {"label": "Gala night, in order", "big": "04", "title": "cues on the run of show", "items": [["01", "Doors and reception"], ["02", "Dinner service"], ["03", "Program and sponsor thanks"], ["04", "Last call"]], "note": "Every sponsor on your approved list thanked from the stage, or $250 off per sponsor missed."}
+  },
+  "sections": [
+    {"type": "band", "n": "14 days", "text": "**Run-of-show promise.** Your run of show lands 14 days before the gala, or $500 comes off the invoice. [Full terms](/terms#guarantees)"},
+    {"type": "steps", "eyebrow": "What you get", "h2": "Vendors lined up. A night on time. *Every sponsor thanked.*",
+     "items": [
+       {"h": "After you sign: every vendor lined up", "p": "Who supplies the venue, catering, AV and decor, and when. You sign and pay vendors directly."},
+       {"h": "14 days before: a night that runs to time", "p": "Every cue, including the program and sponsor recognition, agreed with you before the day. Late? $500 off."},
+       {"h": "On the night: every sponsor thanked", "p": "A producer on site. Every sponsor thanked from the stage, in the order you approve."}
+     ]},
+    {"use": "proof"},
+    {"use": "credit", "lead": "Sign The 2027 Conference Desk or the Event Partner Retainer by December 18, 2026 and we credit your Gala Production fee in full."},
+    {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+     "items": [
+       {"q": "Is there a sponsor guarantee?", "a": "Yes. If a sponsor on the recognition list you approved in writing isn't thanked from the stage, $250 comes off the invoice for each sponsor missed. [Full terms](/terms#guarantees)"},
+       {"q": "What does it include?", "a": "Run of show, vendor plan, program and sponsor recognition, and a producer on the night."},
+       {"q": "Who pays the venue, catering and AV?", "a": "You do, directly."},
+       {"q": "What does it cost?", "a": "From $7,800 per gala."},
+       {"q": "What if the run of show is late?", "a": "You get it at least 14 days before the gala, or the fee drops by $500."},
+       {"q": "Can you help find sponsors?", "a": "Yes. [Sponsorship and Funding](/sponsorship) is $2,500 setup plus 10% of the cash sponsorships we secure."}
+     ]},
+    {"use": "tools"},
+    {"type": "close", "eyebrow": "Last call", "h2": "When is *your gala?*",
+     "lead": "20 minutes on the date, the venue and the sponsors. If we're not the right fit, we'll tell you.",
+     "cta": {"label": "Plan your gala in 20 minutes"}, "link": {"label": "See every package", "href": "/services#events"}}
+  ]
+}

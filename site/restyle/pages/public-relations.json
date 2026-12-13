@@ -1,0 +1,25 @@
+{"page": "Public relations",
+ "cover": {"eyebrow": "Public relations and media relations in Edmonton · From $2,500 a month",
+  "h1": "Your story, told *before someone else tells it.*",
+  "lead": "One team runs your media relations and social media, staffs an on-site media desk, and gives you a crisis plan and an on-call crisis lead for event week. Winston worked on the media team for the 2023 Conservative Party of Canada policy convention (2,500+ delegates), as a contractor.",
+  "cta": {"label": "Plan your media work in 20 minutes"}, "link": {"label": "See every package", "href": "/services#event-communications"},
+  "fine": "Event Communications from $2,500 per month plus a $2,300 set-up. Government relations is quoted per project. Proposal in 2 business days.",
+  "sheet": {"label": "Event week, in order", "big": "7 days", "title": "media advisory out before your event", "items": [["01", "Media list built"], ["02", "Social posts scheduled"], ["03", "Media desk open"], ["04", "Crisis lead on call"]]}},
+ "sections": [
+  {"type": "band", "n": "$500", "text": "**Advisory guarantee.** Your media advisory goes out at least 7 days before your event and your crisis plan is in your hands before event week, or $500 comes off. We never guarantee coverage. [Full terms](/terms#guarantees)"},
+  {"type": "steps", "eyebrow": "What you get", "h2": "Your story out first. *A plan if it goes wrong.*",
+   "items": [
+    {"h": "Before event week: your story out first", "p": "Media relations and social media, planned with you."},
+    {"h": "Event week: reporters looked after", "p": "An on-site media desk while your event runs."},
+    {"h": "If it goes wrong: a plan ready", "p": "A crisis plan written ahead of time, and an on-call crisis lead for event week."}],
+   "link": {"label": "For the whole year: marketing and communications", "href": "/services/advocacy-communications"}},
+  {"use": "proof"},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "What does it cost?", "a": "From $2,500 per month plus a one-time $2,300 set-up. Never billed by the hour."},
+    {"q": "Do you guarantee media coverage?", "a": "No. Nobody can. We plan the media work, run the desk and keep a crisis lead on call."},
+    {"q": "Can you help between events?", "a": "Yes. The Growth Retainer covers strategy, content, social and paid ads, from $3,000 to $5,000 a month plus a $700 set-up."},
+    {"q": "Do you do government relations?", "a": "Yes, quoted per project. See [government relations](/government-relations)."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "On the record", "h2": "What do you need *people to hear?*", "lead": "20 minutes on your news, your date and your audience. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your media work in 20 minutes"}, "link": {"label": "See every package", "href": "/services#event-communications"}}]}

@@ -1,0 +1,29 @@
+{"page": "Digital marketing",
+ "cover": {"eyebrow": "Digital marketing and social media in Edmonton · From $2,500 a month",
+  "h1": "Your audience, *warm between events.*",
+  "lead": "Each month: a marketing plan, social content and posting on LinkedIn, Instagram and Facebook, an email newsletter and a report. Marketing Full adds campaign planning, website updates and landing pages, paid ads and a quarterly review.",
+  "cta": {"label": "Plan your marketing in 20 minutes"}, "link": {"label": "See every package", "href": "/services#marketing"},
+  "fine": "Marketing Essentials from $2,500 per month plus a $500 set-up. Marketing Full from $5,000 per month plus a $700 set-up. Ad spend is billed to you directly by each platform.",
+  "sheet": {"label": "Each month, in order", "big": "$250", "title": "off any month a post or report is missed", "items": [["01", "Plan set"], ["02", "Posts scheduled"], ["03", "Newsletter sent"], ["04", "Report delivered"]]}},
+ "sections": [
+  {"type": "band", "n": "$250", "text": "**On-schedule guarantee.** If a post in your approved monthly calendar isn't published on its date, or your monthly report isn't delivered by the date in your plan, $250 comes off that month's fee, once per month. [Full terms](/terms#guarantees)"},
+  {"type": "table", "eyebrow": "Packages", "h2": "Two levels. *Never billed by the hour.*", "price_col": true,
+   "head": ["Package", "What you get", "Starting price"],
+   "rows": [
+    ["Marketing Essentials", "A monthly plan, social content and posting on LinkedIn, Instagram and Facebook, one newsletter and a monthly report.", "From $2,500/month + $500 set-up · NGO $2,250 + $450"],
+    ["Marketing Full", "Everything in Essentials, plus campaign planning, website updates and landing pages, paid ads and a quarterly strategy review.", "From $5,000/month + $700 set-up · NGO $4,500 + $630"]],
+   "note": "Ad spend is billed to you by each platform. Ad design, photo and video, and translation are add-ons, quoted per project."},
+  {"type": "steps", "bg": "sd", "eyebrow": "What you get", "h2": "An audience kept warm. *Proof of what worked.*",
+   "items": [
+    {"h": "Start of the month: a plan", "p": "A monthly marketing plan, agreed with you."},
+    {"h": "Through the month: posts and a newsletter", "p": "Social content and posting, and one email newsletter."},
+    {"h": "End of the month: the report", "p": "What ran and how it did."}]},
+  {"use": "proof"},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "Who pays for ads?", "a": "You do, directly to each platform. Our fee covers planning, content and management."},
+    {"q": "Do you build landing pages?", "a": "Yes. Marketing Full includes website updates and landing pages."},
+    {"q": "Can you handle media relations too?", "a": "Yes. See [public relations](/public-relations)."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "Next month", "h2": "What should your *audience hear next?*", "lead": "20 minutes on your goal and your timeline. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your marketing in 20 minutes"}, "link": {"label": "See every package", "href": "/services#marketing"}}]}

@@ -1,0 +1,24 @@
+{"page": "Event Day Support",
+ "cover": {"eyebrow": "Day-of event coordination in Edmonton · $1,900 for the first day",
+  "h1": "Your event is booked. *Is event day covered?*",
+  "lead": "Short-notice help on the day: a producer on site for up to 10 hours for registration, run of show, room changes, AV and volunteer leads. Before the day, a pre-event call and a review of your run of show.",
+  "cta": {"label": "Plan your event day in 20 minutes"}, "link": {"label": "See every package", "href": "/services#events"},
+  "fine": "$1,900 for the first event day, $1,000 for each extra day. Travel extra outside Edmonton.",
+  "sheet": {"label": "Event day, in order", "big": "10 h", "title": "on site, at most", "items": [["01", "Pre-event call"], ["02", "Run-of-show review"], ["03", "Registration opens"], ["04", "Room changes on time"]]}},
+ "sections": [
+  {"type": "band", "n": "$500", "text": "**Call-time guarantee.** Your producer on site at the call time we agreed in writing, or $500 off the invoice. [Full terms](/terms#guarantees)"},
+  {"type": "steps", "eyebrow": "What you get", "h2": "Problems caught early. *A day that runs to plan.*",
+   "items": [
+    {"h": "Before the day: your team briefed", "p": "A pre-event call on your venue, timings and team."},
+    {"h": "Before the day: problems caught", "p": "We review your run of show and flag what needs fixing."},
+    {"h": "On the day: a day that runs to plan", "p": "Up to 10 hours on site: registration, run of show, room changes, AV and volunteer leads."}]},
+  {"use": "proof"},
+  {"type": "faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+   "items": [
+    {"q": "Is there a guarantee?", "a": "Yes. Your producer on site at the agreed call time, or $500 off. [Full terms](/terms#guarantees)"},
+    {"q": "What does it cost?", "a": "$1,900 for the first event day and $1,000 for each extra day. Travel is extra outside Edmonton."},
+    {"q": "Do you write the run of show?", "a": "Event Day Support reviews the run of show you have. To plan the whole event, see [AGM](/agm), [town hall](/town-hall) and [gala](/gala) production."},
+    {"q": "How long is a day?", "a": "Up to 10 hours on site."}]},
+  {"use": "tools"},
+  {"type": "close", "eyebrow": "Event day", "h2": "What's your *event date?*", "lead": "20 minutes on the date, the venue and the day. If we're not the right fit, we'll tell you.",
+   "cta": {"label": "Plan your event day in 20 minutes"}, "link": {"label": "See every package", "href": "/services#events"}}]}
