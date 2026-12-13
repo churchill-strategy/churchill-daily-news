@@ -1,0 +1,150 @@
+{
+  "page": "Services",
+  "cover": {
+    "eyebrow": "Edmonton event planning and campaign services · Starting prices in CAD",
+    "h1": "Events run end to end. *Campaigns run to win.*",
+    "lead": "One team from venue hold to strike, at published starting prices for events, political events and campaigns. Nothing is billed by the hour, and every package starts with the plan.",
+    "cta": {"label": "Plan your event in 20 minutes"},
+    "link": {"label": "See the 2027 Conference Desk", "href": "#the-2027-conference-desk"},
+    "fine": "Proposal in 2 business days. Book by December 18 to hold a January start.",
+    "photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/908cd4f6-37ec-4d94-be57-aedf566a9c46/Chinatown2026Conference-50.JPG?format=2500w",
+    "alt": "Attendees at a session table while a delegate asks a question at the 2026 International Chinatown Conference",
+    "stats": [
+      {"n": "35", "c": "packages, every one with a published starting price", "src": "Rate card, CAD, before GST"},
+      {"n": "350+", "c": "attendees at the 2026 International Chinatown Conference", "src": "The Chinatown Transformation Collaborative's recap"},
+      {"n": "8,500+", "c": "visitors over three days of the 2026 Edmonton Dragon Festival", "src": "By our count"},
+      {"n": "5.0", "c": "on Clutch", "src": "From 2 verified reviews"}
+    ],
+    "credit": "Cover: 2026 International Chinatown Conference, Edmonton. Photo: Larry Wong Photography"
+  },
+  "sections": [
+    {"type": "cards", "cols": 2, "eyebrow": "Who we work with", "h2": "Four kinds of client, one producer.",
+     "items": [
+       {"k": "Associations", "h": "Conferences and AGMs", "p": "Executive directors and conference chairs with a conference or AGM to run.", "href": "/conference-desk", "more": "The 2027 Conference Desk"},
+       {"k": "Agencies and public affairs firms", "h": "Your clients' events", "p": "Produced under your lead.", "href": "#partners", "more": "Production partners"},
+       {"k": "Campaigns and parties", "h": "Announcements, rallies, war rooms", "p": "Ahead of the October 18, 2027 Alberta election.", "href": "#campaigns", "more": "Campaign services"},
+       {"k": "Cultural nonprofits", "h": "Festivals, galas, community events", "p": "Events that need to fill the room.", "href": "#events", "more": "Event packages"}
+     ]},
+    {"type": "cards", "id": "packages", "bg": "sd", "eyebrow": "Packages · CAD, before GST", "h2": "Start with a plan. *Stay for the season.*",
+     "lead": "Three steps for associations. Venue, catering and AV are paid by you, directly. Registered charities and nonprofits get 10% off ([NGO rate](/terms#ngo-rate)).",
+     "items": [
+       {"id": "the-2027-conference-plan", "k": "Step 01 · Two weeks", "h": "The 2027 Conference Plan", "price": "$1,700", "unit": "one time, two weeks",
+        "list": ["Three venue options", "A budget and a backward timeline to event day", "20 sponsor targets", "Every deadline in a calendar file", "Delivered in 10 business days, or $500 off", "Credited in full if you sign the Desk by December 18, 2026"],
+        "cta": {"label": "Plan your event in 20 minutes", "href": "https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=services&utm_content=services-price-plan"}},
+       {"id": "the-2027-conference-desk", "k": "Step 02 · Three conferences a season", "h": "The 2027 Conference Desk", "price": "$6,000", "unit": "/month, from · 6-month term, plus $9,900 one-time set-up · NGO rate $5,400/month + $8,910 set-up",
+        "list": ["Event management and communications, one producer", "Sponsor deck and tier sheet in the first 30 days", "AGM run of show and floor plan", "Room block and speaker travel handled, no added fee", "Board-ready wrap-up report and a 2028 date-hold plan"],
+        "cta": {"label": "Plan your event in 20 minutes", "href": "https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=services&utm_content=services-price-desk"}},
+       {"id": "event-partner-retainer", "k": "Step 03 · Every year", "h": "Event Partner Retainer", "price": "$4,000", "unit": "/month, from · 12-month term, plus $4,800 one-time set-up · NGO rate $3,600/month + $4,320 set-up",
+        "list": ["Annual conference and AGM on one 12-month calendar", "Sponsor package carried year to year", "One producer who knows your members", "Design and sponsorship commission extra"],
+        "cta": {"label": "Plan your event in 20 minutes", "href": "https://calendly.com/churchillstrategy/20-minute-call?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=services&utm_content=services-price-partner"}}
+     ],
+     "link": {"label": "Not ready yet? Get the free Spring 2027 Conference Countdown", "href": "/countdown"}},
+    {"type": "band", "n": "30 days", "text": "**Plan guarantee.** Your full run of show and vendor plan within 30 days of the start date (14 if your event is under 60 days away), or your next monthly fee is waived. The start date is the day you confirm the event date, budget range and decision-maker; client delays extend the deadline day for day. We guarantee the plan, never attendance, votes or coverage. [Full terms](/terms#guarantees)"},
+    {"type": "table", "id": "events", "eyebrow": "Other events", "h2": "One event, *or the whole desk.*", "price_col": true,
+     "lead": "Conferences, AGMs, conventions and festivals in Edmonton, across Alberta and Saskatchewan. AGM, town hall and gala: run of show 14 days before the event, or $500 off. Those fees are credited if you sign the Desk or Event Partner Retainer by December 18, 2026.",
+     "head": ["Package", "What you get", "Starting price"],
+     "rows": [
+       {"id": "event-day-support", "cells": ["Event Day Support", "Up to 10 hours on site: registration, run of show, AV and volunteer leads, plus a pre-event call. [More](/event-day-support)", "$1,900 first day, $1,000 each extra · NGO $1,710, $900"]},
+       {"id": "agm-production", "cells": ["AGM Production", "Run of show, floor plan, agenda timing, sign-in, AV and a producer on the day. You run the vote. [More](/agm)", "From $3,700 · NGO $3,330"]},
+       {"id": "town-hall-production", "cells": ["Town Hall and Public Meeting", "Room set, AV, sign-in, a moderator run of show and a producer on the night. [More](/town-hall)", "From $2,700 plus travel · NGO $2,430"]},
+       {"id": "gala-production", "cells": ["Gala and Fundraising Dinner", "Run of show, vendor plan, program and every sponsor thanked from the stage, in your order. [More](/gala)", "From $7,800 · NGO $7,020"]},
+       {"id": "the-event-desk", "cells": ["The Event Desk", "Management and communications together, one producer, with the 30-day plan guarantee.", "From $6,000/month, 3 months + $4,000 set-up · NGO $5,400 + $3,600"]},
+       {"id": "event-management", "cells": ["Event Management", "Venues, vendors, budget, run of show, speakers, volunteers, on-site management and wrap-up.", "From $3,500/month, 3 months + $3,000 set-up · NGO $3,150 + $2,700"]},
+       {"id": "event-communications", "cells": ["Event Communications", "Social, media relations, an on-site media desk and a crisis lead for event week. [More](/public-relations)", "From $2,500/month + $2,300 set-up · NGO $2,250 + $2,070"]},
+       {"id": "event-creative-and-design", "cells": ["Event Creative and Design", "Identity, event website, program, signage, badges and on-site print. [More](/creative-services)", "From $4,800 · NGO $4,320"]},
+       {"id": "event-promo-pack", "cells": ["Event Promo Pack", "Ten graphics with captions, three promo emails and a posting calendar, in 24 hours of your intake form.", "$295, in 24 hours or free"]},
+       {"id": "sponsorship-and-funding", "cells": ["Sponsorship and Funding", "Sponsor deck and tiers, outreach and fulfilment, grant support (flat fee). Sponsors we secure cover the setup fee or we refund the difference. [More](/sponsorship)", "$2,500 setup + 10% of cash secured · NGO $2,250"]},
+       {"id": "full-service-event-desk", "cells": ["Full-Service Event Desk", "All four desk packages, one team.", "10% off the four"]}
+     ],
+     "note": "Event Promo Pack: $295 credited toward a package booked within 30 days. You confirm you have the rights to every logo and photo you send."},
+    {"type": "split", "id": "ngo-rate", "bg": "sd", "eyebrow": "NGO rate", "h2": "10% off for charities and nonprofits.", "number": false,
+     "statement": "Registered charities and incorporated nonprofits get 10% off event, communications, marketing, web and creative packages, set-up fees included.",
+     "body": ["Not for political campaign packages, the Conference Plan or store items. [Terms](/terms#ngo-rate)"]},
+    {"type": "table", "id": "political-events", "eyebrow": "Announcements and rallies", "h2": "Political events, *staged for the cameras.*", "price_col": true,
+     "lead": "Winston was Digital Strategist for [every announcement of a winning provincial campaign](/work#saskatchewan).",
+     "head": ["Package", "What you get", "Starting price"],
+     "rows": [
+       {"id": "announcement-and-rally-production", "cells": ["Announcement and Rally Production", "Site, staging, visuals, media riser, run of show and advance for one event. Free: the [run-of-show template](/announcement-template). [More](/rallies)", "From $2,700 per event, plus travel"]},
+       {"id": "campaign-events-desk", "cells": ["Campaign Events Desk", "Every announcement and rally for a campaign or writ period.", "From $10,000/month + $1,500 set-up"]}
+     ]},
+    {"type": "table", "id": "campaigns", "bg": "sd", "eyebrow": "Campaigns and public affairs", "h2": "Flipped a federal seat. *Won a council ward on a recount.*", "price_col": true,
+     "lead": "For federal, provincial and municipal candidates, nomination races, advocacy groups and associations.",
+     "head": ["Package", "What you get", "Starting price"],
+     "rows": [
+       {"id": "campaign-readiness-audit", "cells": ["Campaign Readiness Audit", "Two-week review of message, brand, digital and team, plus a 90-day plan, in 14 days or $500 off. Free first: the [2027 Campaign Readiness Checklist](/readiness).", "$2,800"]},
+       {"id": "candidate-nomination-package", "cells": ["The 2027 Nomination Plan", "Race strategy, membership drive, call scripts, candidate brand and social kit, speech, meeting-day floor plan and turnout, plus an Event Promo Pack. [See the plan](/ucpagm)", "From $7,900 up to 2 candidates; $9,900 contested"]},
+       {"id": "candidate-nomination-printing-package", "cells": ["Nomination Printing Package", "2,500 literature cards, 1,000 business cards, 500 buttons, a pull-up banner and 1,000 GOTV cards.", "From $3,700, design included"]},
+       {"id": "nomination-website-upgrade", "cells": ["Nomination Website Upgrade", "A full campaign site: bio, member sign-up, donations and meeting details, hosted 12 months. Stripe fees paid by the campaign.", "From $3,700 added to the Plan"]},
+       {"id": "nomination-plan-with-website", "cells": ["Nomination Plan with Website", "Both together ($11,600 bought separately), with an Event Promo Pack.", "$10,900"]},
+       {"id": "campaign-retainer", "cells": ["Campaign Retainer", "Strategy, messaging, brand, digital, print, war room and GOTV through election day.", "$6,000 to $10,000/month + $3,200 set-up"]},
+       {"id": "war-room-sprint", "cells": ["War Room Sprint", "Media monitoring, rapid response, ads and daily reporting for the final weeks.", "From $6,700"]},
+       {"id": "turnout-push", "cells": ["Turnout Push", "GOTV plan, volunteer schedule, call and text scripts, turnout ads for the last 10 days.", "From $3,700"]},
+       {"id": "ivr-polling", "cells": ["IVR Polling", "Questionnaire, fieldwork through our research partner, topline and crosstab briefing, one-page brief.", "From $3,950"]},
+       {"id": "telephone-ring-test", "cells": ["Telephone Ring Test", "Checks every number on your campaign's own list is still in service.", "$1,350 per test"]},
+       {"id": "government-relations", "cells": ["Government Relations", "Stakeholder mapping, meeting strategy, briefing notes and advocacy campaigns. [More](/government-relations)", "Quoted per project · NGO 10% off"]},
+       {"id": "issue-post", "cells": ["Hearing-Ready Issue Post", "One plain-language email and three graphics on a Council decision, 7 days before the hearing or $250 off. [See it](/issue-post)", "$1,250; graphics only $450"]},
+       {"id": "brand-and-growth-sprint", "cells": ["Brand and Growth Sprint", "30-day brand refresh, key message and one social or paid campaign launched.", "$4,800 · NGO $4,320"]},
+       {"id": "growth-retainer", "cells": ["Growth Retainer", "Strategy, content, social and paid ads, monthly report.", "$3,000 to $5,000/month + $700 set-up"]}
+     ],
+     "note": "Campaign ads carry the authorization statements Elections Alberta, Elections Saskatchewan or Elections Canada require, approved by your official agent or CFO. Calling programs follow CRTC rules and the Voter Contact Registry. Your campaign stays responsible for its own lists."},
+    {"type": "table", "id": "marketing", "eyebrow": "Marketing and web", "h2": "One team on your marketing, *all year.*", "price_col": true,
+     "lead": "For associations, nonprofits and campaigns that want the same team between events. Ad spend is billed to you by each platform.",
+     "head": ["Package", "What you get", "Starting price"],
+     "rows": [
+       {"id": "marketing-essentials", "cells": ["Marketing Essentials", "Monthly plan, social content and posting, one newsletter a month and a report. [More](/digital-marketing)", "From $2,500/month + $500 set-up · NGO $2,250 + $450"]},
+       {"id": "marketing-full", "cells": ["Marketing Full", "Essentials plus campaign planning, website updates, paid ads and a quarterly review.", "From $5,000/month + $700 set-up · NGO $4,500 + $630"]},
+       {"id": "event-website", "cells": ["Event website", "Program, speakers, registration links, sponsor wall and updates through event day. [More](/web-development)", "From $2,700 · NGO $2,430"]},
+       {"id": "organization-website", "cells": ["Organization website", "Up to three languages, donate and volunteer sign-up, news and events, staff training.", "From $7,900 · NGO $7,110"]},
+       {"id": "visitor-website", "cells": ["Visitor website", "Directories, events calendar, tour booking and maps for districts and attractions.", "From $9,900 · NGO $8,910"]},
+       {"id": "photo-video-livestream", "cells": ["Photo, video and livestream", "In house or through our bench.", "Quoted per project"]},
+       {"id": "translation", "cells": ["Translation", "Materials and signage in another language, reviewed by us.", "Quoted per project"]},
+       {"id": "ad-design", "cells": ["Ad design", "Print, digital and outdoor ads for your event.", "Quoted per project"]},
+       {"id": "printing-promotional-items", "cells": ["Printing and promotional items", "Designed, produced and delivered by us. [More](/printing-promotional-items)", "Quoted per project"]}
+     ],
+     "note": "Monthly packages have a one-time set-up fee, shown with their price; per-event and fixed-fee packages include it. Every supplier bills you directly, never through us. Travel outside the Edmonton region is billed at cost with your approval."},
+    {"type": "steps", "id": "process", "bg": "sd", "eyebrow": "Process", "h2": "How an event runs *with us.*",
+     "items": [
+       {"h": "First call", "p": "20 minutes. Bring the date and the rough size."},
+       {"h": "Proposal", "p": "Scope, fee and timeline in writing. Work starts when you accept it."},
+       {"h": "Start date", "p": "You confirm the event date, budget range and decision-maker."},
+       {"h": "The plan", "p": "Full run of show and vendor plan within 30 days, or 14 if your event is under 60 days away."},
+       {"h": "The build", "p": "Venues, vendors, design, sponsors and media on one calendar, with weekly numbers."},
+       {"h": "Event week", "p": "One producer runs the show on site, from load-in to strike."},
+       {"h": "Wrap-up", "p": "A report with the numbers: attendance, sponsorship, media and budget."}
+     ]},
+    {"type": "cards", "id": "partners", "eyebrow": "For agencies and public affairs firms", "h2": "Your clients' events, *produced under your lead.*",
+     "lead": "You keep the client and the strategy. We never pitch your clients for any other work.",
+     "items": [
+       {"k": "Option one", "h": "Refer the client", "p": "We contract and run the event at our published prices."},
+       {"k": "Option two", "h": "Bring us in", "p": "You contract your client. We produce under your lead, as your team."},
+       {"k": "Either way", "h": "One producer on the day", "p": "From venue hold to strike, with a name next to every job."}
+     ],
+     "link": {"label": "More for production partners", "href": "/partners"}},
+    {"type": "cards", "bg": "sd", "eyebrow": "Free tools", "h2": "Not ready to talk? *Start here.*",
+     "items": [
+       {"k": "Spring 2027 conferences", "h": "Conference Countdown", "p": "Venue, sponsor asks, registration and program, dated for your conference.", "href": "/countdown", "more": "Get the countdown"},
+       {"k": "Announcements and rallies", "h": "Run-of-show template", "p": "Seven days out to the clips after, with a timed day-of table.", "href": "/announcement-template", "more": "Get the template"},
+       {"k": "Alberta campaigns", "h": "2027 Readiness Checklist", "p": "Check your campaign before the writ drops.", "href": "/readiness", "more": "Get the checklist"}
+     ],
+     "link": {"label": "Every election tracker, free", "href": "/elections"}},
+    {"type": "faq", "id": "csx-faq", "eyebrow": "Questions", "number": false, "h2": "Before you book.",
+     "items": [
+       {"q": "Can you run our spring 2027 conference?", "a": "Yes. The 2027 Conference Desk runs your spring conference and AGM from venue hold to wrap-up, from $6,000/month on a 6-month term plus a one-time $9,900 set-up. We take three spring conferences a season. Book by December 18 to hold a January start."},
+       {"q": "Is there a smaller first step?", "a": "Yes. The 2027 Conference Plan is $1,700 for two weeks: three venue options, a budget, a backward timeline and 20 sponsor targets, in 10 business days or $500 off. It is credited in full if you sign the Desk by December 18, 2026."},
+       {"q": "How do you price an event?", "a": "A monthly fee for management and communications and fixed prices for design, published above. Monthly packages have a one-time set-up fee. Nothing is billed by the hour; work outside your proposal is quoted first at $150 an hour before GST and starts only once you approve it in writing."},
+       {"q": "Who pays the venue, catering and AV?", "a": "You do, directly. We find and coordinate the vendors; your event budget never runs through us."},
+       {"q": "Can you help find sponsors and funding?", "a": "Yes. We build the sponsor package, make the asks and support grant applications. We co-led outreach that brought in 54 hosts, funders, sponsors and partners for the 2026 International Chinatown Conference (the Chinatown Transformation Collaborative's recap)."},
+       {"q": "Do you offer a guarantee?", "a": "On The 2027 Conference Desk and The Event Desk, your full run of show and vendor plan within 30 days of the start date (14 if your event is under 60 days away), or your next monthly fee is waived. We never guarantee attendance, votes or coverage. [Full terms](/terms#guarantees)"},
+       {"q": "Do you work outside Edmonton?", "a": "Yes, across Alberta, Saskatchewan and Canada."},
+       {"q": "Can you produce events for the 2027 Alberta election?", "a": "Yes. Announcement and Rally Production from $2,700 per event plus travel; the Campaign Events Desk from $10,000/month plus a one-time $1,500 set-up. The election is scheduled for October 18, 2027."}
+     ]},
+    {"type": "close", "eyebrow": "Not sure which fits?", "h2": "Tell us your date. *We'll match the package.*",
+     "lead": "If none fits, we'll tell you that too. Book by December 18 to hold a January start.",
+     "cta": {"label": "Plan your event in 20 minutes"},
+     "timeline": [
+       {"k": "01 · 20 minutes", "p": "Your date, your goal and your budget range. No prep needed."},
+       {"k": "02 · 2 business days", "p": "A proposal with a package, a starting price and a start date."},
+       {"k": "03 · 30 days", "p": "On the Desk, your full run of show and vendor plan, or next month's fee is waived."}
+     ]}
+  ]
+}
