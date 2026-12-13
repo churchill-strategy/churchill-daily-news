@@ -126,6 +126,20 @@ def section(sec, n, slug, i):
             elif "table" in b:
                 blocks.append(table(b["table"]))
         inner = f'<div class="w nar">{top}<div class="prose" style="margin-top:32px">{"".join(blocks)}</div>{row(sec, slug, where)}</div>'
+    elif kind == "case":  # a case study: numbers, client, photos, links, and its coverage list kept as is
+        kv = "".join(f'<div><div class="n">{t(n)}</div><span class="mono">{t(l)}</span></div>' for l, n in sec["stats"])
+        photos = json.loads((ROOT / "pages" / "raw" / f'{sec["photos"]}').read_text()) if sec.get("photos") else []
+        strip = ""
+        if photos:
+            strip = '<div class="strip">' + "".join(f'<img src="{x["src"]}" alt="{html.escape(x["alt"])}" loading="lazy">' for x in photos) + "</div>" + (f'<p class="mono" style="margin-top:10px">{t(sec["credit"])}</p>' if sec.get("credit") else "")
+        q = f'<div class="q" style="margin-top:28px"><span class="m">“</span><div><p>{t(sec["quote"])}</p></div></div>' if sec.get("quote") else ""
+        links = "".join(f'<a class="lk" href="{html.escape(l["href"])}">{t(l["label"])}</a>' for l in sec.get("links", []))
+        press = (ROOT / "pages" / "raw" / sec["press"]).read_text() if sec.get("press") else ""
+        body = f'<div class="prose" style="margin-top:20px">{paras(sec.get("body"))}</div>' if sec.get("body") else ""
+        head_ = f'<p class="mono" style="color:var(--gold)">{t(sec["tag"])}</p>{head(sec["h2"], idx=hid)}<p class="sm mut" style="margin-top:12px">{t(sec["client"])}</p>'
+        left = f'<div>{head_}<div class="kv">{kv}</div><p class="mono" style="margin-top:14px">{t(sec.get("src", ""))}</p>{body}{q}<div class="row">{links}</div></div>'
+        inner = f'<div class="w g2">{left}<div>{strip}</div></div>' if strip else f'<div class="w nar">{left}</div>'
+        inner += f'<div class="w press-wrap">{press}</div>' if press else ""
     elif kind == "raw":  # forms, embeds and live widgets, kept as they are
         inner = f'<div class="w">{top}<div class="raw" style="margin-top:32px">{sec["html"]}</div></div>'
     elif kind == "close":
@@ -182,11 +196,11 @@ def build(slug):
     shared = json.loads((ROOT / "pages" / "_shared.json").read_text(encoding="utf-8"))
     secs = [dict(shared[s["use"]], **{k: v for k, v in s.items() if k != "use"}) if "use" in s else s for s in o.get("sections", [])]
     for i, s in enumerate(secs, 1):
-        if s.get("eyebrow") and s.get("number", True) and s["type"] not in ("band", "close", "raw"):
+        if s.get("eyebrow") and s.get("number", True) and s["type"] not in ("band", "close", "raw", "case"):
             n += 1
         parts.append(section(s, n, slug, i))
     page = f'<!-- {o.get("page", slug)}: template layout, built by site/restyle/build.py from pages/{slug}.json. Styles: footer block cs-kit-css. -->\n<div class="cst">\n' + "\n".join(parts) + "\n</div>\n" + o.get("after_html", "")
-    text = re.sub(r"<[^>]+>", " ", page)
+    text = re.sub(r"<[^>]+>", " ", re.sub(r'<section[^>]*class="press[\s\S]*?</section>', "", page))  # outlets' own headlines stay as published
     for b in BANNED:
         assert b not in text, f"{slug}: banned dash {b!r}"
     assert " —" not in page
