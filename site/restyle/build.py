@@ -42,7 +42,7 @@ def row(s, slug, where):
     if s.get("cta"):
         out.append(btn(s["cta"], slug, where))
     if s.get("link"):
-        out.append(f'<a class="lk" href="{html.escape(s["link"]["href"])}">{t(s["link"]["label"])}</a>')
+        out.append(f'<a class="lk" href="{html.escape(s["link"].get("href") or CAL.format(slug=slug, where=where + "-link"))}">{t(s["link"]["label"])}</a>')
     return f'<div class="row">{"".join(out)}</div>' if out else ""
 
 
@@ -203,7 +203,7 @@ def build(slug):
         if s.get("eyebrow") and s.get("number", True) and s["type"] not in ("band", "close", "raw", "case"):
             n += 1
         parts.append(section(s, n, slug, i))
-    page = f'<!-- {o.get("page", slug)}: template layout, built by site/restyle/build.py from pages/{slug}.json. Styles: footer block cs-kit-css. -->\n<div class="cst">\n' + "\n".join(parts) + "\n</div>\n" + o.get("after_html", "") + "".join((ROOT / "pages" / "raw" / f).read_text() + "\n" for f in o.get("after_files", []))
+    page = f'<!-- {o.get("page", slug)}: template layout, built by site/restyle/build.py from pages/{slug}.json. Styles: footer block cs-kit-css. -->\n<div class="cst"' + (f' id="{o["root_id"]}"' if o.get("root_id") else "") + '>\n' + "\n".join(parts) + "\n</div>\n" + o.get("after_html", "") + "".join((ROOT / "pages" / "raw" / f).read_text() + "\n" for f in o.get("after_files", []))
     ld = ROOT / "pages" / "raw" / f"{slug}-ld.html"
     if ld.exists():  # the page's structured data for search engines, carried over
         page += ld.read_text() + "\n"

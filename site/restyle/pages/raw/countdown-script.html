@@ -1,0 +1,27 @@
+<script>/* countdown generator, kept from the old page (Dec 13 rebuild) */
+(function(){
+  var root=document.getElementById("csx-countdown"); if(!root||root.dataset.on) return; root.dataset.on=1; root.classList.add("js");
+  var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* countdown generator: the eight deadlines, counted back from the date */
+  var i=document.getElementById("cs-cd-date"),L=root.querySelectorAll("#cs-cd-list li"),D=document.getElementById("cs-cd-days"),U=document.getElementById("cs-cd-unit"),N=document.getElementById("cs-cd-note"),LT=document.getElementById("cs-cd-late"),NX=document.getElementById("csx-cd-next"),arc=document.getElementById("csx-cd-arc"),drawn=0;
+  function f(d){ return d.toLocaleDateString("en-CA",{month:"long",day:"numeric",year:"numeric"}); }
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function run(){
+    var p=(i.value||"").split("-"); if(p.length<3) return; var ev=new Date(+p[0],p[1]-1,+p[2]); if(isNaN(ev)) return;
+    var t=new Date(); t.setHours(0,0,0,0); var days=Math.round((ev-t)/864e5);
+    if(days>0){ D.textContent=days; U.textContent=days===1?"day to go":"days to go"; } else { D.textContent=days===0?"Today":"Passed"; U.textContent=days===0?"It’s event day":"Pick a future date"; }
+    arc.style.strokeDashoffset=(326.7*(1-Math.min(Math.max(days,0),182)/182)).toFixed(1);
+    N.textContent="Deadlines for "+f(ev)+"."; var nx=null;
+    [].forEach.call(L,function(li,k){
+      var w=+li.dataset.w,d=new Date(ev); d.setDate(d.getDate()-w*7);
+      var tm=li.querySelector("time"),st=li.querySelector(".st"); tm.textContent=f(d); tm.setAttribute("datetime",iso(d));
+      li.classList.remove("is-past","is-next"); st.textContent="";
+      if(w>0&&d<t){ li.classList.add("is-past"); st.textContent="Already late"; }
+      else if(!nx&&d>=t){ nx={d:d,t:li.querySelector("h3").textContent}; li.classList.add("is-next"); st.textContent="Up next"; }
+      
+    });
+    NX.textContent=nx?("Up next: "+nx.t+", by "+f(nx.d)+"."):"Your event date has passed. Pick your next one.";
+    LT.hidden=!root.querySelector("#cs-cd-list .is-past"); drawn=1;
+  }
+  i.addEventListener("change",run); i.addEventListener("input",run); run();
+})();</script>

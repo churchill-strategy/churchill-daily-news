@@ -1,0 +1,16 @@
+{"page": "Announcement run-of-show template",
+ "cover": {"eyebrow": "Free template · Announcements",
+  "h1": "Run your next announcement *to the minute.*",
+  "lead": "Announcements usually go wrong in the last hour: no sound feed for the cameras, speakers out of order, no plan for rain. This two-page run of show covers a media announcement from seven days out to the clips after. It draws on our work as Digital Strategist on every announcement of a winning 2024 provincial campaign. For governments, nonprofits, associations and campaigns.",
+  "cta": {"label": "Get the free template", "href": "#get-template"}, "link": {"label": "Or have us run it", "href": "/services#announcement-and-rally-production"},
+  "sheet": {"label": "Day of, to the minute", "big": "90", "title": "minutes from crew call to the first word", "items": [["T−90", "Crew arrives, set"], ["T−60", "Sound check"], ["T−30", "Media sign-in"], ["T−15", "Speakers in holding"], ["T−0", "Welcome"], ["T+20", "Media questions"], ["T+50", "Strike"]], "note": "From the timed day-of table in the template. The blank one is yours to fill in."}},
+ "sections": [
+  {"type": "steps", "id": "csx-announcement-template-inside", "eyebrow": "Inside the template", "h2": "Four checklists *and a timed table.*",
+   "lead": "Site, speaking order, advisory, sound feed for cameras, a weather plan, a timed day-of table and a blank one to fill in.",
+   "items": [{"h": "Seven and three days out", "p": "The one-sentence news, the site walk at the same time of day, the advisory and the podium sign."}, {"h": "The day before", "p": "Speaking notes printed large, the weather plan and a run-through with every speaker on their feet."}, {"h": "Day of", "p": "Ten timed cues, each with an owner, from crew call to strike."}, {"h": "After", "p": "Photos within the hour and a clip log."}]},
+  {"type": "split", "bg": "sd", "eyebrow": "Want us to run it?", "h2": "Announcement and *Rally Production.*",
+   "statement": "From $2,700 per event plus travel.",
+   "body": ["[See Announcement and Rally Production](/services#announcement-and-rally-production)"]},
+  {"type": "split", "id": "get-template", "bg": "pl", "eyebrow": "Free · PDF, two pages", "number": false, "h2": "Get *the template.*",
+   "statement": "Leave your name and email in the form just below and it opens right away.",
+   "body": ["We send one follow-up email with the template link. Unsubscribe anytime. Share it with your communications team so everyone runs the same cues."]}]}

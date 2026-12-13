@@ -1,0 +1,23 @@
+<style>/* /countdown: generator card and deadline list (template rebuild, Dec 13) */
+.cst .sheet .dial{display:flex;align-items:center;gap:16px;margin:20px 0 12px}
+.cst .sheet .dial svg{width:96px;height:96px;flex:none}
+.cst .sheet .dial circle{fill:none;stroke-width:8}
+.cst .sheet .dial .trk{stroke:rgba(243,239,231,.14)}
+.cst .sheet .dial .val{stroke:var(--gold);transition:stroke-dashoffset .6s}
+.cst .sheet .dial b{display:block;font:800 44px/1 var(--D);color:var(--cream)}
+.cst .sheet .dial span{font:400 12px/1.6 var(--M);letter-spacing:.1em;text-transform:uppercase;color:#b9b3a7}
+.cst .sheet .next{font-size:15px;margin:8px 0}
+.cst .sheet .ex{font-size:13px;color:#b9b3a7;margin-top:8px}
+.cst .sheet a{color:var(--gold)}
+.cst ol.cdl{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
+.cst ol.cdl li{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.cst ol.cdl .k{display:flex;flex-direction:column;gap:4px;font:400 12px/1.6 var(--M);letter-spacing:.1em;text-transform:uppercase;color:#6b665d;margin:0}
+.cst ol.cdl time{font:600 15px var(--M);color:var(--ink);letter-spacing:0;text-transform:none}
+.cst ol.cdl .st:empty{display:none}
+.cst ol.cdl .st{color:#7a5f35}
+.cst ol.cdl h3{font:700 20px/1.25 var(--D);margin:0 0 4px}
+.cst ol.cdl li.is-past{opacity:.5}
+.cst ol.cdl li.is-past .st{color:#9a3b2b}
+.cst ol.cdl li.is-next{border-left:3px solid var(--gold);padding-left:16px}
+@media (max-width:640px){.cst ol.cdl li{grid-template-columns:1fr;gap:8px}}
+</style>

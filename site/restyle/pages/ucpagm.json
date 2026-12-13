@@ -1,0 +1,213 @@
+{
+ "page": "UCP nomination candidates",
+ "cover": {
+  "eyebrow": "UCP nomination candidates · 2027",
+  "h1": "Nomination races are won *before the vote.*",
+  "lead": "Memberships, volunteers and the meeting itself decide it. Watch Winston Pon on how to tell if your campaign is ready, then book a 20-minute call.",
+  "cta": {
+   "label": "See if you qualify for a meeting",
+   "href": "https://calendly.com/d/dt83-64r-nq8?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=ucpagm&utm_content=ucpagm-top"
+  },
+  "link": {
+   "label": "See the offer",
+   "href": "#csx-ucp-offer"
+  },
+  "fine": "Six questions on Calendly. If we're a fit, you pick a time next.",
+  "aside_html": "<p class=\"mono\" style=\"color:var(--gold)\">Watch first · 2:25 · Captioned</p><div style=\"position:relative;aspect-ratio:16/9;margin:14px 0 16px;background:#000\"><iframe src=\"https://drive.google.com/file/d/1Gx6YKpp6ASpVj9V0_b8IlBEPpgcB-khK/preview\" title=\"Winston Pon on nomination readiness\" allow=\"autoplay; fullscreen\" allowfullscreen loading=\"lazy\" style=\"position:absolute;inset:0;width:100%;height:100%;border:0\"></iframe></div><ol><li><span>01</span>Why memberships, not speeches, decide most nomination races<span></span></li><li><span>02</span>What your campaign needs in the first 30 days<span></span></li><li><span>03</span>How we run the nomination meeting, sign-in to count<span></span></li><li><span>04</span>Who we take on, who we turn away, and what it costs<span></span></li></ol>"
+ },
+ "sections": [
+  {
+   "type": "split",
+   "id": "csx-ucp-promise",
+   "bg": "dk",
+   "eyebrow": "The 14-day promise",
+   "h2": "Your nomination plan in 14 days. *Or $500 off.*",
+   "statement": "Your written nomination plan and contest calendar within 14 days of your start date, or $500 off your invoice.",
+   "body": [
+    "Your start date is the day you confirm your riding, budget and who signs off. We guarantee the work and the dates, never the vote."
+   ]
+  },
+  {
+   "type": "steps",
+   "id": "csx-ucp-included",
+   "eyebrow": "What you get",
+   "h2": "A plan. Members signed. *A meeting on time.*",
+   "lead": "Three stages you can plan your race around.",
+   "items": [
+    {
+     "h": "Within 14 days: your plan and contest calendar",
+     "p": "Membership target, cut-off dates and a volunteer plan, built on the party's rules. Late? $500 off the invoice."
+    },
+    {
+     "h": "From week 3: members signed, every week",
+     "p": "A membership drive with scripts and weekly tracking, plus your brand, landing page and social launch."
+    },
+    {
+     "h": "Meeting day: a meeting that runs on time",
+     "p": "Run of show, room plan, a member turnout plan and your nomination speech, written with you."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "csx-ucp-offer",
+   "bg": "sd",
+   "eyebrow": "The offer",
+   "h2": "The 2027 Nomination Plan. *Your race, mapped in 14 days.*",
+   "lead": "From $7,900 for a riding with up to 2 candidates, CAD before GST. Contested riding, 3 or more candidates: $9,900. One candidate per race, five nomination campaigns per city. Delays on your side extend the 14-day deadline day for day.",
+   "head": [
+    "What's in it",
+    "Price"
+   ],
+   "rows": [
+    [
+     "Nomination plan and contest calendar, in 14 days",
+     "Included"
+    ],
+    [
+     "Membership drive system and weekly tracking",
+     "Included"
+    ],
+    [
+     "Candidate brand, landing page and social launch",
+     "Included"
+    ],
+    [
+     "Nomination speech",
+     "Included"
+    ],
+    [
+     "Event Promo Pack for the meeting",
+     "Included"
+    ],
+    [
+     "Nomination meeting production: run of show, sign-in, room and member turnout plan",
+     "Included"
+    ],
+    [
+     "Upgrade: Nomination Website, a full site with donations and 12 months of hosting",
+     "+$3,700"
+    ],
+    [
+     "Plan with Website",
+     "$10,900 (separately $11,600)"
+    ],
+    [
+     "Add-on: Nomination Printing Package",
+     "From $3,700"
+    ],
+    [
+     "Not ready yet? Campaign Readiness Audit",
+     "$2,800"
+    ]
+   ],
+   "cta": {
+    "label": "See if you qualify for a meeting",
+    "href": "https://calendly.com/d/dt83-64r-nq8?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=ucpagm&utm_content=ucpagm-offer"
+   }
+  },
+  {
+   "type": "tiles",
+   "id": "csx-ucp-record",
+   "bg": "dk",
+   "eyebrow": "The record",
+   "h2": "Races *we won.*",
+   "items": [
+    {
+     "k": "2023 · Edmonton-Whitemud",
+     "n": "Won",
+     "h": "Dr. Raj Sherman's UCP nomination",
+     "p": ""
+    },
+    {
+     "k": "Elections Canada",
+     "n": "22,256",
+     "h": "Votes (45.5%) for Kerry Diotte",
+     "p": "He flipped Edmonton Griesbach by 5,539 in 2025."
+    },
+    {
+     "k": "City of Edmonton",
+     "n": "30%",
+     "h": "For Thu Parmar in Ward sipiwiyiniwak",
+     "p": "She won after a recount in 2025."
+    },
+    {
+     "k": "Elections Saskatchewan",
+     "n": "5th",
+     "h": "Straight Saskatchewan Party majority, 2024",
+     "p": "We were Digital Strategist."
+    }
+   ],
+   "credit": "Who you'll meet: Winston Pon, principal. Before Churchill, he was Director of Digital for Premier Jason Kenney and worked the UCP's 2019 war room and AGMs as staff. On the Diotte and Parmar campaigns we ran strategy, brand and digital, print, the war room and GOTV."
+  },
+  {
+   "type": "cards",
+   "id": "csx-ucp-fit",
+   "eyebrow": "Before you book",
+   "h2": "One candidate *per race.*",
+   "lead": "Once we're in, we turn down your opponents. Five nomination campaigns per city, so Winston is on every one.",
+   "cls": "c2",
+   "items": [
+    {
+     "k": "Yes",
+     "h": "A fit if",
+     "items": [
+      "You're seeking a UCP nomination, or you sit on the constituency association running one.",
+      "The contest is called or expected in the next six months.",
+      "You have $5,000 or more set aside for outside help, and you make the call."
+     ]
+    },
+    {
+     "k": "No",
+     "h": "Not a fit if",
+     "items": [
+      "We already work for another candidate in your race.",
+      "You want membership lists or voter data. We never offer, sell or supply it.",
+      "You're exploring for later. The form will point you to the Readiness Audit instead."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "id": "csx-ucp-faq",
+   "bg": "sd",
+   "eyebrow": "Questions",
+   "number": false,
+   "h2": "Before *you book.*",
+   "items": [
+    {
+     "q": "Where do we meet?",
+     "a": "On Google Meet. Book 20 minutes and the link comes with your confirmation."
+    },
+    {
+     "q": "Why the questions before booking?",
+     "a": "So the 20 minutes go to your race, not to fact-finding. If we're not the right fit, you find out on the next screen, not on the call."
+    },
+    {
+     "q": "What does it cost?",
+     "a": "The 2027 Nomination Plan starts at $7,900 for a riding with up to 2 candidates, and $9,900 for a contested riding with 3 or more. The Nomination Website Upgrade adds $3,700, or $10,900 for the Plan with Website. Printing is an add-on from $3,700. All prices CAD before GST."
+    },
+    {
+     "q": "Do you guarantee a win?",
+     "a": "No one honestly can. We guarantee the work and the dates: your written plan within 14 days of your start date, or $500 off your invoice."
+    },
+    {
+     "q": "Will you work for my opponent?",
+     "a": "No. We take one candidate per race. Once we're in, we turn down their opponents."
+    }
+   ]
+  },
+  {
+   "type": "close",
+   "id": "csx-ucp-book",
+   "eyebrow": "Running for a UCP nomination in 2027?",
+   "h2": "Book 20 minutes *with Winston.*",
+   "lead": "Answer six questions. If your race is a fit, you'll book 20 minutes on the next screen. Or call 780-708-2807.",
+   "cta": {
+    "label": "See if you qualify for a meeting",
+    "href": "https://calendly.com/d/dt83-64r-nq8?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=ucpagm&utm_content=ucpagm-close"
+   }
+  }
+ ]
+}

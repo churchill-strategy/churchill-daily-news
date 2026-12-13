@@ -1,0 +1,265 @@
+{
+ "page": "Issue posts",
+ "cover": {
+  "eyebrow": "Issue posts · For Alberta councillors and trustees",
+  "h1": "Your residents informed, *a week before the vote.*",
+  "lead": "One plain-language email and three graphics on the decision in front of Council, written in your voice and ready to send at least 7 days before the hearing. You see the drafts before you sign.",
+  "cta": {
+   "label": "Plan your issue post in 20 minutes",
+   "content": "hero"
+  },
+  "fine": "Your email ready to send at least 7 days before the hearing or vote, or $250 off.",
+  "sheet": {
+   "label": "Hearing-Ready Issue Post · Option B",
+   "big": "$1,250",
+   "title": "per issue post, before GST",
+   "items": [
+    [
+     "$250",
+     "Kickoff call and plain-language brief"
+    ],
+    [
+     "$500",
+     "Issue email, 600 to 800 words"
+    ],
+    [
+     "$125",
+     "Built and tested in your email tool"
+    ],
+    [
+     "$375",
+     "Three feed graphics with captions"
+    ],
+    [
+     "$375",
+     "Bonus: 7-slide carousel"
+    ],
+    [
+     "$250",
+     "Bonus: animated feed posts"
+    ]
+   ],
+   "note": "Total value $1,875. CAD before GST; values at $125 an hour, our rate for extras."
+  }
+ },
+ "sections": [
+  {
+   "type": "split",
+   "eyebrow": "The problem",
+   "h2": "Residents hear about it *after the hearing.*",
+   "statement": "Provincial orders and city bylaws are written for lawyers, not residents.",
+   "body": [
+    "Residents who want to speak usually have to register before the hearing opens. A plain email from your office closes that gap, if it lands in time and reads in two minutes."
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "included",
+   "bg": "sd",
+   "eyebrow": "What you get",
+   "h2": "What changed, where it lands, *how to be heard.*",
+   "items": [
+    {
+     "k": "$250 value",
+     "h": "Research and a plain-language brief",
+     "p": "A kickoff call on your goal and key messages, then a plain read of the order, the bylaw and the City's draft."
+    },
+    {
+     "k": "$500 value",
+     "h": "The issue email",
+     "p": "600 to 800 words in your voice: what changed, where it lands, and how residents can be heard. Two rounds of edits."
+    },
+    {
+     "k": "$125 value",
+     "h": "Built and tested in your email tool",
+     "p": "Set up in the tool your office already uses, checked on a phone, ready for you to send."
+    },
+    {
+     "k": "$375 value",
+     "h": "Three feed graphics with captions",
+     "p": "A timeline, a \"your street\" graphic, and a \"have your say\" graphic with the steps and the deadline."
+    },
+    {
+     "k": "Bonus · $375 value",
+     "h": "A 7-slide carousel",
+     "p": "The same issue, slide by slide, for your social feeds."
+    },
+    {
+     "k": "Bonus · $250 value",
+     "h": "Animated feed posts",
+     "p": "Short posts that keep the issue in the feed until the hearing opens."
+    }
+   ],
+   "note": "Informational wording only, ready for your office's review under your council's communications policy. Your office approves every word before anything is sent."
+  },
+  {
+   "type": "cards",
+   "id": "tiers",
+   "eyebrow": "Three ways to say yes",
+   "h2": "Pick the post *that fits your office.*",
+   "lead": "Fixed fees, CAD before GST. Sign at least 15 days before your hearing: about 8 days to build, then a week in residents' inboxes.",
+   "items": [
+    {
+     "k": "Option A",
+     "h": "Graphics only",
+     "price": "$450",
+     "unit": "per post",
+     "p": "You write the email. We make it look sharp.",
+     "items": [
+      "Three graphics from your notes",
+      "Captions for each",
+      "One round of edits",
+      "Carousel $375 and animated posts $250, if you want them"
+     ]
+    },
+    {
+     "k": "Option B · Recommended",
+     "h": "Hearing-Ready Issue Post",
+     "price": "$1,250",
+     "unit": "per post · total value $1,875",
+     "p": "The email and three graphics, ready to send.",
+     "items": [
+      "Kickoff call and research",
+      "Issue email, 600 to 800 words",
+      "Three graphics with captions",
+      "Two rounds of edits, built in your email tool",
+      "Bonus: 7-slide carousel and animated feed posts",
+      "Ready at least 7 days before your hearing or vote, or $250 off"
+     ],
+     "cta": {
+      "label": "Plan your issue post in 20 minutes",
+      "content": "option-b"
+     }
+    },
+    {
+     "k": "Option C",
+     "h": "Monthly issues",
+     "price": "$2,000",
+     "unit": "per month",
+     "p": "Two issue posts a month.",
+     "items": [
+      "Two issue emails and six graphics a month",
+      "About 20% under one-off pricing",
+      "Three months, then monthly"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "id": "promise",
+   "bg": "dk",
+   "eyebrow": "The promise",
+   "h2": "Ready a week before the vote. *Or $250 off.*",
+   "statement": "Your issue email is built in your email tool and ready to send at least 7 days before your hearing or vote, or $250 comes off your invoice.",
+   "body": [
+    "Your start date is the day you sign and book the kickoff call. Delays on your side extend the deadline day for day.",
+    "We guarantee the work and the date, never the number of residents who read, register or speak. [Full terms](/terms#guarantees)"
+   ]
+  },
+  {
+   "type": "steps",
+   "eyebrow": "How it works",
+   "h2": "From yes *to residents' inboxes.*",
+   "items": [
+    {
+     "h": "A 20-minute call",
+     "p": "The issue, the decision and the hearing date. No prep needed."
+    },
+    {
+     "h": "Drafts before you sign",
+     "p": "Your proposal comes with the draft email and graphics, so you judge real work, not a promise."
+    },
+    {
+     "h": "Two rounds of edits",
+     "p": "One approver in your office, 2 business days a round."
+    },
+    {
+     "h": "Ready to send",
+     "p": "Built and tested in your email tool at least 7 days before the hearing. The graphics post until the hearing opens."
+    }
+   ]
+  },
+  {
+   "type": "tiles",
+   "bg": "dk",
+   "eyebrow": "Why us",
+   "h2": "We write about government *every week.*",
+   "lead": "Winston Pon writes every issue post himself. He is a former Director of Digital for the Premier of Alberta.",
+   "items": [
+    {
+     "k": "Monday Insights",
+     "n": "Weekly",
+     "h": "Issue newsletter on Canadian politics",
+     "p": ""
+    },
+    {
+     "k": "Churchill Strategy trackers",
+     "n": "14",
+     "h": "Legislatures tracked for new bills",
+     "p": ""
+    },
+    {
+     "k": "Clutch",
+     "n": "5.0",
+     "h": "Rating, from 2 verified reviews",
+     "p": ""
+    },
+    {
+     "k": "City of Edmonton results",
+     "n": "30%",
+     "h": "Thu Parmar's share in Ward sipiwiyiniwak, 2025",
+     "p": "She won on a recount. We led her strategy, messaging and war room. [Case study](/work#sipiwiyiniwak)"
+    }
+   ],
+   "credit": "\"I was impressed with their promptness and creativity in handling our needs.\" Joanna Wong, Director, CTC Edmonton, on Clutch"
+  },
+  {
+   "type": "faq",
+   "bg": "sd",
+   "eyebrow": "Questions",
+   "number": false,
+   "h2": "Before *you book.*",
+   "items": [
+    {
+     "q": "Who is this for?",
+     "a": "Alberta city councillors, school trustees and MLA constituency offices with a newsletter list and a decision their residents need to hear about."
+    },
+    {
+     "q": "Is this allowed under our communications budget?",
+     "a": "We write informational wording only, ready for your office's review under your council's communications policy. Your office approves every word and sends it."
+    },
+    {
+     "q": "Will it sound like me?",
+     "a": "Yes. It is written in your voice from the kickoff call, and nothing goes out without your sign-off."
+    },
+    {
+     "q": "When do we need to sign?",
+     "a": "At least 15 days before your hearing or vote: about 8 days to build, then a week in residents' inboxes."
+    },
+    {
+     "q": "Can we send the email ourselves?",
+     "a": "Yes. We hand over the finished email and your office builds it, which takes $125 off Option B. If you only need graphics, Option A is $450."
+    },
+    {
+     "q": "Is there a guarantee?",
+     "a": "Yes. Your email ready to send at least 7 days before your hearing or vote, or $250 off your invoice. Client delays extend the deadline day for day. [Full terms](/terms#guarantees)"
+    },
+    {
+     "q": "Do you guarantee turnout?",
+     "a": "No. We guarantee the work and the date, never the number of residents who read, register or speak."
+    }
+   ]
+  },
+  {
+   "type": "close",
+   "eyebrow": "Book",
+   "h2": "Have a vote *coming up?*",
+   "lead": "Tell us the issue and the hearing date. If we're not the right fit, we'll tell you.",
+   "cta": {
+    "label": "Plan your issue post in 20 minutes",
+    "content": "close"
+   }
+  }
+ ]
+}
