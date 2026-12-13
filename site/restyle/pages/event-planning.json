@@ -1,0 +1,22 @@
+{"page": "Before the Doors",
+ "cover": {"eyebrow": "Before the Doors · free monthly email",
+  "h1": "What's due for your event *this month, in one email.*",
+  "lead": "The deadlines for an event 2 to 26 weeks away, one lesson from an event we ran and one free planning tool. It arrives on the first Wednesday of each month.",
+  "link": {"label": "Read past issues", "href": "#past-issues"},
+  "fine": "Sign up with the form below. Unsubscribe anytime."},
+ "sections": [
+  {"type": "raw", "id": "due", "eyebrow": "A sample from every issue", "h2": "Due *this month.*",
+   "lead": "Find the month of your event. The step beside it is due before next month. Dates assume an event around the 15th; for your exact dates, use the [conference countdown](/countdown?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=before-the-doors&utm_content=event-planning-page).",
+   "html": "<div class=\"tw\"><table id=\"ep-due\"><thead><tr><th>Your event</th><th>Due now</th><th>Weeks out</th></tr></thead><tbody></tbody></table></div>"},
+  {"type": "raw", "id": "past-issues", "bg": "sd", "eyebrow": "The archive", "h2": "Every *past issue.*",
+   "lead": "One lesson from an event we ran and one free tool in each. Start anywhere, or [see all issues on one page](/before-the-doors).",
+   "file": "event-planning-arch.html"},
+  {"type": "cards", "eyebrow": "Free planning tools", "h2": "Use them *with or without us.*",
+   "items": [
+    {"k": "Conferences", "h": "Spring 2027 Conference Countdown", "p": "All 8 deadlines from your event date, from holding the venue at 26 weeks to final numbers at 2.", "href": "/countdown?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=before-the-doors&utm_content=tools", "more": "Get the countdown"},
+    {"k": "Announcements", "h": "Announcement run-of-show template", "p": "Site, staging, timing and who stands where, on one page.", "href": "/announcement-template?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=before-the-doors&utm_content=tools", "more": "Get the template"},
+    {"k": "Every issue", "h": "11 more free planning tools", "p": "Venue questions, a speaker tracker, an AGM desk planner, a moderator run of show and more.", "href": "/free-tools?utm_source=churchillstrategy.ca&utm_medium=website&utm_campaign=before-the-doors&utm_content=tools", "more": "See all 11 tools"}]},
+  {"type": "close", "eyebrow": "When you want it run for you", "h2": "Talk through your event *in 20 minutes.*",
+   "lead": "We produced the International Chinatown Conference in Edmonton this fall: 350+ attendees over five days, 70+ speakers, 18 universities from nine countries and 54 hosts, funders, sponsors and partners (the Chinatown Transformation Collaborative's recap). Bring your date.",
+   "cta": {"label": "Plan your event in 20 minutes"}}],
+ "after_files": ["event-planning-style.html", "event-planning-scripts.html"]}

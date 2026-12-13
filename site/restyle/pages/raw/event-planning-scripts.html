@@ -1,0 +1,48 @@
+<script>
+(function(){
+var grid=document.getElementById('ep-arch-grid');if(!grid||grid.dataset.done)return;grid.dataset.done=1;
+var S='class="s"',B='class="b"';
+var ART={
+venue:'<path '+S+' d="M20 70V30l40-18 40 18v40H20z"/><path '+S+' d="M50 70V48h20v22M32 40h10M78 40h10"/><circle '+B+' cx="96" cy="22" r="9"/>',
+announcement:'<path '+S+' d="M24 44v-12l50-16v44L24 44zM24 44l6 22h10l-4-20M74 26c10 4 10 18 0 22"/><circle '+B+' cx="96" cy="34" r="8"/>',
+agm:'<path '+S+' d="M36 16h48v58H36zM50 12h20v10H50zM46 36l5 5 9-10M46 56l5 5 9-10M66 38h12M66 58h12"/><circle '+B+' cx="92" cy="20" r="8"/>',
+speaker:'<path '+S+' d="M16 18h88v54H16zM16 34h88M16 50h88M44 18v54M74 18v54"/><rect '+B+' x="78" y="38" width="22" height="8" rx="2"/>',
+volunteers:'<path '+S+' d="M52 36a14 14 0 0 1 0 20l-8 8a14 14 0 0 1-20-20l6-6M68 56a14 14 0 0 1 0-20l8-8a14 14 0 0 1 20 20l-6 6"/><circle '+B+' cx="60" cy="46" r="7"/>',
+tour:'<path '+S+' d="M14 64c18-30 30 6 46-14s26-28 44-18" stroke-dasharray="5 7"/><path '+S+' d="M14 64m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M60 50m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path '+B+' d="M104 32c0-7-5-12-11-12s-11 5-11 12c0 8 11 18 11 18s11-10 11-18z"/>',
+credentials:'<path '+S+' d="M28 22h64v50H28zM52 14h16v12H52zM40 60h40M48 52h24"/><circle '+S+' cx="60" cy="40" r="8"/><circle '+B+' cx="88" cy="26" r="7"/>',
+registrations:'<path '+S+' d="M40 58V40a20 20 0 0 1 40 0v18l6 8H34l6-8zM54 72a6 6 0 0 0 12 0"/><circle '+B+' cx="84" cy="24" r="8"/>',
+count:'<path '+S+' d="M24 20v50M36 20v50M48 20v50M60 20v50M18 62l48-34M80 20v50M92 20v50"/><circle '+B+' cx="104" cy="22" r="7"/>',
+recount:'<path '+S+' d="M24 40h72v34H24zM44 40V22h32v18M48 30h24M50 56h20"/><circle '+B+' cx="96" cy="26" r="8"/>',
+town:'<path '+S+' d="M52 14h16a6 6 0 0 1 6 6v24a14 14 0 0 1-28 0V20a6 6 0 0 1 6-6zM38 44a22 22 0 0 0 44 0M60 66v8M46 74h28"/><circle '+B+' cx="92" cy="24" r="8"/>',
+def:'<path '+S+' d="M80 24a28 28 0 1 0 0 40"/><path '+B+' d="M64 46l8 8 20-24-4-3-16 19-5-5z"/>'
+};
+function art(u){var k=['venue','announcement','agm','speaker','volunteers','tour','credentials','registrations','count','recount','town'];for(var i=k.length-1;i>=0;i--){if(u.indexOf(k[i])>-1)return ART[k[i]]}return ART.def}
+function txt(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').trim()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('/before-the-doors?format=json').then(function(r){return r.json()}).then(function(j){
+var items=(j.items||[]).slice();
+grid.innerHTML=items.map(function(it){
+var m=/Issue (\d+):\s*(.*)$/.exec(it.title)||[0,'',it.title];var d=new Date(it.publishOn);
+var meta=(m[1]?'Issue '+(m[1].length<2?'0'+m[1]:m[1])+' · ':'')+d.toLocaleDateString('en-CA',{month:'short',year:'numeric',timeZone:'America/Edmonton'});
+return '<a class="bd-card" href="'+esc(it.fullUrl)+'"><div class="bd-art" aria-hidden="true"><svg viewBox="0 0 120 86">'+art(it.urlId||'')+'</svg></div><div class="bd-body"><p class="bd-meta">'+esc(meta)+'</p><h3>'+esc(m[2])+'</h3><p class="ex">'+esc(txt(it.excerpt))+'</p><span class="bd-more">Read the issue</span></div></a>'}).join('');
+var cards=grid.querySelectorAll('.bd-card');
+var left=[].slice.call(cards),q=false;function chk(){q=false;var h=window.innerHeight||800;left=left.filter(function(c,i){if(c.getBoundingClientRect().top<h*0.92){setTimeout(function(){c.classList.add('in')},(i%3)*120);return false}return true});if(!left.length){removeEventListener('scroll',on);removeEventListener('resize',on)}}function on(){if(!q){q=true;requestAnimationFrame(chk)}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);chk();setTimeout(chk,600);
+}).catch(function(){grid.innerHTML='<p class="ep-p"><a href="/before-the-doors">Read past issues</a></p>'});
+})();
+</script>
+<script>
+(function(){
+  var tb=document.querySelector('#ep-due tbody');if(!tb)return;
+  var steps=[[26,'Hold the main room and a hotel block'],[22,'Finish the sponsor package: tiers, benefits and a one-page deck'],[18,'Send the sponsor asks'],[14,'Open the call for speakers, with a firm close date'],[10,'Open registration with an early rate and a clear deadline'],[6,'Lock the program and draft the full run of show'],[2,'Send final numbers to the venue and caterer']];
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var now=new Date(),y=now.getFullYear(),m=now.getMonth(),start=new Date(y,m,1),end=new Date(y,m+1,1),rows='';
+  for(var k=1;k<=7;k++){
+    var ev=new Date(y,m+k,15);
+    steps.forEach(function(s){
+      var d=new Date(ev.getTime()-s[0]*7*864e5);
+      if(d>=start&&d<end)rows+='<tr><td>'+M[ev.getMonth()]+' '+ev.getFullYear()+'</td><td>'+s[1]+'</td><td>'+s[0]+'</td></tr>';
+    });
+  }
+  tb.innerHTML=rows||'<tr><td colspan="3">Nothing falls due this month for events in the next seven months.</td></tr>';
+})();
+</script>

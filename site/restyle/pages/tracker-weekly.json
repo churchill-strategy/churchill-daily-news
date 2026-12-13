@@ -1,0 +1,15 @@
+{"page": "Tracker Weekly",
+ "cover": {"eyebrow": "Tracker Weekly · free every Monday",
+  "h1": "Every Canadian election, *in one Monday email.*",
+  "lead": "For campaign teams, reporters, public affairs staff and anyone following politics: what changed across all 14 election trackers in the past week. New polls, seat changes, candidates and the dates ahead, reported the same way for every party.",
+  "cta": {"label": "Get the Monday email", "href": "#signup"}, "link": {"label": "See the trackers", "href": "/elections"},
+  "sheet": {"label": "Tracker Weekly · Monday mornings", "big": "14", "title": "trackers, one email", "items": [["Polls", "New polls, with the source"], ["Seats", "By-elections and crossings"], ["Dates", "The next 30 days"], ["Fixes", "Corrections the same day"]]}},
+ "sections": [
+  {"type": "table", "eyebrow": "What one email covers", "h2": "All 14 *election trackers.*",
+   "head": ["", "Tracker"],
+   "rows": [["01", "[Canada Federal](/canada-federal)"], ["02", "[British Columbia](/british-columbia-2026)"], ["03", "[Alberta](/alberta-2027)"], ["04", "[Saskatchewan](/saskatchewan-2028)"], ["05", "[Manitoba](/manitoba-2027)"], ["06", "[Ontario](/ontario-2030)"], ["07", "[Quebec](/quebec-2030)"], ["08", "[New Brunswick](/new-brunswick-2028)"], ["09", "[Nova Scotia](/nova-scotia-2029)"], ["10", "[Prince Edward Island](/pei-2027)"], ["11", "[Newfoundland and Labrador](/newfoundland-labrador-2029)"], ["12", "[Yukon](/yukon-2029)"], ["13", "[Northwest Territories](/nwt-2027), consensus government"], ["14", "[Nunavut](/nunavut-2029), consensus government"]]},
+  {"type": "split", "bg": "sd", "eyebrow": "How we report it", "h2": "No predictions. No endorsements. *Sourced facts only.*",
+   "statement": "Every figure links to its source: election agencies, legislatures, published polls and news reports. We don't weight pollsters or project seats.",
+   "body": ["Churchill Strategy is an Edmonton event production and campaign firm. We have worked with conservative parties in Alberta, Saskatchewan and federally, and with a campaign in the 2026 referendum. That is why Tracker Weekly sticks to sourced facts. See something wrong? Email [winston.pon@churchillstrategy.ca](mailto:winston.pon@churchillstrategy.ca)."]},
+  {"type": "split", "id": "signup", "bg": "pl", "eyebrow": "Sign up", "number": false, "h2": "Get *Tracker Weekly.*",
+   "statement": "One email on Monday mornings. Unsubscribe anytime. The form is just below."}]}

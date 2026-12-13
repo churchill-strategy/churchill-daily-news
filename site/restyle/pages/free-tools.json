@@ -1,0 +1,32 @@
+{
+ "page": "Free tools",
+ "cover": {
+  "eyebrow": "Before the Doors · free planning tools",
+  "h1": "Eleven free tools for *planning your next event.*",
+  "lead": "Venue questions, run-of-show builders, a speaker tracker, an AGM desk planner and seven more. Fill them in online, print them or download them for Excel. Each comes from a Before the Doors issue, and all are free.",
+  "aside_html": "<p class=\"mono\" style=\"color:var(--gold)\">Churchill Strategy · Free</p><div class=\"wk\"><b>11</b><span>tools, open right away</span></div><p class=\"sm\" style=\"margin-bottom:16px\">Put in your name and email and the tools open. You'll also get Before the Doors, our free monthly planning email.</p><form id=\"ftf-form\" novalidate=\"\">\n<div class=\"ftf-row\"><input aria-label=\"First name\" autocomplete=\"given-name\" name=\"f\" placeholder=\"First name\" required=\"\"/><input aria-label=\"Last name\" autocomplete=\"family-name\" name=\"l\" placeholder=\"Last name\" required=\"\"/></div>\n<input aria-label=\"Email address\" autocomplete=\"email\" name=\"e\" placeholder=\"Email address\" required=\"\" type=\"email\"/>\n<button type=\"submit\">Open the free tools</button>\n<p aria-live=\"polite\" class=\"ftf-msg\" role=\"status\"></p>\n<small>You'll get Before the Doors and occasional event planning emails from Churchill Strategy, Edmonton. Unsubscribe anytime. Questions: winston.pon@churchillstrategy.ca. <a href=\"/privacy\">Privacy</a></small>\n</form>"
+ },
+ "sections": [
+  {
+   "type": "raw",
+   "id": "ft-inside",
+   "eyebrow": "What you get",
+   "h2": "Eleven tools, *each from a real event.*",
+   "lead": "Every tool comes from a Before the Doors issue and a lesson from an event we ran. They work in your browser, save as you type, print on one page and download for Excel or Google Sheets. Already signed up? [Open the tools](/free-tools-library).",
+   "file": "free-tools-grid.html"
+  },
+  {
+   "type": "close",
+   "eyebrow": "Rather hand it off?",
+   "h2": "Talk through your event *in 20 minutes.*",
+   "lead": "Tell us the date, the room and the budget range. We'll tell you what is due first and whether we are the right fit.",
+   "cta": {
+    "label": "Book a 20-minute call"
+   }
+  }
+ ],
+ "after_files": [
+  "free-tools-style.html",
+  "free-tools-scripts.html"
+ ]
+}
