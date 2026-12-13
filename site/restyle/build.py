@@ -150,6 +150,8 @@ def section(sec, n, slug, i):
     else:
         raise ValueError(f"{slug}: unknown section type {kind}")
     sid = f' id="{sec["id"]}"' if sec.get("id") else ""
+    if kind == "case":  # /press reads article.case[id] and .case-h from this page
+        return f'<article class="{bg} case"{sid} aria-labelledby="{hid}">{inner.replace(f"<h2 id=\"{hid}\">", f"<h2 class=\"case-h\" id=\"{hid}\">", 1)}</article>'
     return f'<section class="{bg}"{sid}{pad} aria-labelledby="{hid}">{rule}{inner}</section>'
 
 
@@ -200,7 +202,10 @@ def build(slug):
         if s.get("eyebrow") and s.get("number", True) and s["type"] not in ("band", "close", "raw", "case"):
             n += 1
         parts.append(section(s, n, slug, i))
-    page = f'<!-- {o.get("page", slug)}: template layout, built by site/restyle/build.py from pages/{slug}.json. Styles: footer block cs-kit-css. -->\n<div class="cst">\n' + "\n".join(parts) + "\n</div>\n" + o.get("after_html", "")
+    page = f'<!-- {o.get("page", slug)}: template layout, built by site/restyle/build.py from pages/{slug}.json. Styles: footer block cs-kit-css. -->\n<div class="cst">\n' + "\n".join(parts) + "\n</div>\n" + o.get("after_html", "") + "".join((ROOT / "pages" / "raw" / f).read_text() + "\n" for f in o.get("after_files", []))
+    ld = ROOT / "pages" / "raw" / f"{slug}-ld.html"
+    if ld.exists():  # the page's structured data for search engines, carried over
+        page += ld.read_text() + "\n"
     text = re.sub(r"<[^>]+>", " ", re.sub(r'<section[^>]*class="press[\s\S]*?</section>', "", page))  # outlets' own headlines stay as published
     for b in BANNED:
         assert b not in text, f"{slug}: banned dash {b!r}"

@@ -202,3 +202,45 @@
 </div></section></div></div></section>
 <section class="pp" aria-labelledby="cst-press-6"><div class="w nar"><div><p class="ey">03 · For reporters</p><h2 id="cst-press-6">Need the numbers <em>explained?</em></h2><p class="stmt" style="margin-top:28px">Winston can walk you through our 14 election trackers and the 5:00 a.m. government briefings: polls, seat counts, nominations and dates.</p><div class="prose" style="margin-top:24px"><p>Every number has a public source. We report what happened and don't make predictions.</p><p>Photos from our events: credit the photographer named on each image, for example "Photo: Larry Wong Photography". Ask us first and we'll send the originals.</p></div><div class="row"><a class="btn" href="tel:+17807082807">Call 780-708-2807 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lk" href="/elections">See the trackers</a></div></div></div></section>
 </div>
+<script id="csp-news-sync">
+/* Nov 7, 2026: Press mirrors the news on /work automatically. To keep something off Press:
+   add a case id to SKIP_CASES (e.g. "jaffer"), a story link to SKIP_URLS, or put data-nopress on that
+   story's <li> or that case's press section on /work. The list written above is the fallback. */
+(function(){
+  var SKIP_CASES=[], SKIP_URLS=[];
+  var LABEL={"safety-townhall":["Chinatown community town hall on safety, 2026","Stories on the town hall and the issue it was called on."],"lion-dance":["Lion dance championships and the Edmonton Dragon Festival, 2025 and 2026",""],"food-tour":["The Dragon Food Tour, 2024 to 2026","Stories, recommendations and listings that feature the tour."],"sipiwiyiniwak":["Ward sipiwiyiniwak recount, 2025",""],"jaffer":["Rahim Jaffer mayoral campaign, 2025",""],"griesbach":["Edmonton Griesbach, 2025 federal election",""],"whitemud":["Edmonton-Whitemud UCP nomination, 2023",""]};
+  var MON={Jan:"Jan.",Feb:"Feb.",Mar:"March",Apr:"April",May:"May",Jun:"June",Jul:"July",Aug:"Aug.",Sep:"Sept.",Sept:"Sept.",Oct:"Oct.",Nov:"Nov.",Dec:"Dec."};
+  var list=document.getElementById("csp-news-list"), note=document.getElementById("csp-news-note");
+  if(!list||!window.fetch||!window.DOMParser) return;
+  var KEY="csp-work-v2", TTL=6*36e5;
+  function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function dt(raw,yr){ var m=raw.match(/^([A-Z][a-z]+)\.? (\d{1,2})(?:, (20\d\d))?$/); if(m) return (MON[m[1]]||m[1])+" "+m[2]+", "+(m[3]||yr); m=raw.match(/^([A-Z][a-z]+)\.? (20\d\d)$/); return m?(MON[m[1]]||m[1])+" "+m[2]:raw; }
+  function sortKey(art){ var t=[].map.call(art.querySelectorAll(".pc-m"),function(x){return x.textContent;}).join(" "); var y=(t.match(/20\d\d/g)||[]).map(Number); var c=art.querySelector(".cue"); var cy=c&&c.textContent.match(/20\d\d/g); return Math.max.apply(null,y.concat(cy?cy.map(Number):[0],[2026])); }
+  function build(html){
+    var W=new DOMParser().parseFromString(html,"text/html"), out=[], total=0, now=new Date().getFullYear();
+    [].forEach.call(W.querySelectorAll("article.case[id]"),function(art){
+      var id=art.id; if(SKIP_CASES.indexOf(id)>=0) return;
+      var secs=[].filter.call(art.querySelectorAll("section.press"),function(s){return !s.hasAttribute("data-nopress");}); if(!secs.length) return;
+      var lis=[]; secs.forEach(function(s){ [].forEach.call(s.querySelectorAll(".pgrid:not(.live-list) > li"),function(li){ if(!li.hasAttribute("data-nopress")) lis.push(li); }); });
+      var items=lis.map(function(li){ var a=li.querySelector("a.pc"); if(!a) return ""; var href=a.getAttribute("href"); if(!href||SKIP_URLS.indexOf(href)>=0) return "";
+        var parts=(a.querySelector(".pc-m")||{}).textContent.replace(/\u00a0/g," ").split("·").map(function(x){return x.trim();}); var d=dt(parts.pop()||"",now);
+        var t=(a.querySelector(".pc-t")||{}).textContent.trim(), c=a.querySelector(".pc-a");
+        return '<li><small>'+esc(parts.join(" · "))+' · '+esc(d)+'</small><a href="'+esc(href)+'" rel="noopener" target="_blank">'+esc(t)+'</a>'+(c?'<span>'+esc(c.textContent.trim())+'</span>':'')+'</li>'; }).filter(Boolean);
+      if(!items.length) return; total+=items.length;
+      var h=art.querySelector(".case-h"), lab=LABEL[id]||[(h?h.textContent.trim():id),""];
+      var g='<div class="ngrp"><h3>'+esc(lab[0])+' <span>'+items.length+(items.length===1?' story':' stories')+'</span></h3><p class="note">'+(lab[1]?esc(lab[1])+' ':'')+'<a class="lnk" href="/work#'+esc(id)+'">See the case study</a></p><ul class="news">'+items.slice(0,6).join("")+'</ul>'+(items.length>6?'<details><summary>Show all '+items.length+'</summary><ul class="news">'+items.slice(6).join("")+'</ul></details>':'')+'</div>';
+      out.push([sortKey(art),g]);
+    });
+    if(!total) return;
+    out.sort(function(a,b){return b[0]-a[0];});
+    list.innerHTML=out.map(function(x){return x[1];}).join("");
+    if(note) note.innerHTML=total+" stories on our clients' events and campaigns, grouped by project. Each one also sits with its case study on our <a class=\"lnk\" href=\"/work\">work page</a>.";
+  }
+  try{ var c=JSON.parse(localStorage.getItem(KEY)||"null"); if(c&&Date.now()-c.t<TTL){ build(c.h); return; } }catch(e){}
+  fetch("/work",{credentials:"omit"}).then(function(r){ if(!r.ok) throw r.status; return r.text(); }).then(function(h){
+    var W=new DOMParser().parseFromString(h,"text/html"), keep=[].map.call(W.querySelectorAll("article.case[id]"),function(a){return a.outerHTML;}).join("");
+    try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),h:keep})); }catch(e){}
+    build(keep);
+  }).catch(function(){});
+})();
+</script>

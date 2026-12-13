@@ -1,0 +1,18 @@
+<script>
+(function(){
+  var t=document.getElementById('ros');if(!t)return;var msg=document.getElementById('ros-msg');
+  function rows(){return [].map.call(t.rows,function(r){return [].map.call(r.cells,function(c){return c.textContent.trim();});});}
+  function say(s){if(msg)msg.textContent=s;}
+  document.querySelectorAll('[data-ros]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-ros');
+    if(k==='print'){window.print();return;}
+    if(k==='csv'){
+      var csv=rows().map(function(r){return r.map(function(v){return '"'+v.replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));
+      a.download='churchill-gala-run-of-show-template.csv';document.body.appendChild(a);a.click();a.remove();say('Downloaded. Open it in Excel or Google Sheets.');return;}
+    var tsv=rows().map(function(r){return r.join('\t');}).join('\n');
+    try{navigator.clipboard.writeText(tsv).then(function(){say('Copied. Paste it into a spreadsheet.');},function(){say('Copy was blocked by the browser. Use Download as CSV instead.');});}
+    catch(e){say('Copy was blocked by the browser. Use Download as CSV instead.');}
+  });});
+})();
+</script>

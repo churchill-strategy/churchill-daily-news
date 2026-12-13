@@ -3,7 +3,7 @@
   --D:"T Display","Archivo",system-ui,sans-serif;--B:"T Body","Fraunces",Georgia,serif;--M:"T Mono","JetBrains Mono",ui-monospace,monospace;
   --cs-done:1;font-family:var(--B);color:var(--ink);font-size:18px;line-height:1.5;margin:0 calc(50% - 50vw);width:100vw}
 .cst *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
-.cst section{padding:clamp(64px,9vw,128px) clamp(20px,6vw,96px)}
+.cst section,.cst article.case{padding:clamp(64px,9vw,128px) clamp(20px,6vw,96px)}
 .cst .w{max-width:1240px;margin:0 auto}
 .cst .dk{background:var(--ink);color:var(--cream)} .cst .pl{background:var(--plum);color:var(--cream)} .cst .sd{background:var(--sand)} .cst .pp{background:var(--paper)}
 .cst h1,.cst h2,.cst h3{--cs-done:1;font-family:var(--D)!important;font-weight:600!important;letter-spacing:-.02em!important;line-height:1.06!important;text-transform:none!important;color:inherit}

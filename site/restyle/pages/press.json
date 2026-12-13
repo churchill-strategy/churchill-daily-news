@@ -1,26 +1,114 @@
-{"page": "Press",
- "cover": {"eyebrow": "Press and media kit",
+{
+ "page": "Press",
+ "cover": {
+  "eyebrow": "Press and media kit",
   "h1": "For reporters, partners *and organizers.*",
   "lead": "Fast facts, two boilerplates, Winston's bio and photo, and our logo. For an interview, call Winston directly.",
-  "cta": {"label": "Call 780-708-2807", "href": "tel:+17807082807"}, "link": {"label": "Email Winston", "href": "mailto:winston.pon@churchillstrategy.ca"},
+  "cta": {
+   "label": "Call 780-708-2807",
+   "href": "tel:+17807082807"
+  },
+  "link": {
+   "label": "Email Winston",
+   "href": "mailto:winston.pon@churchillstrategy.ca"
+  },
   "stats": [
-   {"n": "2022", "c": "founded in Edmonton by Winston Pon", "src": "Churchill Strategy Corp."},
-   {"n": "107", "c": "stories on our clients' events and campaigns", "src": "Listed below"},
-   {"n": "5.0", "c": "on Clutch", "src": "From 2 verified reviews"}]},
+   {
+    "n": "2022",
+    "c": "founded in Edmonton by Winston Pon",
+    "src": "Churchill Strategy Corp."
+   },
+   {
+    "n": "107",
+    "c": "stories on our clients' events and campaigns",
+    "src": "Listed below"
+   },
+   {
+    "n": "5.0",
+    "c": "on Clutch",
+    "src": "From 2 verified reviews"
+   }
+  ]
+ },
  "sections": [
-  {"type": "raw", "eyebrow": "Fast facts", "h2": "Churchill Strategy *at a glance.*", "file": "press-facts.html"},
-  {"type": "cards", "cols": 2, "bg": "sd", "eyebrow": "Boilerplates", "h2": "Copy these *as written.*",
+  {
+   "type": "raw",
+   "eyebrow": "Fast facts",
+   "h2": "Churchill Strategy *at a glance.*",
+   "file": "press-facts.html"
+  },
+  {
+   "type": "cards",
+   "cols": 2,
+   "bg": "sd",
+   "eyebrow": "Boilerplates",
+   "h2": "Copy these *as written.*",
    "items": [
-    {"k": "Short · 50 words", "p": "Churchill Strategy is an Edmonton event production and campaign firm, founded in 2022 by Winston Pon. It produces conferences, AGMs, galas and festivals for Alberta associations, nonprofits and cultural organizations, and runs campaigns and communications across Canada. Its belief: an event is won before the doors open. churchillstrategy.ca"},
-    {"k": "Long · 150 words", "p": "Churchill Strategy is an Edmonton event production and campaign firm. Winston Pon founded it in November 2022 and leads every engagement, bringing in contract producers, designers, technicians and writers as each job needs them. The firm produces conferences, AGMs, galas, town halls and festivals for Alberta associations, nonprofits and cultural organizations. In 2026 it produced the International Chinatown Conference in Edmonton, hosted by the Chinatown Transformation Collaborative and the University of Alberta, with 350+ attendees and 18 universities from nine countries, according to the Chinatown Transformation Collaborative's recap. The Dragon Food Tour it curated won the Chinatown Transformation Collaborative a 2026 Edmonton Tourism Award for culinary tourism. On the campaign side, it led strategy, brand, digital and get-out-the-vote for Kerry Diotte, who flipped Edmonton Griesbach in the 2025 federal election by 5,539 votes. It also publishes Monday Insights, a free weekly email on Canadian politics, and election trackers for Parliament and every province and territory. churchillstrategy.ca"}]},
-  {"type": "split", "eyebrow": "Principal", "h2": "Winston Pon.", "align": "start",
-   "photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1670626860264-5BN1GEDL2NGDZMJJEFLJ/zC3Phon__400x400.jpeg", "alt": "Winston Pon, principal of Churchill Strategy", "credit": "Need a larger file? Email Winston.",
+    {
+     "k": "Short · 50 words",
+     "p": "Churchill Strategy is an Edmonton event production and campaign firm, founded in 2022 by Winston Pon. It produces conferences, AGMs, galas and festivals for Alberta associations, nonprofits and cultural organizations, and runs campaigns and communications across Canada. Its belief: an event is won before the doors open. churchillstrategy.ca"
+    },
+    {
+     "k": "Long · 150 words",
+     "p": "Churchill Strategy is an Edmonton event production and campaign firm. Winston Pon founded it in November 2022 and leads every engagement, bringing in contract producers, designers, technicians and writers as each job needs them. The firm produces conferences, AGMs, galas, town halls and festivals for Alberta associations, nonprofits and cultural organizations. In 2026 it produced the International Chinatown Conference in Edmonton, hosted by the Chinatown Transformation Collaborative and the University of Alberta, with 350+ attendees and 18 universities from nine countries, according to the Chinatown Transformation Collaborative's recap. The Dragon Food Tour it curated won the Chinatown Transformation Collaborative a 2026 Edmonton Tourism Award for culinary tourism. On the campaign side, it led strategy, brand, digital and get-out-the-vote for Kerry Diotte, who flipped Edmonton Griesbach in the 2025 federal election by 5,539 votes. It also publishes Monday Insights, a free weekly email on Canadian politics, and election trackers for Parliament and every province and territory. churchillstrategy.ca"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Principal",
+   "h2": "Winston Pon.",
+   "align": "start",
+   "photo": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1670626860264-5BN1GEDL2NGDZMJJEFLJ/zC3Phon__400x400.jpeg",
+   "alt": "Winston Pon, principal of Churchill Strategy",
+   "credit": "Need a larger file? Email Winston.",
    "statement": "Winston Pon is the founder and principal of Churchill Strategy, an Edmonton event production and campaign firm. He was Director of Digital for Premier Jason Kenney and is a certified Pan American Dragon and Lion Dance Judge for Canada.",
-   "body": ["**Longer bio.** Winston Pon founded Churchill Strategy in Edmonton in November 2022 and leads every engagement himself. Born and raised in Edmonton, he trained in digital graphics communication and commercial print production. Before starting the firm he worked in Alberta politics and government, including as Director of Digital for Premier Jason Kenney.", "In 2026 his firm produced the International Chinatown Conference and the Edmonton Dragon Festival, and the Dragon Food Tour he curated won the Chinatown Transformation Collaborative a 2026 Edmonton Tourism Award for culinary tourism. In 2025 he led strategy, brand, digital, the war room and get-out-the-vote for Kerry Diotte, who flipped Edmonton Griesbach by 5,539 votes. He is a certified Pan American Dragon and Lion Dance Judge for Canada, through the Canada Dragon and Lion Dance Sports Association."],
-   "link": {"label": "Download the photo", "href": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1670626860264-5BN1GEDL2NGDZMJJEFLJ/zC3Phon__400x400.jpeg"}},
-  {"type": "raw", "bg": "sd", "eyebrow": "Logo", "h2": "The Mark *and the wordmark.*", "lead": "Please don't recolour, stretch or add effects to the logo, and leave clear space around it. Need a one-colour or vector file? Email Winston.", "file": "press-logos.html"},
-  {"type": "raw", "id": "csp-news", "bg": "dk", "eyebrow": "In the news", "h2": "Coverage of events *and work we produced.*", "lead": "107 stories on our clients' events and campaigns, grouped by project. Each also sits with its case study on the [work page](/work).", "file": "press-coverage.html"},
-  {"type": "split", "eyebrow": "For reporters", "h2": "Need the numbers *explained?*",
+   "body": [
+    "**Longer bio.** Winston Pon founded Churchill Strategy in Edmonton in November 2022 and leads every engagement himself. Born and raised in Edmonton, he trained in digital graphics communication and commercial print production. Before starting the firm he worked in Alberta politics and government, including as Director of Digital for Premier Jason Kenney.",
+    "In 2026 his firm produced the International Chinatown Conference and the Edmonton Dragon Festival, and the Dragon Food Tour he curated won the Chinatown Transformation Collaborative a 2026 Edmonton Tourism Award for culinary tourism. In 2025 he led strategy, brand, digital, the war room and get-out-the-vote for Kerry Diotte, who flipped Edmonton Griesbach by 5,539 votes. He is a certified Pan American Dragon and Lion Dance Judge for Canada, through the Canada Dragon and Lion Dance Sports Association."
+   ],
+   "link": {
+    "label": "Download the photo",
+    "href": "https://images.squarespace-cdn.com/content/634dfe3a857734736c6823a8/1670626860264-5BN1GEDL2NGDZMJJEFLJ/zC3Phon__400x400.jpeg"
+   }
+  },
+  {
+   "type": "raw",
+   "bg": "sd",
+   "eyebrow": "Logo",
+   "h2": "The Mark *and the wordmark.*",
+   "lead": "Please don't recolour, stretch or add effects to the logo, and leave clear space around it. Need a one-colour or vector file? Email Winston.",
+   "file": "press-logos.html"
+  },
+  {
+   "type": "raw",
+   "id": "csp-news",
+   "bg": "dk",
+   "eyebrow": "In the news",
+   "h2": "Coverage of events *and work we produced.*",
+   "lead": "107 stories on our clients' events and campaigns, grouped by project. Each also sits with its case study on the [work page](/work).",
+   "file": "press-coverage.html"
+  },
+  {
+   "type": "split",
+   "eyebrow": "For reporters",
+   "h2": "Need the numbers *explained?*",
    "statement": "Winston can walk you through our 14 election trackers and the 5:00 a.m. government briefings: polls, seat counts, nominations and dates.",
-   "body": ["Every number has a public source. We report what happened and don't make predictions.", "Photos from our events: credit the photographer named on each image, for example \"Photo: Larry Wong Photography\". Ask us first and we'll send the originals."],
-   "cta": {"label": "Call 780-708-2807", "href": "tel:+17807082807"}, "link": {"label": "See the trackers", "href": "/elections"}}]}
+   "body": [
+    "Every number has a public source. We report what happened and don't make predictions.",
+    "Photos from our events: credit the photographer named on each image, for example \"Photo: Larry Wong Photography\". Ask us first and we'll send the originals."
+   ],
+   "cta": {
+    "label": "Call 780-708-2807",
+    "href": "tel:+17807082807"
+   },
+   "link": {
+    "label": "See the trackers",
+    "href": "/elections"
+   }
+  }
+ ],
+ "after_files": [
+  "press-mirror-script.html"
+ ]
+}
