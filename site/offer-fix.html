@@ -1,0 +1,18 @@
+<!-- Churchill Strategy · offer fixes. Dec 7, 2026: rallies run-of-show promise and terms wording. Dec 19, 2026: every expired "December 18" line and fee credit removed site-wide (Winston: nothing replaces them). ponytail: one rule here instead of edits in ~10 pages' code; delete the source lines at the next edit of each page, then drop this script. -->
+<script id="cs-offer-fix">(function(){var p=location.pathname.replace(/\/$/,'')||'/home';
+var D=/December 18|Dec\.? 18/,C=/,\s*credited in full if you sign [^.]*?(December|Dec\.?) 18, 2026/g;
+function clean(t){t=t.replace(C,'');if(!D.test(t))return t;return t.split(/(?<=[.!?])\s+/).filter(function(s){return !D.test(s);}).join(' ');}
+function f(){var w=document.createTreeWalker(document.body,4),n,hit=[];
+while(n=w.nextNode()){var e=n.parentElement;if(!e||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(e.tagName)||!D.test(n.nodeValue)||e.closest('#etk,#etkhub,#cs-news,.blog-item-wrapper,.csx-ins,.cs-ins'))continue;hit.push(n);}
+hit.forEach(function(n){var e=n.parentElement;if(!e)return;var h=e.closest('h1,h2,h3,h4');
+if(h){var s=h.closest('section')||h.parentElement;if(s&&s.parentNode)s.parentNode.removeChild(s);return;}
+var lead=/^\s/.test(n.nodeValue)?' ':'';n.nodeValue=lead+clean(n.nodeValue);
+while(e&&e!==document.body&&!e.textContent.trim()&&!e.querySelector('img,svg,video,iframe,input')){var up=e.parentElement;
+if(up&&up.tagName==='DETAILS'){e=up;up=e.parentElement;}else if(e.tagName==='DD'&&up&&up.tagName==='DIV'){e=up;up=e.parentElement;}
+if(e.parentNode)e.parentNode.removeChild(e);e=up;}});
+document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){if(D.test(s.textContent))s.textContent=s.textContent.replace(C,'').replace(/[^.!?"]*(December|Dec\.?) 18[^.!?"]*[.!?]?\s*/g,'');});
+document.querySelectorAll('main p').forEach(function(e){var t=e.textContent;
+if(p=='/rallies'&&t.indexOf('Proposal in 2 business days')>-1&&t.indexOf('14 days before')<0)e.appendChild(document.createTextNode(' Your run of show 14 days before the event, or $500 off the invoice.'));});
+if(p=='/terms'){var m=document.querySelector('main');if(m){var w2=document.createTreeWalker(m,4),x;while(x=w2.nextNode())if(/Gala and Fundraising Dinner Production\)/.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(/Gala and Fundraising Dinner Production\)/,'Gala and Fundraising Dinner Production, Announcement and Rally Production)');}}}
+f();[1500,4000,9000].forEach(function(t){setTimeout(f,t);});
+var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(f,300);});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);})();</script>
